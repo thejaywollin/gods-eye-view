@@ -1,0 +1,46 @@
+{
+  "id": "nys-historic-credit-tracts",
+  "kind": "dataset",
+  "family": "infrastructure",
+  "title": "NYS historic commercial tax credit tracts",
+  "provider": "NYS SHPO",
+  "description": "Census tracts where income-producing historic buildings qualify for New York's state rehabilitation credit, which stacks with the 20% federal credit. Republished each April.",
+  "icon": "▤",
+  "maintainer": "github:thejaywollin",
+  "coverage": {
+    "countries": ["US"],
+    "bbox": [-79.77, 40.48, -71.78, 45.02]
+  },
+  "source": {
+    "format": "arcgis",
+    "url": "https://services.arcgis.com/1xFZPtKn1wKC6POA/ArcGIS/rest/services/Qualifying_Census_Tracts/FeatureServer/0",
+    "query": {
+      "where": "Tract_Qualifying_Status_EXT_Leg = 'Qualifies for state commercial program'",
+      "outFields": "Tract_Name,Tract_Number,Year_Published"
+    },
+    "fetch": "browser-direct",
+    "view": {
+      "maxAltitudeM": 50000,
+      "sample": [-79.07, 43.08, -79.03, 43.11]
+    },
+    "cacheSeconds": 86400,
+    "maxBytes": 8388608,
+    "maxFeatures": 2000,
+    "maxPages": 1
+  },
+  "display": {
+    "color": "#008300",
+    "label": "Tract_Name",
+    "fields": ["Year_Published"]
+  },
+  "licence": {
+    "name": "Published by NYS SHPO as ArcGIS web services for GIS use; no licence named",
+    "url": "https://cris.parks.ny.gov/crishelp/topics/map-interface-layers.html"
+  },
+  "attribution": {
+    "text": "Division for Historic Preservation, NYS Office of Parks, Recreation and Historic Preservation (CRIS)",
+    "url": "https://cris.parks.ny.gov/"
+  },
+  "status": "community",
+  "reviewed": "2026-11-24"
+}

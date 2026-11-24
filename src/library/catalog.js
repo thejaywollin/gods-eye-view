@@ -25,6 +25,7 @@ import dcStatewideImagery from './entries/dc-statewide-imagery.json' with { type
 import deStatewideImagery from './entries/de-statewide-imagery.json' with { type: 'json' };
 import eeMaaAmetOrtofoto from './entries/ee-maa-amet-ortofoto.json' with { type: 'json' };
 import eiaPowerPlants from './entries/eia-power-plants.json' with { type: 'json' };
+import epaBrownfields from './entries/epa-brownfields.json' with { type: 'json' };
 import epaSuperfundSites from './entries/epa-superfund-sites.json' with { type: 'json' };
 import epaToxicReleaseFacilities from './entries/epa-toxic-release-facilities.json' with { type: 'json' };
 import epcEnglandWales from './entries/epc-england-wales.json' with { type: 'json' };
@@ -35,6 +36,8 @@ import grandForksNd from './entries/grand-forks-nd.json' with { type: 'json' };
 import gsiJapanMap from './entries/gsi-japan-map.json' with { type: 'json' };
 import gsiJapanPhoto from './entries/gsi-japan-photo.json' with { type: 'json' };
 import gvpHoloceneVolcanoes from './entries/gvp-holocene-volcanoes.json' with { type: 'json' };
+import hudOpportunityZones2 from './entries/hud-opportunity-zones-2.json' with { type: 'json' };
+import hudQualifiedCensusTracts from './entries/hud-qualified-census-tracts.json' with { type: 'json' };
 import iaStatewideImagery from './entries/ia-statewide-imagery.json' with { type: 'json' };
 import idStatewideImagery from './entries/id-statewide-imagery.json' with { type: 'json' };
 import ignOrthophotosFrance from './entries/ign-orthophotos-france.json' with { type: 'json' };
@@ -85,6 +88,10 @@ import ntadNationalBridges from './entries/ntad-national-bridges.json' with { ty
 import nwaBentonWashingtonAr from './entries/nwa-benton-washington-ar.json' with { type: 'json' };
 import nwsActiveAlerts from './entries/nws-active-alerts.json' with { type: 'json' };
 import nyStatewideImagery from './entries/ny-statewide-imagery.json' with { type: 'json' };
+import nysDecRemediationSites from './entries/nys-dec-remediation-sites.json' with { type: 'json' };
+import nysHistoricBuildings from './entries/nys-historic-buildings.json' with { type: 'json' };
+import nysHistoricCreditTracts from './entries/nys-historic-credit-tracts.json' with { type: 'json' };
+import nysHistoricDistricts from './entries/nys-historic-districts.json' with { type: 'json' };
 import oaklandCountyMi from './entries/oakland-county-mi.json' with { type: 'json' };
 import ohStatewideImagery from './entries/oh-statewide-imagery.json' with { type: 'json' };
 import orStatewideImagery from './entries/or-statewide-imagery.json' with { type: 'json' };
@@ -124,6 +131,7 @@ export const LIBRARY_MANIFESTS = Object.freeze([
   deStatewideImagery,
   eeMaaAmetOrtofoto,
   eiaPowerPlants,
+  epaBrownfields,
   epaSuperfundSites,
   epaToxicReleaseFacilities,
   epcEnglandWales,
@@ -134,6 +142,8 @@ export const LIBRARY_MANIFESTS = Object.freeze([
   gsiJapanMap,
   gsiJapanPhoto,
   gvpHoloceneVolcanoes,
+  hudOpportunityZones2,
+  hudQualifiedCensusTracts,
   iaStatewideImagery,
   idStatewideImagery,
   ignOrthophotosFrance,
@@ -184,6 +194,10 @@ export const LIBRARY_MANIFESTS = Object.freeze([
   nwaBentonWashingtonAr,
   nwsActiveAlerts,
   nyStatewideImagery,
+  nysDecRemediationSites,
+  nysHistoricBuildings,
+  nysHistoricCreditTracts,
+  nysHistoricDistricts,
   oaklandCountyMi,
   ohStatewideImagery,
   orStatewideImagery,

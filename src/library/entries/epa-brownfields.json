@@ -1,0 +1,45 @@
+{
+  "id": "epa-brownfields",
+  "kind": "dataset",
+  "family": "environment",
+  "title": "Brownfield properties (US EPA ACRES)",
+  "provider": "US EPA",
+  "description": "About 45,000 properties assessed or cleaned up with EPA Brownfields grants, from the ACRES system via the Facility Registry Service. Loads the sites in view once you zoom in.",
+  "icon": "◩",
+  "maintainer": "github:thejaywollin",
+  "coverage": {
+    "countries": ["US"],
+    "bbox": [-180, 13, -64, 72]
+  },
+  "source": {
+    "format": "arcgis",
+    "url": "https://geopub.epa.gov/arcgis/rest/services/EMEF/efpoints/MapServer/5",
+    "query": {
+      "outFields": "primary_name,location_address,city_name,state_code"
+    },
+    "fetch": "browser-direct",
+    "view": {
+      "maxAltitudeM": 15000,
+      "sample": [-79.07, 43.08, -79.03, 43.11]
+    },
+    "cacheSeconds": 86400,
+    "maxBytes": 8388608,
+    "maxFeatures": 2000,
+    "maxPages": 1
+  },
+  "display": {
+    "color": "#c98500",
+    "label": "primary_name",
+    "fields": ["location_address", "city_name"]
+  },
+  "licence": {
+    "name": "U.S. EPA data: public domain",
+    "url": "https://www.epa.gov/web-policies-and-procedures/epa-disclaimers"
+  },
+  "attribution": {
+    "text": "U.S. Environmental Protection Agency — ACRES via the Facility Registry Service (EnviroMapper)",
+    "url": "https://www.epa.gov/brownfields"
+  },
+  "status": "community",
+  "reviewed": "2026-11-24"
+}

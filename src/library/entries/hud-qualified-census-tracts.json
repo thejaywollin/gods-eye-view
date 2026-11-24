@@ -1,0 +1,44 @@
+{
+  "id": "hud-qualified-census-tracts",
+  "kind": "dataset",
+  "family": "infrastructure",
+  "title": "LIHTC Qualified Census Tracts, 2026 (HUD)",
+  "provider": "HUD",
+  "description": "About 14,500 census tracts where Low-Income Housing Tax Credit projects receive the 30% basis boost, as designated by HUD for 2026.",
+  "icon": "▥",
+  "maintainer": "github:thejaywollin",
+  "coverage": {
+    "countries": ["US", "PR", "GU", "VI", "AS", "MP"]
+  },
+  "source": {
+    "format": "arcgis",
+    "url": "https://services.arcgis.com/VTyQ9soqVukalItT/arcgis/rest/services/QUALIFIED_CENSUS_TRACTS_2026/FeatureServer/0",
+    "query": {
+      "outFields": "GEOID,NAME,COUNTY,STATE"
+    },
+    "fetch": "browser-direct",
+    "view": {
+      "maxAltitudeM": 50000,
+      "sample": [-79.07, 43.08, -79.03, 43.11]
+    },
+    "cacheSeconds": 86400,
+    "maxBytes": 8388608,
+    "maxFeatures": 2000,
+    "maxPages": 1
+  },
+  "display": {
+    "color": "#00a3a3",
+    "label": "NAME",
+    "fields": ["COUNTY", "STATE"]
+  },
+  "licence": {
+    "name": "U.S. Government work (HUD): public domain",
+    "url": "https://hudgis-hud.opendata.arcgis.com/"
+  },
+  "attribution": {
+    "text": "U.S. Department of Housing and Urban Development; U.S. Census Bureau",
+    "url": "https://www.huduser.gov/portal/datasets/qct.html"
+  },
+  "status": "community",
+  "reviewed": "2026-11-24"
+}

@@ -1,0 +1,59 @@
+{
+  "id": "nys-historic-buildings",
+  "kind": "dataset",
+  "family": "infrastructure",
+  "title": "Historic buildings, listed or eligible (NYS SHPO)",
+  "provider": "NYS SHPO",
+  "description": "About 270,000 New York buildings the State Historic Preservation Office has inventoried as Register-listed, eligible or undetermined. Loads the buildings in view once you zoom in.",
+  "icon": "⌂",
+  "maintainer": "github:thejaywollin",
+  "coverage": {
+    "countries": ["US"],
+    "bbox": [-79.77, 40.48, -71.78, 45.02]
+  },
+  "source": {
+    "format": "arcgis",
+    "url": "https://services.arcgis.com/1xFZPtKn1wKC6POA/ArcGIS/rest/services/Building_USN_Points/FeatureServer/2",
+    "query": {
+      "where": "EligibilityDesc IN ('Listed','Eligible','Undetermined')",
+      "outFields": "USNName,HouseNum,StreetName,City,EligibilityDesc"
+    },
+    "fetch": "browser-direct",
+    "view": {
+      "maxAltitudeM": 6000,
+      "sample": [-79.07, 43.08, -79.03, 43.11]
+    },
+    "cacheSeconds": 86400,
+    "maxBytes": 8388608,
+    "maxFeatures": 2000,
+    "maxPages": 1
+  },
+  "display": {
+    "color": "#3987e5",
+    "label": "USNName",
+    "fields": ["EligibilityDesc", "StreetName"],
+    "colorBy": {
+      "field": "EligibilityDesc",
+      "colors": {
+        "Listed": "#c98500",
+        "Eligible": "#3987e5",
+        "Undetermined": "#a0aec0"
+      },
+      "labels": {
+        "Listed": "Listed on the State or National Register",
+        "Eligible": "Eligible for listing",
+        "Undetermined": "Eligibility undetermined"
+      }
+    }
+  },
+  "licence": {
+    "name": "Published by NYS SHPO as ArcGIS web services for GIS use; no licence named",
+    "url": "https://cris.parks.ny.gov/crishelp/topics/map-interface-layers.html"
+  },
+  "attribution": {
+    "text": "Division for Historic Preservation, NYS Office of Parks, Recreation and Historic Preservation (CRIS)",
+    "url": "https://cris.parks.ny.gov/"
+  },
+  "status": "community",
+  "reviewed": "2026-11-24"
+}
