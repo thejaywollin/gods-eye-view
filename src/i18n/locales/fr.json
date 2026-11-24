@@ -4559,5 +4559,22 @@
   "Fireball {time}": "Bolide {time}",
   "Bright meteors and bolides detected by U.S. Government sensors since 1988, from NASA/JPL CNEOS, drawn where each was brightest (at that height when known) and sized by estimated impact energy. Events are posted days to weeks after they happen, and many smaller fireballs are never reported.": "Météores brillants et bolides détectés par des capteurs du gouvernement américain depuis 1988, issus de NASA/JPL CNEOS, dessinés là où ils ont été les plus brillants (à cette altitude quand elle est connue) et dimensionnés selon l’énergie d’impact estimée. Les événements sont publiés des jours ou des semaines après, et beaucoup de petits bolides ne sont jamais signalés.",
   "Fireballs": "Bolides",
-  "fireball": "bolide"
+  "fireball": "bolide",
+  "Rising": "En montée",
+  "Falling": "En descente",
+  "Not heard for 15+ min": "Non reçue depuis 15+ min",
+  "Altitude {km} km": "Altitude {km} km",
+  "Rising {rate} m/s": "Monte à {rate} m/s",
+  "Falling {rate} m/s": "Descend à {rate} m/s",
+  "Drifting {speed} km/h": "Dérive {speed} km/h",
+  "Temperature {temp} °C": "Température {temp} °C",
+  "Humidity {humidity}%": "Humidité {humidity} %",
+  "Pressure {hpa} hPa": "Pression {hpa} hPa",
+  "Last heard {time} UTC": "Dernière réception {time} UTC",
+  "Predicted landing {time} UTC": "Atterrissage prévu {time} UTC",
+  "Radiosonde {serial}": "Radiosonde {serial}",
+  "Reconnecting to the live feed": "Reconnexion au flux en direct",
+  "Radiosondes (weather balloons) heard in the last three hours by volunteer receiving stations, from SondeHub, drawn at their reported altitude. National weather services launch them twice a day, mostly near 00:00 and 12:00 UTC. Select one for its readings and SondeHub’s predicted path and landing. Coverage is only where volunteers listen, and sensor readings are uncalibrated.": "Radiosondes (ballons météo) reçues ces trois dernières heures par des stations bénévoles, issues de SondeHub, dessinées à leur altitude déclarée. Les services météo les lancent deux fois par jour, surtout vers 00:00 et 12:00 UTC. Sélectionnez-en une pour ses mesures ainsi que la trajectoire et l’atterrissage prévus par SondeHub. La couverture se limite aux zones écoutées par des bénévoles, et les mesures des capteurs ne sont pas étalonnées.",
+  "radiosonde": "radiosonde",
+  "Weather Balloons": "Ballons météo"
 }

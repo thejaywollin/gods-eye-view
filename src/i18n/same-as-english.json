@@ -301,7 +301,8 @@
     "Stream",
     "{seconds} s",
     "Mode",
-    "Kp {kp}"
+    "Kp {kp}",
+    "Radiosonde {serial}"
   ],
   "es": [
     "1 min/s",
@@ -757,7 +758,10 @@
     "3D",
     "KT",
     "{seconds} s",
-    "Kp {kp}"
+    "Kp {kp}",
+    "Altitude {km} km",
+    "Radiosonde {serial}",
+    "radiosonde"
   ],
   "it": [
     "1 min/s",
@@ -1274,7 +1278,8 @@
     "KT",
     "Manual",
     "{seconds} s",
-    "Kp {kp}"
+    "Kp {kp}",
+    "Altitude {km} km"
   ],
   "ru": [
     "1900–1945",

@@ -99,6 +99,12 @@ const KINDS = Object.freeze({
   },
   'wildlife-sightings': { kind: msg('sighting'), icon: 'pets' },
   fireballs: { kind: msg('fireball'), icon: 'local_fire_department' },
+  radiosondes: {
+    kind: msg('radiosonde'),
+    icon: 'air',
+    moving: true,
+    headline: ['altitudeM', 'verticalRateMps'],
+  },
 });
 
 /** Fields a record may name itself by, best first. */

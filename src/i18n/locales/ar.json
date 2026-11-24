@@ -4877,5 +4877,22 @@
   "Fireball {time}": "كرة نارية {time}",
   "Bright meteors and bolides detected by U.S. Government sensors since 1988, from NASA/JPL CNEOS, drawn where each was brightest (at that height when known) and sized by estimated impact energy. Events are posted days to weeks after they happen, and many smaller fireballs are never reported.": "شهب ساطعة وكرات نارية رصدتها مستشعرات حكومة الولايات المتحدة منذ 1988، من NASA/JPL CNEOS، مرسومة حيث كانت في ذروة سطوعها (على ذلك الارتفاع إن كان معروفًا) وبحجم يتبع طاقة الاصطدام المقدّرة. تُنشر الأحداث بعد أيام إلى أسابيع، وكثير من الكرات النارية الصغيرة لا يُبلَّغ عنها أبدًا.",
   "Fireballs": "الكرات النارية",
-  "fireball": "كرة نارية"
+  "fireball": "كرة نارية",
+  "Rising": "في صعود",
+  "Falling": "في هبوط",
+  "Not heard for 15+ min": "لم يُستقبل منذ 15+ دقيقة",
+  "Altitude {km} km": "الارتفاع {km} كم",
+  "Rising {rate} m/s": "يصعد {rate} م/ث",
+  "Falling {rate} m/s": "يهبط {rate} م/ث",
+  "Drifting {speed} km/h": "ينجرف {speed} كم/س",
+  "Temperature {temp} °C": "درجة الحرارة {temp} °م",
+  "Humidity {humidity}%": "الرطوبة {humidity}%",
+  "Pressure {hpa} hPa": "الضغط {hpa} هكتوباسكال",
+  "Last heard {time} UTC": "آخر استقبال {time} UTC",
+  "Predicted landing {time} UTC": "الهبوط المتوقع {time} UTC",
+  "Radiosonde {serial}": "مسبار لاسلكي {serial}",
+  "Reconnecting to the live feed": "جارٍ إعادة الاتصال بالبث المباشر",
+  "Radiosondes (weather balloons) heard in the last three hours by volunteer receiving stations, from SondeHub, drawn at their reported altitude. National weather services launch them twice a day, mostly near 00:00 and 12:00 UTC. Select one for its readings and SondeHub’s predicted path and landing. Coverage is only where volunteers listen, and sensor readings are uncalibrated.": "مسابير لاسلكية (بالونات طقس) استقبلتها محطات متطوعين خلال الساعات الثلاث الأخيرة، من SondeHub، مرسومة على ارتفاعها المُبلَّغ. تطلقها هيئات الأرصاد مرتين يوميًا، غالبًا قرب 00:00 و12:00 UTC. اختر أحدها لقراءاته ولمسار SondeHub المتوقع وموضع هبوطه. التغطية متاحة فقط حيث يستمع المتطوعون، وقراءات المستشعرات غير معايرة.",
+  "radiosonde": "مسبار لاسلكي",
+  "Weather Balloons": "بالونات الطقس"
 }
