@@ -1522,6 +1522,7 @@
   "src/layers/shipwrecks/index.test.mjs",
   "src/layers/shipwrecks/source.test.mjs",
   "src/data/shipwrecksProxy.test.mjs",
+  "src/layers/geology/records.test.mjs",
   "src/data/aircraftIconLayer.test.mjs",
   "src/app/sourceComposition.js",
   "src/app/sourceComposition.test.mjs",

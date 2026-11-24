@@ -529,6 +529,8 @@ export function createFossilsLayer({
         if (!visible(record)) continue;
         out.push({
           id: record.id,
+          // The marker's pick id, so Context finds the record it was opened for.
+          key: `${PICK_PREFIX}${record.id}`,
           name: describeFossilCollection(record).title,
           place: record.place,
           lat: record.lat,
