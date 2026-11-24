@@ -1,0 +1,57 @@
+{
+  "id": "nys-historic-districts",
+  "kind": "dataset",
+  "family": "infrastructure",
+  "title": "Historic districts, listed or eligible (NYS SHPO)",
+  "provider": "NYS SHPO",
+  "description": "About 2,000 New York historic district boundaries listed on or eligible for the State and National Registers. Buildings that contribute to a district can qualify for rehabilitation credits.",
+  "icon": "⬚",
+  "maintainer": "github:thejaywollin",
+  "coverage": {
+    "countries": ["US"],
+    "bbox": [-79.77, 40.48, -71.78, 45.02]
+  },
+  "source": {
+    "format": "arcgis",
+    "url": "https://services.arcgis.com/1xFZPtKn1wKC6POA/ArcGIS/rest/services/Building_District_USN_Polygons/FeatureServer/7",
+    "query": {
+      "where": "EligibilityDesc IN ('Listed','Eligible')",
+      "outFields": "USNName,EligibilityDesc"
+    },
+    "fetch": "browser-direct",
+    "view": {
+      "maxAltitudeM": 30000,
+      "sample": [-79.07, 43.08, -79.03, 43.11]
+    },
+    "cacheSeconds": 86400,
+    "maxBytes": 8388608,
+    "maxFeatures": 2000,
+    "maxPages": 1
+  },
+  "display": {
+    "color": "#c98500",
+    "label": "USNName",
+    "fields": ["EligibilityDesc"],
+    "colorBy": {
+      "field": "EligibilityDesc",
+      "colors": {
+        "Listed": "#c98500",
+        "Eligible": "#3987e5"
+      },
+      "labels": {
+        "Listed": "Listed district",
+        "Eligible": "Eligible district"
+      }
+    }
+  },
+  "licence": {
+    "name": "Published by NYS SHPO as ArcGIS web services for GIS use; no licence named",
+    "url": "https://cris.parks.ny.gov/crishelp/topics/map-interface-layers.html"
+  },
+  "attribution": {
+    "text": "Division for Historic Preservation, NYS Office of Parks, Recreation and Historic Preservation (CRIS)",
+    "url": "https://cris.parks.ny.gov/"
+  },
+  "status": "community",
+  "reviewed": "2026-11-24"
+}

@@ -1,0 +1,45 @@
+{
+  "id": "hud-opportunity-zones-2",
+  "kind": "dataset",
+  "family": "infrastructure",
+  "title": "Opportunity Zones 2.0, designated tracts (HUD)",
+  "provider": "HUD",
+  "description": "About 6,600 census tracts designated as Qualified Opportunity Zones in the 2026 round (Rev. Proc. 2026-14), with poverty rate and income ratio.",
+  "icon": "◈",
+  "maintainer": "github:thejaywollin",
+  "coverage": {
+    "countries": ["US", "PR", "GU", "VI", "AS", "MP"]
+  },
+  "source": {
+    "format": "arcgis",
+    "url": "https://services.arcgis.com/VTyQ9soqVukalItT/arcgis/rest/services/Opportunity_Zones_2/FeatureServer/0",
+    "query": {
+      "where": "DESIGNATED_OZ2 = 1",
+      "outFields": "GEOID,COUNTY,STATE,POVERTY_RATE,MFI_RATIO,RURAL_QOZ"
+    },
+    "fetch": "browser-direct",
+    "view": {
+      "maxAltitudeM": 50000,
+      "sample": [-79.07, 43.08, -79.03, 43.11]
+    },
+    "cacheSeconds": 86400,
+    "maxBytes": 8388608,
+    "maxFeatures": 2000,
+    "maxPages": 1
+  },
+  "display": {
+    "color": "#7a5af8",
+    "label": "GEOID",
+    "fields": ["COUNTY", "POVERTY_RATE"]
+  },
+  "licence": {
+    "name": "U.S. Government work (HUD): public domain",
+    "url": "https://hudgis-hud.opendata.arcgis.com/"
+  },
+  "attribution": {
+    "text": "U.S. Department of Housing and Urban Development; designations by the U.S. Department of the Treasury",
+    "url": "https://home.treasury.gov/policy-issues/tax-policy/data-transparency/qualified-opportunity-zones"
+  },
+  "status": "community",
+  "reviewed": "2026-11-24"
+}

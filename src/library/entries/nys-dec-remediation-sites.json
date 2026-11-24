@@ -1,0 +1,36 @@
+{
+  "id": "nys-dec-remediation-sites",
+  "kind": "dataset",
+  "family": "environment",
+  "title": "Environmental remediation sites (NYS DEC)",
+  "provider": "NYS DEC",
+  "description": "About 6,000 New York cleanup sites: State Superfund, Brownfield Cleanup, Environmental Restoration, Voluntary Cleanup and RCRA corrective action, with DEC site class.",
+  "icon": "☣",
+  "maintainer": "github:thejaywollin",
+  "coverage": {
+    "countries": ["US"],
+    "bbox": [-79.77, 40.48, -71.78, 45.02]
+  },
+  "source": {
+    "format": "json",
+    "url": "https://data.ny.gov/resource/c6ci-rzpg.json?$select=program_number,program_facility_name,program_type,siteclass,locality,latitude,longitude&$group=program_number,program_facility_name,program_type,siteclass,locality,latitude,longitude&$limit=10000",
+    "fetch": "browser-direct",
+    "cacheSeconds": 86400,
+    "maxFeatures": 10000
+  },
+  "display": {
+    "color": "#d55181",
+    "label": "program_facility_name",
+    "fields": ["program_type", "siteclass", "locality"]
+  },
+  "licence": {
+    "name": "OPEN-NY terms of use",
+    "url": "https://data.ny.gov/download/77gx-ii52/application%2Fpdf"
+  },
+  "attribution": {
+    "text": "New York State Department of Environmental Conservation, via data.ny.gov",
+    "url": "https://data.ny.gov/d/c6ci-rzpg"
+  },
+  "status": "community",
+  "reviewed": "2026-11-24"
+}
