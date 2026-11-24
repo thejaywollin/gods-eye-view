@@ -4364,5 +4364,69 @@
   "Reconnecting to the live feed": "正在重新连接实时数据",
   "Radiosondes (weather balloons) heard in the last three hours by volunteer receiving stations, from SondeHub, drawn at their reported altitude. National weather services launch them twice a day, mostly near 00:00 and 12:00 UTC. Select one for its readings and SondeHub’s predicted path and landing. Coverage is only where volunteers listen, and sensor readings are uncalibrated.": "过去三小时内由志愿者接收站收到的探空仪（气象气球），数据来自 SondeHub，按报告高度绘制。各国气象部门每天施放两次，多在 00:00 和 12:00 UTC 前后。选中一个可查看其读数及 SondeHub 预测的路径和着陆点。仅在有志愿者接收的地区有覆盖，传感器读数未经校准。",
   "radiosonde": "探空仪",
-  "Weather Balloons": "气象气球"
+  "Weather Balloons": "气象气球",
+  "{unit} Formation": "{unit}组",
+  "Fossils of the {formation}": "{formation}组的化石",
+  "Fossil collection {id}": "化石采集点 {id}",
+  "Fossils unavailable": "化石数据不可用",
+  "Age unknown": "年代未知",
+  "Zoom in to a region to load fossils": "放大到某个区域以加载化石",
+  "Showing the first {count} occurrences in view; zoom in for all": "显示视图中前 {count} 条产出记录；放大可查看全部",
+  "Paleobiology Database · click a marker for its taxa": "Paleobiology Database · 点击标记查看其分类群",
+  "Fossil occurrences from the Paleobiology Database, grouped by the collection (site) they come from. Colour is the geologic period of the collection; marker size grows with the number of occurrences. They load for the area in view once you zoom in to a region. Click a chip to hide or show a period.": "来自 Paleobiology Database 的化石产出记录，按其所属的采集点（产地）分组。颜色表示采集点的地质时代，标记大小随产出数量增大。放大到某个区域后，会加载视图范围内的数据。点击标签可隐藏或显示某个时代。",
+  "up to {metres} m": "最厚 {metres} 米",
+  "Unnamed unit": "未命名单元",
+  "No geologic map covers this point": "没有地质图覆盖此点",
+  "Column: {name}": "柱状剖面：{name}",
+  "{metres} m thick": "厚 {metres} 米",
+  "Record reaches back {age}": "记录可追溯到 {age}",
+  "No Macrostrat column here (mostly North America, New Zealand and parts of the oceans)": "此处没有 Macrostrat 柱状剖面（主要覆盖北美、新西兰和部分海洋）",
+  "Geology at {lat}, {lon}": "{lat}, {lon} 处的地质",
+  "{name} Member": "{name}段",
+  "{name} Formation": "{name}组",
+  "{name} Group": "{name}群",
+  "Lithology: {list}": "岩性：{list}",
+  "Environment: {list}": "沉积环境：{list}",
+  "Exposed at the surface": "出露地表",
+  "Part of the Macrostrat answer is missing": "Macrostrat 的部分结果缺失",
+  "Macrostrat unavailable": "Macrostrat 不可用",
+  "Drilling…": "钻探中…",
+  "No geologic map unit": "无地质图单元",
+  "No column here": "此处没有柱状剖面",
+  "Click the ground to see the rock column beneath it": "点击地面以查看其下方的岩层柱",
+  "Summary": "概要",
+  "Macrostrat geologic map unit and stratigraphic column at the point you click, youngest rock at the top. Choose a unit for its lithology, depositional environment, thickness and fossil count. Columns cover North America in detail and some other regions; the geologic map covers most of the world. Data CC BY 4.0, Macrostrat.": "所点位置的 Macrostrat 地质图单元和地层柱状剖面，最新的岩层在最上方。选择一个单元可查看其岩性、沉积环境、厚度和化石数量。柱状剖面详细覆盖北美和部分其他地区；地质图覆盖全球大部分地区。数据 CC BY 4.0，Macrostrat。",
+  "Stratigraphic column, youngest unit first": "地层柱状剖面，最新单元在前",
+  "Quaternary": "第四纪",
+  "Neogene": "新近纪",
+  "Paleogene": "古近纪",
+  "Cretaceous": "白垩纪",
+  "Jurassic": "侏罗纪",
+  "Triassic": "三叠纪",
+  "Permian": "二叠纪",
+  "Carboniferous": "石炭纪",
+  "Devonian": "泥盆纪",
+  "Silurian": "志留纪",
+  "Ordovician": "奥陶纪",
+  "Cambrian": "寒武纪",
+  "Precambrian": "前寒武纪",
+  "fossil site": "化石产地",
+  "Fossils": "化石",
+  "Stratigraphy": "地层",
+  "Geology": "地质",
+  "{count} occurrences": {
+    "other": "{count} 条产出记录"
+  },
+  "+{count} more taxa": {
+    "other": "另有 {count} 个分类群"
+  },
+  "{count} units": {
+    "other": "{count} 个单元"
+  },
+  "{count} fossil occurrences in the column": {
+    "other": "柱状剖面中 {count} 条化石产出记录"
+  },
+  "{count} fossil occurrences": {
+    "other": "{count} 条化石产出记录"
+  }
 }

@@ -87,6 +87,7 @@ import nwsActiveAlerts from './entries/nws-active-alerts.json' with { type: 'jso
 import nyStatewideImagery from './entries/ny-statewide-imagery.json' with { type: 'json' };
 import oaklandCountyMi from './entries/oakland-county-mi.json' with { type: 'json' };
 import ohStatewideImagery from './entries/oh-statewide-imagery.json' with { type: 'json' };
+import opentopomap from './entries/opentopomap.json' with { type: 'json' };
 import orStatewideImagery from './entries/or-statewide-imagery.json' with { type: 'json' };
 import paStatewideImagery from './entries/pa-statewide-imagery.json' with { type: 'json' };
 import plOrtofotomapa from './entries/pl-ortofotomapa.json' with { type: 'json' };
@@ -186,6 +187,7 @@ export const LIBRARY_MANIFESTS = Object.freeze([
   nyStatewideImagery,
   oaklandCountyMi,
   ohStatewideImagery,
+  opentopomap,
   orStatewideImagery,
   paStatewideImagery,
   plOrtofotomapa,

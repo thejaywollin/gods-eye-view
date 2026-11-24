@@ -1,0 +1,30 @@
+{
+  "id": "opentopomap",
+  "kind": "tiles",
+  "family": "imagery",
+  "title": "Global topographic map (OpenTopoMap)",
+  "provider": "OpenTopoMap",
+  "description": "Topographic map of the whole world from OpenStreetMap and SRTM elevation: contour lines, hill shading, peaks, rivers, roads and trails.",
+  "icon": "⛰",
+  "maintainer": "github:gods-eye-view-local",
+  "coverage": { "global": true },
+  "source": {
+    "format": "xyz",
+    "url": "https://tile.opentopomap.org/{z}/{x}/{y}.png",
+    "fetch": "browser-direct",
+    "cacheSeconds": 86400,
+    "minZoom": 0,
+    "maxZoom": 17
+  },
+  "display": { "opacity": 1 },
+  "licence": {
+    "name": "Map style CC BY-SA 3.0 (OpenTopoMap); data ODbL (OpenStreetMap contributors), SRTM",
+    "url": "https://opentopomap.org/about"
+  },
+  "attribution": {
+    "text": "© OpenStreetMap contributors, SRTM · map style © OpenTopoMap (CC BY-SA)",
+    "url": "https://opentopomap.org/about"
+  },
+  "status": "community",
+  "reviewed": "2026-11-24"
+}

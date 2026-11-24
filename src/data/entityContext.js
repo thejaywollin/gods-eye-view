@@ -105,6 +105,7 @@ const KINDS = Object.freeze({
     moving: true,
     headline: ['altitudeM', 'verticalRateMps'],
   },
+  fossils: { kind: msg('fossil site'), icon: 'location_on' },
 });
 
 /** Fields a record may name itself by, best first. */

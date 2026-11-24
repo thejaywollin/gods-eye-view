@@ -291,7 +291,7 @@ not toggle this layer yet (prompt budget, as for the airspace layer).
 
 ## Fireballs — NASA/JPL CNEOS
 
-The Events group includes **Fireballs** (`fireballs`, share-link token `03`),
+The Events group includes **Fireballs** (`fireballs`, share-link token `04`),
 off by default. `/api/fireballs/events` reads the JPL CNEOS Fireball Data API
 (`ssd-api.jpl.nasa.gov/fireball.api?req-loc=true`: every located event since
 1988, about a thousand rows), because JPL serves no CORS headers. The proxy
@@ -311,6 +311,40 @@ event by name (`Fireball <UTC time>`), keyed by its pick id, with time, speed
 and energies. Events are posted days to weeks after they
 happen, and the list is not a complete record of meteors. Voice control does
 not name the layer yet.
+
+## Geology — Fossils and Stratigraphy
+
+A **Geology** group, between Wildlife and Weather, holds two layers, both off
+by default and both read directly by the browser from keyless, CORS-enabled
+APIs (CC BY 4.0); nothing is proxied, cached on the server or stored.
+
+**Fossils** (`fossils`, share-link token `06`) asks the Paleobiology Database
+(`data1.2/occs/list.json`) for the fossil occurrences in view when the camera
+stops, once the view is no wider than 12° (a view across the antimeridian is
+asked as two boxes, and a view that has not moved by 0.05° is not asked
+again). At most 5,000 occurrences are read per view; a capped answer says so
+in the row. Occurrences are grouped into one marker per collection (dig site
+or locality), coloured by the geologic period of the collection's age span
+(CGMW colours, ICS 2024/12 boundaries) and sized by its occurrence count. The
+period chips are the legend and hide or show a period. A marker's card gives
+the period, interval and age, formation and member, place, the classes found,
+the occurrence count and up to eight taxa, and opens the collection's PBDB
+page.
+
+**Stratigraphy** (`stratigraphy`, share-link token `07`) is a probe: while it
+is on, a click on bare ground (not on another layer's marker or card) drops a
+pin and asks Macrostrat for the stratigraphic column at that point
+(`api/v2/units`), the most detailed geologic map unit there
+(`api/v2/geologic_units/map`) and the column's name (`api/v2/columns`). The
+card shows the map unit with its lithology and description and a column
+summary (unit count, total thickness, oldest age, fossil occurrences); the
+row lists the column's units youngest first, and choosing one shows its
+lithology, environment, thickness and fossils. Columns cover North America in
+detail and a few other regions; the map covers most of the world. When one of
+the requests fails the answer is shown as partial.
+
+The Data Library also gains **OpenTopoMap** (`opentopomap`, token `2l`), a
+global topographic raster (OpenStreetMap and SRTM; style CC BY-SA 3.0).
 
 ## Wildlife Sightings — iNaturalist and Acartia
 
@@ -1543,7 +1577,7 @@ forecast's valid time. A failed refresh keeps the last forecast drawn with the
 error in the row; stats turn stale after 30 minutes without a new run. OVATION
 is the chance of aurora overhead, not of seeing it: it says nothing about
 daylight or cloud. Voice control does not name the layer yet.
-Weather Balloons (`radiosondes`, default off, Weather group, share token `03`)
+Weather Balloons (`radiosondes`, default off, Weather group, share token `05`)
 shows radiosondes that volunteer stations hear, from SondeHub. SondeHub asks
 clients not to poll its API, so the browser reads only the local mirror,
 `/api/sondehub/latest`, every 15 seconds. On its first request in a session the
@@ -6474,6 +6508,8 @@ its criteria cannot be silently ignored.
 | Fire Perimeters 🔥                   | NIFC WFIGS current interagency perimeters (keyless, paged past the 2000-record cap); InciWeb catalog + incident page origin and update time checks for verified incident-page links                                                                                                                                                                                                                                                                                                                                                                                                                        | `src/layers/perimeters/` via `src/app/layers/perimeters.js`                                                                                               | `/api/fire-perimeters` + `/api/fire-perimeters/inciweb/*`                                                                    | 5 min (server caches: catalog 1 h; publication 30 min)                                                                      |
 | Prohibited & Restricted Airspace 🚫  | FAA Special Use Airspace prohibited (P) and restricted (R) zones (keyless FeatureServer, simplified geometry)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              | `src/layers/droneAirspace/` via `src/app/layers/droneAirspace.js`                                                                                         | `/api/drone-airspace`                                                                                                        | 1 h (server cache 1 h; stale-on-error)                                                                                      |
 | Shipwrecks ⚓ (`shipwrecks`)         | EMODnet Human Activities heritage shipwrecks (European waters, keyless WFS, CC BY 4.0) and Wikidata (notable wrecks worldwide, keyless, CC0)                                                                                                                                                                                                                                                                                                                                                                                                                                                               | `src/layers/shipwrecks/` via `src/app/layers/shipwrecks.js`                                                                                               | `/api/shipwrecks`                                                                                                            | 6 h page check; server refresh once a day (stale-on-error up to 7 days)                                                     |
+| Fossils 🐚 (`fossils`)               | Paleobiology Database fossil occurrences in view, one marker per collection, coloured by period (keyless, browser-direct, CC BY 4.0)                                                                                                                                                                                                                                                                                                                                                                                                                                                                       | `src/layers/geology/` via `src/app/layers/geology.js`                                                                                                     | `paleobiodb.org` (browser-direct)                                                                                            | When the camera stops; hourly for a still view                                                                              |
+| Stratigraphy 🪨 (`stratigraphy`)     | Macrostrat stratigraphic column and geologic map unit at a clicked point (keyless, browser-direct, CC BY 4.0)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              | `src/layers/geology/` via `src/app/layers/geology.js`                                                                                                     | `macrostrat.org` (browser-direct)                                                                                            | On each click                                                                                                               |
 | News ◆ (`news`)                      | The last 24 h of reports in two sections, Conflicts and Local, with hotspots, outlines and disputed areas: from a news server (`GEV_NEWS_ORIGIN`), else Core's own reading of GDELT 2.0 events (no key), Liveuamap (`LIVEUAMAP_API_KEY`) and World News API (`WORLDNEWSAPI_KEY`)                                                                                                                                                                                                                                                                                                                           | `src/layers/news/` via `src/app/layers/news.js`; panel `src/ui/newsPanel.js`, `src/ui/news/`; server `server/providers/news.js`, `server/providers/news/` | `/api/news/hotspots`, `/api/news/feed`, `/api/news/outline` (forwarded to `GEV_NEWS_ORIGIN` when set, else answered by Core) | 2 min map refresh; Local re-read when the camera settles 0.8 s in a new half-degree cell below 3,000 km                     |
 | Wildlife Sightings 🦉                | iNaturalist wildlife observed within 48 h (whales 7 d), per view; Acartia Salish Sea marine mammal coverage (keyless)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | `src/layers/wildlifeSightings/` via `src/app/layers/wildlifeSightings.js`                                                                                 | `/api/inaturalist/observations`, `/api/inaturalist/grid`, `/api/acartia/sightings`                                           | camera moveEnd (600 ms debounce; enable settles 300 ms) + 5 min (observations 5 / 10 min; tiles 15 min; stale ≤ 1 h / 24 h) |
 

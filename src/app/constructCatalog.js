@@ -37,6 +37,10 @@ import { createApplicationGnssIntegrity } from './layers/gnss.js';
 import { createApplicationGhostMaps } from './layers/ghostMaps.js';
 import { createApplicationShipwrecks } from './layers/shipwrecks.js';
 import { createApplicationFireballs } from './layers/fireballs.js';
+import {
+  createApplicationFossils,
+  createApplicationStratigraphy,
+} from './layers/geology.js';
 import { createApplicationDroneAirspace } from './layers/droneAirspace.js';
 import { createApplicationNews } from './layers/news.js';
 import { createApplicationWildlifeSightings } from './layers/wildlifeSightings.js';
@@ -161,6 +165,8 @@ export function createApplicationCatalog({
         createApplicationGhostMaps({ source: sources['s2-ghostmaps'] }),
         createApplicationShipwrecks({ source: sources.shipwrecks }),
         createApplicationFireballs({ source: sources.fireballs }),
+        createApplicationFossils({ source: sources.fossils }),
+        createApplicationStratigraphy({ source: sources.stratigraphy }),
         createApplicationDroneAirspace({
           source: sources['drone-airspace'],
         }),

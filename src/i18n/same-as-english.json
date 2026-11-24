@@ -761,7 +761,8 @@
     "Kp {kp}",
     "Altitude {km} km",
     "Radiosonde {serial}",
-    "radiosonde"
+    "radiosonde",
+    "{count} occurrences"
   ],
   "it": [
     "1 min/s",
@@ -996,7 +997,9 @@
     "3D",
     "KT",
     "{seconds} s",
-    "Kp {kp}"
+    "Kp {kp}",
+    "Neogene",
+    "Paleogene"
   ],
   "ja": [
     "1090 MHz",

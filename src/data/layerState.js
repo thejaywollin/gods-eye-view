@@ -669,6 +669,7 @@ export const LAYER_STATE_REGISTRY = Object.freeze([
     disposition: 'enabled+options',
     optionOwner: 'flights',
   }),
+  Object.freeze({ id: 'fossils', token: '06', disposition: 'enabled-only' }),
   Object.freeze({
     id: 'gnss-integrity',
     token: '3',
@@ -745,6 +746,11 @@ export const LAYER_STATE_REGISTRY = Object.freeze([
   Object.freeze({ id: 'sea-marks', token: '6', disposition: 'enabled-only' }),
   Object.freeze({ id: 'shipwrecks', token: '01', disposition: 'enabled-only' }),
   Object.freeze({ id: 'ski-pistes', token: '7', disposition: 'enabled-only' }),
+  Object.freeze({
+    id: 'stratigraphy',
+    token: '07',
+    disposition: 'enabled-only',
+  }),
   Object.freeze({
     id: 'street-level',
     token: '0',

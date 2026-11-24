@@ -4364,5 +4364,69 @@
   "Reconnecting to the live feed": "ライブフィードに再接続中",
   "Radiosondes (weather balloons) heard in the last three hours by volunteer receiving stations, from SondeHub, drawn at their reported altitude. National weather services launch them twice a day, mostly near 00:00 and 12:00 UTC. Select one for its readings and SondeHub’s predicted path and landing. Coverage is only where volunteers listen, and sensor readings are uncalibrated.": "過去 3 時間にボランティアの受信局が捉えたラジオゾンデ（気象観測気球）。SondeHub のデータを報告高度に描画します。各国の気象機関が 1 日 2 回、主に 00:00 と 12:00 UTC ごろに放球します。選択すると観測値と、SondeHub が予測した経路・着地点を表示します。受信範囲はボランティアが聞いている地域に限られ、センサー値は未校正です。",
   "radiosonde": "ラジオゾンデ",
-  "Weather Balloons": "気象観測気球"
+  "Weather Balloons": "気象観測気球",
+  "{unit} Formation": "{unit}層",
+  "Fossils of the {formation}": "{formation}層の化石",
+  "Fossil collection {id}": "化石コレクション {id}",
+  "Fossils unavailable": "化石を取得できません",
+  "Age unknown": "年代不明",
+  "Zoom in to a region to load fossils": "化石を読み込むには地域を拡大してください",
+  "Showing the first {count} occurrences in view; zoom in for all": "表示範囲の最初の {count} 件を表示中。すべて見るには拡大してください",
+  "Paleobiology Database · click a marker for its taxa": "Paleobiology Database · マーカーをクリックすると分類群を表示",
+  "Fossil occurrences from the Paleobiology Database, grouped by the collection (site) they come from. Colour is the geologic period of the collection; marker size grows with the number of occurrences. They load for the area in view once you zoom in to a region. Click a chip to hide or show a period.": "Paleobiology Database の化石産出記録を、産出したコレクション（産地）ごとにまとめています。色はコレクションの地質時代、マーカーの大きさは産出件数を表します。地域を拡大すると表示範囲の分が読み込まれます。チップをクリックすると時代ごとに表示・非表示を切り替えます。",
+  "up to {metres} m": "最大 {metres} m",
+  "Unnamed unit": "名称のない単元",
+  "No geologic map covers this point": "この地点を含む地質図はありません",
+  "Column: {name}": "柱状図: {name}",
+  "{metres} m thick": "層厚 {metres} m",
+  "Record reaches back {age}": "記録は {age} までさかのぼります",
+  "No Macrostrat column here (mostly North America, New Zealand and parts of the oceans)": "ここには Macrostrat の柱状図がありません（主に北米、ニュージーランド、海洋の一部）",
+  "Geology at {lat}, {lon}": "{lat}, {lon} の地質",
+  "{name} Member": "{name}部層",
+  "{name} Formation": "{name}層",
+  "{name} Group": "{name}層群",
+  "Lithology: {list}": "岩相: {list}",
+  "Environment: {list}": "堆積環境: {list}",
+  "Exposed at the surface": "地表に露出",
+  "Part of the Macrostrat answer is missing": "Macrostrat の応答の一部が欠けています",
+  "Macrostrat unavailable": "Macrostrat を利用できません",
+  "Drilling…": "掘削中…",
+  "No geologic map unit": "地質図の単元なし",
+  "No column here": "ここには柱状図がありません",
+  "Click the ground to see the rock column beneath it": "地面をクリックすると、その下の地層を表示します",
+  "Summary": "概要",
+  "Macrostrat geologic map unit and stratigraphic column at the point you click, youngest rock at the top. Choose a unit for its lithology, depositional environment, thickness and fossil count. Columns cover North America in detail and some other regions; the geologic map covers most of the world. Data CC BY 4.0, Macrostrat.": "クリックした地点の Macrostrat 地質図単元と地層柱状図です。最も新しい岩石が上になります。単元を選ぶと岩相、堆積環境、層厚、化石数を表示します。柱状図は北米を詳しく、ほかの一部地域もカバーし、地質図はほぼ全世界をカバーします。データ CC BY 4.0、Macrostrat。",
+  "Stratigraphic column, youngest unit first": "地層柱状図（新しい単元から順に）",
+  "Quaternary": "第四紀",
+  "Neogene": "新第三紀",
+  "Paleogene": "古第三紀",
+  "Cretaceous": "白亜紀",
+  "Jurassic": "ジュラ紀",
+  "Triassic": "三畳紀",
+  "Permian": "ペルム紀",
+  "Carboniferous": "石炭紀",
+  "Devonian": "デボン紀",
+  "Silurian": "シルル紀",
+  "Ordovician": "オルドビス紀",
+  "Cambrian": "カンブリア紀",
+  "Precambrian": "先カンブリア時代",
+  "fossil site": "化石産地",
+  "Fossils": "化石",
+  "Stratigraphy": "層序",
+  "Geology": "地質",
+  "{count} occurrences": {
+    "other": "{count} 件の産出"
+  },
+  "+{count} more taxa": {
+    "other": "ほか {count} 分類群"
+  },
+  "{count} units": {
+    "other": "{count} 単元"
+  },
+  "{count} fossil occurrences in the column": {
+    "other": "柱状図中の化石産出 {count} 件"
+  },
+  "{count} fossil occurrences": {
+    "other": "化石産出 {count} 件"
+  }
 }
