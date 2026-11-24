@@ -4442,5 +4442,16 @@
   "NOAA OVATION forecast of the chance of seeing aurora overhead, about 30 to 90 minutes ahead, drawn 110 km up. Kp is the planetary geomagnetic index (0 to 9); G, R and S are NOAA’s storm, radio blackout and radiation scales (0 to 5). A southward (negative) Bz feeds stronger aurora. Aurora is only visible from the ground at night under clear skies.": "NOAA-OVATION-Vorhersage der Wahrscheinlichkeit, Polarlichter über sich zu sehen, etwa 30 bis 90 Minuten im Voraus, in 110 km Höhe dargestellt. Kp ist der planetare geomagnetische Index (0 bis 9); G, R und S sind die NOAA-Skalen für Sturm, Funkausfall und Strahlung (0 bis 5). Ein südwärts gerichtetes (negatives) Bz verstärkt Polarlichter. Vom Boden aus sind Polarlichter nur nachts bei klarem Himmel sichtbar.",
   "Chance of aurora ≥ {percent}%": "Polarlicht-Wahrscheinlichkeit ≥ {percent} %",
   "Aurora": "Polarlichter",
-  "Kp {kp}": "Kp {kp}"
+  "Kp {kp}": "Kp {kp}",
+  "Last 30 days": "Letzte 30 Tage",
+  "Last 12 months": "Letzte 12 Monate",
+  "Older": "Älter",
+  "Estimated impact energy {kt} kt TNT": "Geschätzte Einschlagenergie {kt} kt TNT",
+  "Radiated energy {energy} × 10¹⁰ J": "Abgestrahlte Energie {energy} × 10¹⁰ J",
+  "Peak brightness at {km} km": "Größte Helligkeit in {km} km Höhe",
+  "Speed {speed} km/s": "Geschwindigkeit {speed} km/s",
+  "Fireball {time}": "Feuerkugel {time}",
+  "Bright meteors and bolides detected by U.S. Government sensors since 1988, from NASA/JPL CNEOS, drawn where each was brightest (at that height when known) and sized by estimated impact energy. Events are posted days to weeks after they happen, and many smaller fireballs are never reported.": "Helle Meteore und Boliden, von Sensoren der US-Regierung seit 1988 erfasst, aus NASA/JPL CNEOS. Dargestellt dort, wo sie am hellsten waren (in dieser Höhe, wenn bekannt), Größe nach geschätzter Einschlagenergie. Ereignisse werden Tage bis Wochen später veröffentlicht, und viele kleinere Feuerkugeln werden nie gemeldet.",
+  "Fireballs": "Feuerkugeln",
+  "fireball": "Feuerkugel"
 }

@@ -4336,5 +4336,16 @@
   "NOAA OVATION forecast of the chance of seeing aurora overhead, about 30 to 90 minutes ahead, drawn 110 km up. Kp is the planetary geomagnetic index (0 to 9); G, R and S are NOAA’s storm, radio blackout and radiation scales (0 to 5). A southward (negative) Bz feeds stronger aurora. Aurora is only visible from the ground at night under clear skies.": "NOAA OVATION による、頭上でオーロラが見える確率の予報（約 30〜90 分先）。高度 110 km に描画。Kp は惑星規模の地磁気指数（0〜9）、G・R・S は NOAA の磁気嵐・電波障害・放射線の規模（0〜5）です。南向き（負）の Bz はオーロラを強めます。地上からオーロラが見えるのは、晴れた夜だけです。",
   "Chance of aurora ≥ {percent}%": "オーロラの確率 {percent}% 以上",
   "Aurora": "オーロラ",
-  "Kp {kp}": "Kp {kp}"
+  "Kp {kp}": "Kp {kp}",
+  "Last 30 days": "過去 30 日",
+  "Last 12 months": "過去 12 か月",
+  "Older": "それ以前",
+  "Estimated impact energy {kt} kt TNT": "推定衝突エネルギー {kt} kt TNT",
+  "Radiated energy {energy} × 10¹⁰ J": "放射エネルギー {energy} × 10¹⁰ J",
+  "Peak brightness at {km} km": "最大光度の高度 {km} km",
+  "Speed {speed} km/s": "速度 {speed} km/s",
+  "Fireball {time}": "火球 {time}",
+  "Bright meteors and bolides detected by U.S. Government sensors since 1988, from NASA/JPL CNEOS, drawn where each was brightest (at that height when known) and sized by estimated impact energy. Events are posted days to weeks after they happen, and many smaller fireballs are never reported.": "1988 年以降に米国政府のセンサーが捉えた明るい流星や火球（NASA/JPL CNEOS）。最も明るくなった地点（わかる場合はその高度）に描画し、推定衝突エネルギーで大きさを変えています。発生から数日〜数週間後に公開され、小さな火球の多くは報告されません。",
+  "Fireballs": "火球",
+  "fireball": "火球"
 }

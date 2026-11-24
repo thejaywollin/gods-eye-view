@@ -4548,5 +4548,16 @@
   "NOAA OVATION forecast of the chance of seeing aurora overhead, about 30 to 90 minutes ahead, drawn 110 km up. Kp is the planetary geomagnetic index (0 to 9); G, R and S are NOAA’s storm, radio blackout and radiation scales (0 to 5). A southward (negative) Bz feeds stronger aurora. Aurora is only visible from the ground at night under clear skies.": "Pronóstico OVATION de la NOAA de la probabilidad de ver auroras sobre la vertical, con unos 30 a 90 minutos de antelación, dibujado a 110 km de altura. Kp es el índice geomagnético planetario (0 a 9); G, R y S son las escalas de la NOAA de tormenta, apagón de radio y radiación (0 a 5). Un Bz hacia el sur (negativo) alimenta auroras más intensas. La aurora solo es visible desde el suelo de noche y con cielo despejado.",
   "Chance of aurora ≥ {percent}%": "Probabilidad de aurora ≥ {percent} %",
   "Aurora": "Auroras",
-  "Kp {kp}": "Kp {kp}"
+  "Kp {kp}": "Kp {kp}",
+  "Last 30 days": "Últimos 30 días",
+  "Last 12 months": "Últimos 12 meses",
+  "Older": "Más antiguos",
+  "Estimated impact energy {kt} kt TNT": "Energía de impacto estimada {kt} kt de TNT",
+  "Radiated energy {energy} × 10¹⁰ J": "Energía radiada {energy} × 10¹⁰ J",
+  "Peak brightness at {km} km": "Brillo máximo a {km} km",
+  "Speed {speed} km/s": "Velocidad {speed} km/s",
+  "Fireball {time}": "Bólido {time}",
+  "Bright meteors and bolides detected by U.S. Government sensors since 1988, from NASA/JPL CNEOS, drawn where each was brightest (at that height when known) and sized by estimated impact energy. Events are posted days to weeks after they happen, and many smaller fireballs are never reported.": "Meteoros brillantes y bólidos detectados por sensores del Gobierno de EE. UU. desde 1988, de NASA/JPL CNEOS, dibujados donde fueron más brillantes (a esa altura cuando se conoce) y con tamaño según la energía de impacto estimada. Los eventos se publican días o semanas después, y muchos bólidos pequeños nunca se notifican.",
+  "Fireballs": "Bólidos",
+  "fireball": "bólido"
 }

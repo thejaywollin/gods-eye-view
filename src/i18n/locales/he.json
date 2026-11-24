@@ -4548,5 +4548,16 @@
   "NOAA OVATION forecast of the chance of seeing aurora overhead, about 30 to 90 minutes ahead, drawn 110 km up. Kp is the planetary geomagnetic index (0 to 9); G, R and S are NOAA’s storm, radio blackout and radiation scales (0 to 5). A southward (negative) Bz feeds stronger aurora. Aurora is only visible from the ground at night under clear skies.": "תחזית OVATION של NOAA לסיכוי לראות זוהר מעל הראש, כ־30 עד 90 דקות מראש, מצוירת בגובה 110 ק״מ. Kp הוא המדד הגאומגנטי הפלנטרי (0 עד 9); G,‏ R ו־S הם סולמות NOAA לסערה, להפסקת קשר רדיו ולקרינה (0 עד 5). Bz דרומי (שלילי) מזין זוהר חזק יותר. הזוהר נראה מהקרקע רק בלילה ובשמיים בהירים.",
   "Chance of aurora ≥ {percent}%": "סיכוי לזוהר ≥ {percent}%",
   "Aurora": "זוהר קוטבי",
-  "Kp {kp}": "Kp {kp}"
+  "Kp {kp}": "Kp {kp}",
+  "Last 30 days": "30 הימים האחרונים",
+  "Last 12 months": "12 החודשים האחרונים",
+  "Older": "ישנים יותר",
+  "Estimated impact energy {kt} kt TNT": "אנרגיית פגיעה משוערת {kt} קילוטון TNT",
+  "Radiated energy {energy} × 10¹⁰ J": "אנרגיה שנפלטה {energy} × 10¹⁰ ג׳ול",
+  "Peak brightness at {km} km": "שיא בהירות בגובה {km} ק״מ",
+  "Speed {speed} km/s": "מהירות {speed} ק״מ/ש׳",
+  "Fireball {time}": "כדור אש {time}",
+  "Bright meteors and bolides detected by U.S. Government sensors since 1988, from NASA/JPL CNEOS, drawn where each was brightest (at that height when known) and sized by estimated impact energy. Events are posted days to weeks after they happen, and many smaller fireballs are never reported.": "מטאורים בהירים ובולידים שזוהו בחיישני ממשלת ארה״ב מאז 1988, מ־NASA/JPL CNEOS, מצוירים במקום שבו היו בהירים ביותר (בגובה זה כשהוא ידוע) ובגודל לפי אנרגיית הפגיעה המשוערת. האירועים מתפרסמים ימים עד שבועות לאחר מכן, ורבים מכדורי האש הקטנים אינם מדווחים לעולם.",
+  "Fireballs": "כדורי אש",
+  "fireball": "כדור אש"
 }

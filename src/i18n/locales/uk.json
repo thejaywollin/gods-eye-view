@@ -4654,5 +4654,16 @@
   "NOAA OVATION forecast of the chance of seeing aurora overhead, about 30 to 90 minutes ahead, drawn 110 km up. Kp is the planetary geomagnetic index (0 to 9); G, R and S are NOAA’s storm, radio blackout and radiation scales (0 to 5). A southward (negative) Bz feeds stronger aurora. Aurora is only visible from the ground at night under clear skies.": "Прогноз NOAA OVATION імовірності побачити полярне сяйво в зеніті приблизно на 30–90 хвилин наперед, показаний на висоті 110 км. Kp — планетарний геомагнітний індекс (від 0 до 9); G, R і S — шкали NOAA для бур, радіоперешкод і радіації (від 0 до 5). Південне (від’ємне) Bz посилює сяйва. Із землі сяйво видно лише вночі за ясного неба.",
   "Chance of aurora ≥ {percent}%": "Імовірність сяйва ≥ {percent}%",
   "Aurora": "Полярне сяйво",
-  "Kp {kp}": "Kp {kp}"
+  "Kp {kp}": "Kp {kp}",
+  "Last 30 days": "Останні 30 днів",
+  "Last 12 months": "Останні 12 місяців",
+  "Older": "Раніше",
+  "Estimated impact energy {kt} kt TNT": "Оцінка енергії удару {kt} кт ТНТ",
+  "Radiated energy {energy} × 10¹⁰ J": "Випромінена енергія {energy} × 10¹⁰ Дж",
+  "Peak brightness at {km} km": "Пік яскравості на висоті {km} км",
+  "Speed {speed} km/s": "Швидкість {speed} км/с",
+  "Fireball {time}": "Болід {time}",
+  "Bright meteors and bolides detected by U.S. Government sensors since 1988, from NASA/JPL CNEOS, drawn where each was brightest (at that height when known) and sized by estimated impact energy. Events are posted days to weeks after they happen, and many smaller fireballs are never reported.": "Яскраві метеори й боліди, зафіксовані датчиками уряду США з 1988 року, за даними NASA/JPL CNEOS. Показані там, де вони були найяскравіші (на цій висоті, якщо вона відома), розмір — за оцінкою енергії удару. Події публікуються через дні чи тижні, а багато менших болідів не потрапляють у звіти.",
+  "Fireballs": "Боліди",
+  "fireball": "болід"
 }

@@ -98,13 +98,18 @@ function withPublishedBase(
 }
 
 // The ledger before Wildlife Sightings took the last digit and News,
-// Shipwrecks, Rail and Aurora the first pairs, for the allocation rules written
-// against it.
+// Shipwrecks, Rail, Aurora and Fireballs the first pairs, for the allocation
+// rules written against it.
 const beforeLastDigitRows = reservationRows.filter(
   ([id]) =>
-    !['wildlife-sightings', 'news', 'shipwrecks', 'rail', 'aurora'].includes(
-      id,
-    ),
+    ![
+      'wildlife-sightings',
+      'news',
+      'shipwrecks',
+      'rail',
+      'aurora',
+      'fireballs',
+    ].includes(id),
 );
 
 function writeCodecFixture(cwd, rows, entries) {
@@ -140,6 +145,11 @@ function writeCodecFixture(cwd, rows, entries) {
   if (!rows.some(([id]) => id === 'aurora'))
     source = source.replace(
       /  Object\.freeze\(\{\s*id: 'aurora',[\s\S]*?\}\),\n/,
+      '',
+    );
+  if (!rows.some(([id]) => id === 'fireballs'))
+    source = source.replace(
+      /  Object\.freeze\(\{\s*id: 'fireballs',[\s\S]*?\}\),\n/,
       '',
     );
   const registryEnd = ']);\n\nexport const REGISTERED_LAYER_IDS';
@@ -182,6 +192,7 @@ test('reservation ledger is complete, pinned, and rejects duplicate or malformed
       shipwrecks: '01',
       rail: '02',
       aurora: '03',
+      fireballs: '04',
     },
   );
   assert.throws(

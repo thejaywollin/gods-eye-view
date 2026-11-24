@@ -4442,5 +4442,16 @@
   "NOAA OVATION forecast of the chance of seeing aurora overhead, about 30 to 90 minutes ahead, drawn 110 km up. Kp is the planetary geomagnetic index (0 to 9); G, R and S are NOAA’s storm, radio blackout and radiation scales (0 to 5). A southward (negative) Bz feeds stronger aurora. Aurora is only visible from the ground at night under clear skies.": "NOAA:s OVATION-prognos för chansen att se norrsken rakt ovanför, cirka 30 till 90 minuter framåt, ritad 110 km upp. Kp är det planetära geomagnetiska indexet (0 till 9); G, R och S är NOAA:s skalor för storm, radioavbrott och strålning (0 till 5). Ett sydriktat (negativt) Bz ger starkare norrsken. Norrsken syns från marken bara på natten under klar himmel.",
   "Chance of aurora ≥ {percent}%": "Chans för norrsken ≥ {percent} %",
   "Aurora": "Norrsken",
-  "Kp {kp}": "Kp {kp}"
+  "Kp {kp}": "Kp {kp}",
+  "Last 30 days": "Senaste 30 dagarna",
+  "Last 12 months": "Senaste 12 månaderna",
+  "Older": "Äldre",
+  "Estimated impact energy {kt} kt TNT": "Uppskattad nedslagsenergi {kt} kt TNT",
+  "Radiated energy {energy} × 10¹⁰ J": "Utstrålad energi {energy} × 10¹⁰ J",
+  "Peak brightness at {km} km": "Starkast på {km} km höjd",
+  "Speed {speed} km/s": "Hastighet {speed} km/s",
+  "Fireball {time}": "Eldkula {time}",
+  "Bright meteors and bolides detected by U.S. Government sensors since 1988, from NASA/JPL CNEOS, drawn where each was brightest (at that height when known) and sized by estimated impact energy. Events are posted days to weeks after they happen, and many smaller fireballs are never reported.": "Ljusstarka meteorer och bolider som upptäckts av amerikanska myndigheters sensorer sedan 1988, från NASA/JPL CNEOS, ritade där de var starkast (på den höjden om den är känd) och i storlek efter uppskattad nedslagsenergi. Händelser publiceras dagar till veckor i efterhand, och många mindre eldkulor rapporteras aldrig.",
+  "Fireballs": "Eldkulor",
+  "fireball": "eldkula"
 }

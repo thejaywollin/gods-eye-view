@@ -4548,5 +4548,16 @@
   "NOAA OVATION forecast of the chance of seeing aurora overhead, about 30 to 90 minutes ahead, drawn 110 km up. Kp is the planetary geomagnetic index (0 to 9); G, R and S are NOAA’s storm, radio blackout and radiation scales (0 to 5). A southward (negative) Bz feeds stronger aurora. Aurora is only visible from the ground at night under clear skies.": "Prévision OVATION de la NOAA de la probabilité de voir une aurore au zénith, environ 30 à 90 minutes à l’avance, dessinée à 110 km d’altitude. Kp est l’indice géomagnétique planétaire (0 à 9) ; G, R et S sont les échelles NOAA de tempête, de coupure radio et de rayonnement (0 à 5). Un Bz orienté vers le sud (négatif) renforce les aurores. Une aurore n’est visible depuis le sol que la nuit, par ciel dégagé.",
   "Chance of aurora ≥ {percent}%": "Probabilité d’aurore ≥ {percent} %",
   "Aurora": "Aurores",
-  "Kp {kp}": "Kp {kp}"
+  "Kp {kp}": "Kp {kp}",
+  "Last 30 days": "30 derniers jours",
+  "Last 12 months": "12 derniers mois",
+  "Older": "Plus anciens",
+  "Estimated impact energy {kt} kt TNT": "Énergie d’impact estimée {kt} kt de TNT",
+  "Radiated energy {energy} × 10¹⁰ J": "Énergie rayonnée {energy} × 10¹⁰ J",
+  "Peak brightness at {km} km": "Éclat maximal à {km} km",
+  "Speed {speed} km/s": "Vitesse {speed} km/s",
+  "Fireball {time}": "Bolide {time}",
+  "Bright meteors and bolides detected by U.S. Government sensors since 1988, from NASA/JPL CNEOS, drawn where each was brightest (at that height when known) and sized by estimated impact energy. Events are posted days to weeks after they happen, and many smaller fireballs are never reported.": "Météores brillants et bolides détectés par des capteurs du gouvernement américain depuis 1988, issus de NASA/JPL CNEOS, dessinés là où ils ont été les plus brillants (à cette altitude quand elle est connue) et dimensionnés selon l’énergie d’impact estimée. Les événements sont publiés des jours ou des semaines après, et beaucoup de petits bolides ne sont jamais signalés.",
+  "Fireballs": "Bolides",
+  "fireball": "bolide"
 }

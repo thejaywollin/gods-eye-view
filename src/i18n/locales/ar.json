@@ -4866,5 +4866,16 @@
   "NOAA OVATION forecast of the chance of seeing aurora overhead, about 30 to 90 minutes ahead, drawn 110 km up. Kp is the planetary geomagnetic index (0 to 9); G, R and S are NOAA’s storm, radio blackout and radiation scales (0 to 5). A southward (negative) Bz feeds stronger aurora. Aurora is only visible from the ground at night under clear skies.": "توقع OVATION من NOAA لاحتمال رؤية الشفق القطبي فوق الرأس، قبل نحو 30 إلى 90 دقيقة، مرسوم على ارتفاع 110 كم. Kp هو المؤشر الجيومغناطيسي الكوكبي (من 0 إلى 9)؛ وG وR وS هي مقاييس NOAA للعواصف وانقطاع الراديو والإشعاع (من 0 إلى 5). يؤدي Bz المتجه جنوبًا (السالب) إلى شفق أقوى. لا يُرى الشفق من الأرض إلا ليلًا في سماء صافية.",
   "Chance of aurora ≥ {percent}%": "احتمال الشفق ≥ {percent}%",
   "Aurora": "الشفق القطبي",
-  "Kp {kp}": "Kp {kp}"
+  "Kp {kp}": "Kp {kp}",
+  "Last 30 days": "آخر 30 يومًا",
+  "Last 12 months": "آخر 12 شهرًا",
+  "Older": "أقدم",
+  "Estimated impact energy {kt} kt TNT": "طاقة الاصطدام المقدّرة {kt} كيلوطن TNT",
+  "Radiated energy {energy} × 10¹⁰ J": "الطاقة المشعّة {energy} × 10¹⁰ جول",
+  "Peak brightness at {km} km": "ذروة السطوع على ارتفاع {km} كم",
+  "Speed {speed} km/s": "السرعة {speed} كم/ث",
+  "Fireball {time}": "كرة نارية {time}",
+  "Bright meteors and bolides detected by U.S. Government sensors since 1988, from NASA/JPL CNEOS, drawn where each was brightest (at that height when known) and sized by estimated impact energy. Events are posted days to weeks after they happen, and many smaller fireballs are never reported.": "شهب ساطعة وكرات نارية رصدتها مستشعرات حكومة الولايات المتحدة منذ 1988، من NASA/JPL CNEOS، مرسومة حيث كانت في ذروة سطوعها (على ذلك الارتفاع إن كان معروفًا) وبحجم يتبع طاقة الاصطدام المقدّرة. تُنشر الأحداث بعد أيام إلى أسابيع، وكثير من الكرات النارية الصغيرة لا يُبلَّغ عنها أبدًا.",
+  "Fireballs": "الكرات النارية",
+  "fireball": "كرة نارية"
 }

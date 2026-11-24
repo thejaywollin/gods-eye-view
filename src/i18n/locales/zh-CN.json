@@ -4336,5 +4336,16 @@
   "NOAA OVATION forecast of the chance of seeing aurora overhead, about 30 to 90 minutes ahead, drawn 110 km up. Kp is the planetary geomagnetic index (0 to 9); G, R and S are NOAA’s storm, radio blackout and radiation scales (0 to 5). A southward (negative) Bz feeds stronger aurora. Aurora is only visible from the ground at night under clear skies.": "NOAA OVATION 对头顶可见极光概率的预报，约提前 30 至 90 分钟，绘制于 110 公里高空。Kp 为全球地磁指数（0 至 9）；G、R、S 为 NOAA 的地磁暴、无线电中断和辐射等级（0 至 5）。向南（负值）的 Bz 会增强极光。只有在晴朗的夜晚才能从地面看到极光。",
   "Chance of aurora ≥ {percent}%": "极光概率 ≥ {percent}%",
   "Aurora": "极光",
-  "Kp {kp}": "Kp {kp}"
+  "Kp {kp}": "Kp {kp}",
+  "Last 30 days": "过去 30 天",
+  "Last 12 months": "过去 12 个月",
+  "Older": "更早",
+  "Estimated impact energy {kt} kt TNT": "估计撞击能量 {kt} 千吨 TNT",
+  "Radiated energy {energy} × 10¹⁰ J": "辐射能量 {energy} × 10¹⁰ 焦耳",
+  "Peak brightness at {km} km": "最亮点高度 {km} 公里",
+  "Speed {speed} km/s": "速度 {speed} km/s",
+  "Fireball {time}": "火流星 {time}",
+  "Bright meteors and bolides detected by U.S. Government sensors since 1988, from NASA/JPL CNEOS, drawn where each was brightest (at that height when known) and sized by estimated impact energy. Events are posted days to weeks after they happen, and many smaller fireballs are never reported.": "自 1988 年以来美国政府传感器探测到的明亮流星和火流星，数据来自 NASA/JPL CNEOS。绘制于最亮处（已知时按该高度），大小按估计撞击能量。事件在发生数天至数周后发布，许多较小的火流星从未被报告。",
+  "Fireballs": "火流星",
+  "fireball": "火流星"
 }

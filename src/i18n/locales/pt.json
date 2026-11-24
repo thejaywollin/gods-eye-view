@@ -4548,5 +4548,16 @@
   "NOAA OVATION forecast of the chance of seeing aurora overhead, about 30 to 90 minutes ahead, drawn 110 km up. Kp is the planetary geomagnetic index (0 to 9); G, R and S are NOAA’s storm, radio blackout and radiation scales (0 to 5). A southward (negative) Bz feeds stronger aurora. Aurora is only visible from the ground at night under clear skies.": "Previsão OVATION da NOAA da probabilidade de ver auroras no zênite, cerca de 30 a 90 minutos antes, desenhada a 110 km de altura. Kp é o índice geomagnético planetário (0 a 9); G, R e S são as escalas da NOAA de tempestade, apagão de rádio e radiação (0 a 5). Um Bz para o sul (negativo) alimenta auroras mais fortes. A aurora só é visível do solo à noite, com céu limpo.",
   "Chance of aurora ≥ {percent}%": "Probabilidade de aurora ≥ {percent}%",
   "Aurora": "Auroras",
-  "Kp {kp}": "Kp {kp}"
+  "Kp {kp}": "Kp {kp}",
+  "Last 30 days": "Últimos 30 dias",
+  "Last 12 months": "Últimos 12 meses",
+  "Older": "Mais antigos",
+  "Estimated impact energy {kt} kt TNT": "Energia de impacto estimada {kt} kt de TNT",
+  "Radiated energy {energy} × 10¹⁰ J": "Energia irradiada {energy} × 10¹⁰ J",
+  "Peak brightness at {km} km": "Brilho máximo a {km} km",
+  "Speed {speed} km/s": "Velocidade {speed} km/s",
+  "Fireball {time}": "Bólido {time}",
+  "Bright meteors and bolides detected by U.S. Government sensors since 1988, from NASA/JPL CNEOS, drawn where each was brightest (at that height when known) and sized by estimated impact energy. Events are posted days to weeks after they happen, and many smaller fireballs are never reported.": "Meteoros brilhantes e bólidos detectados por sensores do governo dos EUA desde 1988, da NASA/JPL CNEOS, desenhados onde foram mais brilhantes (nessa altitude, quando conhecida) e dimensionados pela energia de impacto estimada. Os eventos são publicados dias ou semanas depois, e muitos bólidos menores nunca são relatados.",
+  "Fireballs": "Bólidos",
+  "fireball": "bólido"
 }
