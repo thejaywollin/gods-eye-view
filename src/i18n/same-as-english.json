@@ -753,7 +753,8 @@
     "{n} mm",
     "3D",
     "KT",
-    "{seconds} s"
+    "{seconds} s",
+    "{count} occurrences"
   ],
   "it": [
     "1 min/s",
@@ -987,7 +988,9 @@
     "{n} mm",
     "3D",
     "KT",
-    "{seconds} s"
+    "{seconds} s",
+    "Neogene",
+    "Paleogene"
   ],
   "ja": [
     "1090 MHz",

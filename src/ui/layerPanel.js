@@ -92,6 +92,10 @@ const PANEL_GROUPS = [
     ids: ['wildlife-sightings'],
   },
   {
+    label: msg('Geology'),
+    ids: ['fossils', 'stratigraphy'],
+  },
+  {
     label: msg('Weather'),
     ids: [
       'air-quality',

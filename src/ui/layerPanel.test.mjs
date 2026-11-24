@@ -36,7 +36,7 @@ test('panel presentation places Transit and Rail between Street Traffic and Bike
   assert.equal(order.filter(({ id }) => id === 'rail').length, 1);
 });
 
-test('Wildlife follows Events and precedes Weather', () => {
+test('Wildlife follows Events and precedes Geology, then Weather', () => {
   const source = readFileSync(
     new URL('./layerPanel.js', import.meta.url),
     'utf8',
@@ -54,7 +54,10 @@ test('Wildlife follows Events and precedes Weather', () => {
   assert.equal(order[wildlife].label, 'Wildlife');
   // News is the last of Events.
   assert.equal(order[wildlife - 1].id, 'news');
-  assert.equal(order[wildlife + 1].id, 'air-quality');
+  assert.equal(order[wildlife + 1].id, 'fossils');
+  assert.equal(order[wildlife + 1].label, 'Geology');
+  assert.equal(order[wildlife + 2].id, 'stratigraphy');
+  assert.equal(order[wildlife + 3].id, 'air-quality');
   assert.equal(order.filter(({ id }) => id === 'wildlife-sightings').length, 1);
 });
 
