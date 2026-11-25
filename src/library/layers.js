@@ -32,6 +32,9 @@ import { NO_IMAGERY_HOST, resolveImageryHost } from '../maps/imageryHost.js';
 import { msg, t } from '../i18n/index.js';
 import { libraryLayerId } from './manifest.js';
 import { coverageExtent, featureExtent } from './extent.js';
+import { inputFor as defaultInputFor } from '../input/dispatcher.js';
+import { isUnderOtherCard } from '../data/pickRegistry.js';
+import { parcelOf } from './parcel.js';
 import { RELIEF_CLASSES, metresPerPixel, terrariumToRelief } from './relief.js';
 
 const DEFAULT_DATASET_COLOR = '#8ad4ff';
@@ -45,6 +48,36 @@ const VIEW_DEBOUNCE_MS = 450;
 // The query window's half-size: half the camera height each way, between
 // about 330 m and 5.5 km.
 const VIEW_HALF_PER_METRE = 0.5;
+/** A view feature's outline once clicked. */
+const SELECTED_COLOR = [1, 1, 1, 1];
+const SELECTED_WIDTH_PX = 3;
+/** Edge lines name their polygon's part id plus this suffix. */
+const EDGE_SUFFIX = /:edge:\d+$/;
+
+/** The middle of a part's bounds, or its point. */
+function partCentre(part) {
+  const points =
+    part.kind === 'point'
+      ? [part.coordinates]
+      : part.kind === 'line'
+        ? part.coordinates
+        : part.kind === 'polygon'
+          ? part.coordinates[0] || []
+          : [];
+  let west = Infinity;
+  let south = Infinity;
+  let east = -Infinity;
+  let north = -Infinity;
+  for (const [lon, lat] of points) {
+    if (!Number.isFinite(lon) || !Number.isFinite(lat)) continue;
+    west = Math.min(west, lon);
+    east = Math.max(east, lon);
+    south = Math.min(south, lat);
+    north = Math.max(north, lat);
+  }
+  if (!Number.isFinite(west)) return null;
+  return { lon: (west + east) / 2, lat: (south + north) / 2 };
+}
 const VIEW_MIN_HALF_DEG = 0.003;
 const VIEW_MAX_HALF_DEG = 0.05;
 
@@ -689,6 +722,8 @@ export function createLibraryViewLayer(
     onRemove = null,
     requestRender = () => {},
     debounceMs = VIEW_DEBOUNCE_MS,
+    services = null,
+    inputFor = defaultInputFor,
   },
 ) {
   const id = libraryLayerId(entry.id);
@@ -729,6 +764,13 @@ export function createLibraryViewLayer(
   let enabled = false;
   /** The sets drawing the current view's features, or null. */
   let drawn = null;
+  /** The current view's drawn parts by id, for clicks. */
+  let drawnParts = new Map();
+  /** The clicked feature's outline, drawn over the view. */
+  let highlight = null;
+  let selectedContextId = null;
+  let removeClick = null;
+  let removeCardListeners = null;
   let builds = 0;
   let controller = null;
   let timer = null;
@@ -758,9 +800,128 @@ export function createLibraryViewLayer(
     }
   }
 
+  function clearHighlight() {
+    disposeSets(highlight ? { highlight } : null);
+    highlight = null;
+  }
+
+  function deselect() {
+    clearHighlight();
+    if (selectedContextId) {
+      services?.clearSelectedEntityContextForLayer?.(id);
+      services?.removeEntityContextsForLayer?.(id);
+    }
+    selectedContextId = null;
+    render();
+  }
+
+  /** Outline the clicked polygon in white over everything the view draws. */
+  function outline(part) {
+    clearHighlight();
+    if (part.kind !== 'polygon' || !viewer) return;
+    const set = drawOf(viewer).lines({ id: `${id}:selected` });
+    set.set(
+      part.coordinates.map((ring, index) => ({
+        id: `${part.id}:selected:${index}`,
+        positions: rhumbPositions(ring).map(({ lon, lat }) =>
+          fromDegrees(lon, lat, 0),
+        ),
+        widthPx: SELECTED_WIDTH_PX,
+        mode: 'draped',
+        clampTo: 'both',
+        style: { kind: 'solid', color: SELECTED_COLOR },
+        meta: { layerId: id, id: part.id },
+      })),
+    );
+    highlight = set;
+  }
+
+  /** Open the Context card for a clicked feature, and outline it. */
+  function select(part) {
+    if (!services?.registerEntityContext || !services.selectEntityContext)
+      return;
+    const properties = part.feature?.properties || {};
+    const at = partCentre(part);
+    const contextId = `${id}:${part.id}`;
+    services.removeEntityContextsForLayer?.(id, {
+      retainIds: new Set([contextId]),
+    });
+    // Active while the layer is on (src/data/contextStore.js).
+    const carrier = {};
+    Object.defineProperty(carrier, 'show', {
+      get: () => enabled,
+      enumerable: true,
+    });
+    services.registerEntityContext(carrier, {
+      id: contextId,
+      layerId: id,
+      layerName: entry.title,
+      source: entry.provider,
+      // A parcel goes by its address.
+      label:
+        parcelOf(entry, properties)?.address || properties.name || entry.title,
+      properties,
+      libraryEntryId: entry.id,
+      ...(at
+        ? {
+            latitude: Number(at.lat.toFixed(6)),
+            longitude: Number(at.lon.toFixed(6)),
+          }
+        : {}),
+    });
+    selectedContextId = contextId;
+    outline(part);
+    services.selectEntityContext(carrier);
+    render();
+  }
+
+  function onClick(event) {
+    if (!enabled || !drawn) return;
+    // Another layer's card or label on top takes the click.
+    if (isUnderOtherCard(event)) return;
+    const hit = event.drawHit;
+    if (!hit?.set?.startsWith?.(`${id}:view:`)) return;
+    const part = drawnParts.get(String(hit.id).replace(EDGE_SUFFIX, ''));
+    if (part) select(part);
+  }
+
+  function listen() {
+    removeClick?.();
+    removeClick = null;
+    if (services?.registerEntityContext && viewer)
+      removeClick = inputFor(viewer)?.onClick?.(onClick) ?? null;
+    removeCardListeners?.();
+    // The outline goes when the card closes or shows something else.
+    const target = globalThis;
+    const onCardCleared = () => {
+      if (selectedContextId) deselect();
+    };
+    const onSelected = ({ detail } = {}) => {
+      if (selectedContextId && detail?.id !== selectedContextId) {
+        selectedContextId = null;
+        clearHighlight();
+        render();
+      }
+    };
+    target.addEventListener?.('gev:entity-card-cleared', onCardCleared);
+    target.addEventListener?.('gev:entity-selected', onSelected);
+    removeCardListeners = () => {
+      target.removeEventListener?.('gev:entity-card-cleared', onCardCleared);
+      target.removeEventListener?.('gev:entity-selected', onSelected);
+    };
+  }
+
+  function unlisten() {
+    removeClick?.();
+    removeClick = null;
+    removeCardListeners?.();
+    removeCardListeners = null;
+  }
+
   function clear() {
     disposeSets(drawn);
     drawn = null;
+    drawnParts = new Map();
     loadedKey = null;
     count = 0;
     truncated = false;
@@ -772,6 +933,7 @@ export function createLibraryViewLayer(
     const draw = drawOf(viewer);
     const prefix = `${id}:view:${++builds}`;
     const sets = {};
+    const parts = new Map();
     try {
       sets.fills = draw.shapes({ id: `${prefix}:fills`, show: false });
       sets.lines = draw.lines({ id: `${prefix}:lines`, show: false });
@@ -783,6 +945,7 @@ export function createLibraryViewLayer(
       // pile their faint fills up into a solid block: draw each outline once.
       const outlines = edges ? new Set() : null;
       for (const part of localGeojsonParts(features)) {
+        parts.set(part.id, part);
         const meta = { layerId: id, id: part.id };
         const style = part.feature.properties;
         const own = colorOf(style);
@@ -858,7 +1021,7 @@ export function createLibraryViewLayer(
       disposeSets(sets);
       throw caught;
     }
-    return sets;
+    return { sets, parts };
   }
 
   /**
@@ -960,9 +1123,10 @@ export function createLibraryViewLayer(
         bbox: box,
       });
       if (!enabled || current.signal.aborted) return;
-      const sets = build(result.features);
+      const { sets, parts } = build(result.features);
       const previous = drawn;
       drawn = sets;
+      drawnParts = parts;
       for (const set of Object.values(sets)) set.show = true;
       disposeSets(previous);
       count = result.features.length;
@@ -1015,17 +1179,22 @@ export function createLibraryViewLayer(
       registerDynamicCredit(viewer, libraryCredit(entry));
       removeMoveEnd?.();
       removeMoveEnd = findCamera(viewer)?.on('moveEnd', schedule) ?? null;
+      listen();
       await refresh();
     },
     async disable() {
       enabled = false;
       stop();
+      unlisten();
+      deselect();
       clear();
       render();
     },
     async destroy() {
       enabled = false;
       stop();
+      unlisten();
+      deselect();
       clear();
       viewer = null;
     },

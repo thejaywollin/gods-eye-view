@@ -4539,5 +4539,31 @@
   "{count} fossil occurrences": {
     "one": "{count} fossilfynd",
     "other": "{count} fossilfynd"
-  }
+  },
+  "Parcel": "Fastighet",
+  "Municipality": "Kommun",
+  "Owner": "Ägare",
+  "Property class": "Fastighetsklass",
+  "Assessed value": "Taxeringsvärde",
+  "Land value": "Markvärde",
+  "Full market value": "Fullt marknadsvärde",
+  "Lot size": "Tomtstorlek",
+  "Frontage × depth": "Front × djup",
+  "Year built": "Byggår",
+  "Zoning": "Zonindelning",
+  "Last sale": "Senaste försäljning",
+  "Sale price": "Försäljningspris",
+  "{n} ac": "{n} acre",
+  "{front} × {depth} ft": "{front} × {depth} fot",
+  "Tax parcel": "Skattefastighet",
+  "Assessment history": "Taxeringshistorik",
+  "Loading the assessment rolls…": "Läser in taxeringslängderna…",
+  "No assessment roll rows for this parcel.": "Inga rader i taxeringslängderna för den här fastigheten.",
+  "The assessment rolls did not answer. Try again later.": "Taxeringslängderna svarar inte. Försök igen senare.",
+  "Roll": "Längd",
+  "Assessed": "Taxerat",
+  "Market": "Marknad",
+  "Change": "Förändring",
+  "Assessed value fell 15% or more from the year before": "Taxeringsvärdet sjönk med 15 % eller mer jämfört med året innan",
+  "NYS assessment rolls (ORPTS), data.ny.gov": "Taxeringslängder för delstaten New York (ORPTS), data.ny.gov"
 }

@@ -151,6 +151,7 @@ export function createDataLibrary({
         onZoom,
         onRemove,
         requestRender,
+        services,
       });
     if (entry.kind === 'dataset')
       return createLibraryDatasetLayer(entry, {

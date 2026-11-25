@@ -422,6 +422,8 @@ export const useEntityCardStore = defineStore('gev-entity-card', () => {
     away.value = false;
     reference = null;
     stopLocating();
+    // Layers that outline what the card showed let go of it.
+    globalThis.dispatchEvent?.(new CustomEvent('gev:entity-card-cleared'));
   }
 
   function currentActionCard() {

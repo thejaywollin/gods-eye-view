@@ -4428,5 +4428,31 @@
   },
   "{count} fossil occurrences": {
     "other": "{count} 條化石產出記錄"
-  }
+  },
+  "Parcel": "地塊",
+  "Municipality": "市鎮",
+  "Owner": "所有者",
+  "Property class": "物業類別",
+  "Assessed value": "評估價值",
+  "Land value": "土地價值",
+  "Full market value": "完全市場價值",
+  "Lot size": "地塊面積",
+  "Frontage × depth": "臨街寬 × 進深",
+  "Year built": "建造年份",
+  "Zoning": "分區",
+  "Last sale": "最近一次出售",
+  "Sale price": "售價",
+  "{n} ac": "{n} 英畝",
+  "{front} × {depth} ft": "{front} × {depth} 英尺",
+  "Tax parcel": "稅務地塊",
+  "Assessment history": "評估歷史",
+  "Loading the assessment rolls…": "正在加載評估名冊…",
+  "No assessment roll rows for this parcel.": "此地塊在評估名冊中沒有記錄。",
+  "The assessment rolls did not answer. Try again later.": "評估名冊沒有響應。請稍後再試。",
+  "Roll": "年度",
+  "Assessed": "評估",
+  "Market": "市場",
+  "Change": "變化",
+  "Assessed value fell 15% or more from the year before": "評估價值較上一年下降 15% 或更多",
+  "NYS assessment rolls (ORPTS), data.ny.gov": "紐約州評估名冊（ORPTS），data.ny.gov"
 }

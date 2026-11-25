@@ -15,7 +15,7 @@
     "format": "arcgis",
     "url": "https://services6.arcgis.com/EbVsqZ18sv1kVJ3k/arcgis/rest/services/NYS_Tax_Parcels_Public/FeatureServer/1",
     "query": {
-      "outFields": "PARCEL_ADDR,MUNI_NAME,SWIS,PRINT_KEY,PROP_CLASS,TOTAL_AV,FULL_MARKET_VAL,ACRES"
+      "outFields": "PARCEL_ADDR,MUNI_NAME,SWIS,PRINT_KEY,PRIMARY_OWNER,PROP_CLASS,LAND_AV,TOTAL_AV,FULL_MARKET_VAL,ACRES,YR_BLT,FRONT,DEPTH"
     },
     "fetch": "browser-direct",
     "view": {
@@ -31,7 +31,27 @@
     "color": "#ffd166",
     "label": "PARCEL_ADDR",
     "fields": ["PROP_CLASS", "TOTAL_AV"],
-    "edges": { "color": "#ffd166", "widthPx": 1.5, "fillOpacity": 0.06 }
+    "edges": {
+      "color": "#ffd166",
+      "widthPx": 1.5,
+      "fillOpacity": 0.06
+    },
+    "parcel": {
+      "address": "PARCEL_ADDR",
+      "municipality": "MUNI_NAME",
+      "swis": "SWIS",
+      "printKey": "PRINT_KEY",
+      "owner": "PRIMARY_OWNER",
+      "propertyClass": "PROP_CLASS",
+      "landValue": "LAND_AV",
+      "totalValue": "TOTAL_AV",
+      "marketValue": "FULL_MARKET_VAL",
+      "acres": "ACRES",
+      "yearBuilt": "YR_BLT",
+      "frontage": "FRONT",
+      "depth": "DEPTH",
+      "history": "nys-assessment-rolls"
+    }
   },
   "licence": {
     "name": "NYS ITS: available to the public, as is, for the counties that permit redistribution",

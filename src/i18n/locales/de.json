@@ -4539,5 +4539,31 @@
   "{count} fossil occurrences": {
     "one": "{count} Fossilfund",
     "other": "{count} Fossilfunde"
-  }
+  },
+  "Parcel": "Flurstück",
+  "Municipality": "Gemeinde",
+  "Owner": "Eigentümer",
+  "Property class": "Nutzungsklasse",
+  "Assessed value": "Steuerwert",
+  "Land value": "Bodenwert",
+  "Full market value": "Voller Marktwert",
+  "Lot size": "Grundstücksgröße",
+  "Frontage × depth": "Front × Tiefe",
+  "Year built": "Baujahr",
+  "Zoning": "Zonierung",
+  "Last sale": "Letzter Verkauf",
+  "Sale price": "Verkaufspreis",
+  "{n} ac": "{n} Acres",
+  "{front} × {depth} ft": "{front} × {depth} Fuß",
+  "Tax parcel": "Steuerflurstück",
+  "Assessment history": "Bewertungsverlauf",
+  "Loading the assessment rolls…": "Bewertungsrollen werden geladen…",
+  "No assessment roll rows for this parcel.": "Keine Einträge in den Bewertungsrollen für dieses Flurstück.",
+  "The assessment rolls did not answer. Try again later.": "Die Bewertungsrollen antworten nicht. Später erneut versuchen.",
+  "Roll": "Rolle",
+  "Assessed": "Steuerwert",
+  "Market": "Markt",
+  "Change": "Änderung",
+  "Assessed value fell 15% or more from the year before": "Steuerwert sank gegenüber dem Vorjahr um 15 % oder mehr",
+  "NYS assessment rolls (ORPTS), data.ny.gov": "Bewertungsrollen des Staates New York (ORPTS), data.ny.gov"
 }

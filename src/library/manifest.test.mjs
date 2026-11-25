@@ -288,8 +288,7 @@ test('display.edges takes a colour, a width and a fill opacity, on view-bounded 
   });
   assert.deepEqual(validateLibraryManifest(good).errors, []);
   assert.deepEqual(
-    validateLibraryManifest(arcgisView('browser-direct', { edges: {} }))
-      .errors,
+    validateLibraryManifest(arcgisView('browser-direct', { edges: {} })).errors,
     [],
   );
   for (const edges of [
@@ -300,14 +299,46 @@ test('display.edges takes a colour, a width and a fill opacity, on view-bounded 
     true,
   ])
     assert.ok(
-      validateLibraryManifest(arcgisView('browser-direct', { edges })).errors.some(
-        (error) => error.startsWith('display.edges takes'),
-      ),
+      validateLibraryManifest(
+        arcgisView('browser-direct', { edges }),
+      ).errors.some((error) => error.startsWith('display.edges takes')),
       JSON.stringify(edges),
     );
   assert.ok(
-    validateLibraryManifest(dataset({ display: { edges: {} } })).errors.includes(
-      'display.edges applies to view-bounded datasets only',
+    validateLibraryManifest(
+      dataset({ display: { edges: {} } }),
+    ).errors.includes('display.edges applies to view-bounded datasets only'),
+  );
+});
+
+test('display.parcel maps known roles to fields, needs an address, and history needs SWIS and print key', () => {
+  const withParcel = (parcel) =>
+    validateLibraryManifest(arcgisView('browser-direct', { parcel })).errors;
+  assert.deepEqual(
+    withParcel({
+      address: ['PrclNumb', 'PrclStreet'],
+      swis: 'SwisCode',
+      printKey: 'PrintKey',
+      totalValue: 'TotAssess',
+      history: 'nys-assessment-rolls',
+    }),
+    [],
+  );
+  for (const parcel of [
+    { swis: 'SWIS' },
+    { address: 'A', height: 'H' },
+    { address: ['A', 'B', 'C', 'D'] },
+    { address: 'A', history: 'county-rolls' },
+  ])
+    assert.ok(
+      withParcel(parcel).some((error) =>
+        error.startsWith('display.parcel maps'),
+      ),
+      JSON.stringify(parcel),
+    );
+  assert.ok(
+    withParcel({ address: 'A', history: 'nys-assessment-rolls' }).includes(
+      'display.parcel history needs swis and printKey',
     ),
   );
 });

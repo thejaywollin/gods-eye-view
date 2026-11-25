@@ -17,6 +17,11 @@ import { useCctvStore } from '../../stores/cctv.js';
 import SpotConditions from './SpotConditions.vue';
 import { shownLayerName } from '../../layerNames.js';
 import { countryName, nearestCity } from '../../../data/wikidataCities.js';
+import ParcelDetails from './ParcelDetails.vue';
+import { libraryEntry } from '../../../library/catalog.js';
+import { libraryEntryIdOf } from '../../../data/libraryLayerIds.js';
+import { getContextStore } from '../../../data/contextStore.js';
+import { parcelOf } from '../../../library/parcel.js';
 
 // The Context panel's card for one thing on the map: what it is, its facts,
 // links, actions, and what else is near it. It reads from the entity card
@@ -143,6 +148,16 @@ const subtitle = computed(() => {
 // The details grid leaves out what the header already says.
 // The Context search narrows them to the ones whose name or value holds its
 // text, and looks through every fact, the headline ones included.
+// A tax parcel from a Data Library layer with a parcel mapping shows its own
+// section in place of the generic details.
+const parcel = computed(() => {
+  const current = card.value;
+  const entry = libraryEntry(libraryEntryIdOf(current?.layerId));
+  if (!entry?.display?.parcel) return null;
+  const record = getContextStore().entities.get(String(current.identity?.id ?? ''));
+  return record?.layerId === current.layerId ? parcelOf(entry, record.properties) : null;
+});
+
 const gridFacts = computed(() =>
   contextNeedle.value
     ? (card.value?.facts || []).filter((fact) => matchesContextSearch(factLabel(fact), factValue(fact), fact.value))
@@ -458,7 +473,8 @@ watch(
       </div>
 
       <p v-if="contextNeedle && !gridFacts.length" class="entity-card__no-match">{{ t('Nothing in this item’s details matches “{text}”.', { text: contextSearchText.trim() }) }}</p>
-      <section v-if="gridFacts.length" class="entity-card__section">
+      <ParcelDetails v-if="parcel && !contextNeedle" :parcel="parcel" />
+      <section v-else-if="gridFacts.length" class="entity-card__section">
         <h4>{{ contextNeedle ? t('Matching details') : t('Details') }}</h4>
         <dl class="entity-card__facts">
           <div v-for="fact in gridFacts" :key="fact.field" class="entity-card__fact">

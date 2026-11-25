@@ -15,7 +15,7 @@
     "format": "arcgis",
     "url": "https://gis.niagaracounty.gov/server/rest/services/PublicViewer/Public_Viewer/FeatureServer/4",
     "query": {
-      "outFields": "PrclNumb,PrclStreet,SwisCode,PrintKey,PropClsite,PropertyClassDescription,TotAssess,FullMktVal,ACRES"
+      "outFields": "PrclNumb,PrclStreet,SwisCode,PrintKey,OwnrName,PropClsite,PropertyClassDescription,LandAssess,TotAssess,FullMktVal,ACRES,YrBuilt,Frontage,Depth,ZoneCode,SaleDate,SalePrice"
     },
     "fetch": "proxied",
     "view": {
@@ -31,7 +31,30 @@
     "color": "#ffd166",
     "label": "PropertyClassDescription",
     "fields": ["PrclNumb", "PrclStreet"],
-    "edges": { "color": "#ffd166", "widthPx": 1.5, "fillOpacity": 0.06 }
+    "edges": {
+      "color": "#ffd166",
+      "widthPx": 1.5,
+      "fillOpacity": 0.06
+    },
+    "parcel": {
+      "address": ["PrclNumb", "PrclStreet"],
+      "swis": "SwisCode",
+      "printKey": "PrintKey",
+      "owner": "OwnrName",
+      "propertyClass": "PropClsite",
+      "classDescription": "PropertyClassDescription",
+      "landValue": "LandAssess",
+      "totalValue": "TotAssess",
+      "marketValue": "FullMktVal",
+      "acres": "ACRES",
+      "yearBuilt": "YrBuilt",
+      "frontage": "Frontage",
+      "depth": "Depth",
+      "zoning": "ZoneCode",
+      "saleDate": "SaleDate",
+      "salePrice": "SalePrice",
+      "history": "nys-assessment-rolls"
+    }
   },
   "licence": {
     "name": "No licence published; county says tax purposes only, not for surveying or conveyancing",

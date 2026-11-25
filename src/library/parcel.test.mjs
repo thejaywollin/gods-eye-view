@@ -1,0 +1,159 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { libraryEntry } from './catalog.js';
+import {
+  assessmentHistoryUrl,
+  clearAssessmentHistoryCache,
+  loadAssessmentHistory,
+  parcelFacts,
+  parcelOf,
+  readAssessmentHistory,
+} from './parcel.js';
+
+const statewide = libraryEntry('nys-tax-parcels');
+const niagara = libraryEntry('niagara-county-parcels');
+
+test('a statewide lot reads through its entry mapping', () => {
+  const parcel = parcelOf(statewide, {
+    PARCEL_ADDR: '30 Court St',
+    MUNI_NAME: 'Buffalo',
+    SWIS: '140200',
+    PRINT_KEY: '111.53-3-3.1',
+    PRIMARY_OWNER: '4628 Group Inc',
+    PROP_CLASS: '438',
+    LAND_AV: 358100,
+    TOTAL_AV: 439100,
+    FULL_MARKET_VAL: 439100,
+    ACRES: 0.61,
+    YR_BLT: 0,
+    FRONT: 0,
+    DEPTH: 120,
+  });
+  assert.equal(parcel.address, '30 Court St');
+  assert.equal(parcel.totalValue, 439100);
+  // Unrecorded, not zero.
+  assert.equal(parcel.yearBuilt, null);
+  assert.equal(parcel.frontage, null);
+  assert.equal(parcel.history, 'nys-assessment-rolls');
+});
+
+test('a Niagara lot joins its house number and street, and blank fields read as unknown', () => {
+  const parcel = parcelOf(niagara, {
+    PrclNumb: '727',
+    PrclStreet: 'Main St',
+    SwisCode: '291100',
+    PrintKey: '159.13-1-1',
+    PropClsite: '464',
+    PropertyClassDescription: 'Office Building',
+    ZoneCode: ' ',
+    SaleDate: ' ',
+    SalePrice: 0,
+    TotAssess: '310000',
+  });
+  assert.equal(parcel.address, '727 Main St');
+  assert.equal(parcel.zoning, null);
+  assert.equal(parcel.saleDate, null);
+  assert.equal(parcel.salePrice, null);
+  assert.equal(parcel.totalValue, 310000);
+});
+
+test('without SWIS and print key there is no history to join', () => {
+  assert.equal(parcelOf(statewide, { PARCEL_ADDR: '1 Main St' }).history, null);
+  assert.equal(parcelOf(libraryEntry('fema-usa-structures'), {}), null);
+});
+
+test('the rolls request quotes its values for SoQL', () => {
+  const url = new URL(assessmentHistoryUrl('140200', "11'1.5/Z"));
+  assert.equal(
+    url.origin + url.pathname,
+    'https://data.ny.gov/resource/7vem-aaz7.json',
+  );
+  assert.equal(
+    url.searchParams.get('$where'),
+    "swis_code='140200' AND print_key_code='11''1.5/Z'",
+  );
+  assert.equal(url.searchParams.get('$order'), 'roll_year');
+});
+
+test('history keeps one row per roll year, oldest first, and flags a 15% drop', () => {
+  const history = readAssessmentHistory([
+    {
+      roll_year: '2024',
+      assessment_total: '164500',
+      full_market_value: '170000',
+    },
+    {
+      roll_year: '2023',
+      assessment_total: '310000',
+      full_market_value: '320000',
+    },
+    { roll_year: '2024', assessment_total: '1' },
+    { roll_year: '23', assessment_total: '5' },
+    { roll_year: '2025', assessment_total: '160000' },
+  ]);
+  assert.deepEqual(
+    history.map(({ year, totalValue, dropped }) => [year, totalValue, dropped]),
+    [
+      [2023, 310000, false],
+      [2024, 164500, true],
+      [2025, 160000, false],
+    ],
+  );
+  assert.equal(history[0].change, null);
+  assert.ok(Math.abs(history[1].change + 0.4694) < 0.001);
+});
+
+test('card facts skip what is not recorded and take the class description from the latest roll', () => {
+  const parcel = parcelOf(statewide, {
+    PARCEL_ADDR: '30 Court St',
+    SWIS: '140200',
+    PRINT_KEY: '111.53-3-3.1',
+    PROP_CLASS: '438',
+    TOTAL_AV: 439100,
+    FRONT: 80,
+    DEPTH: 120,
+  });
+  const facts = parcelFacts(parcel, [
+    { year: 2025, propertyClass: '438', classDescription: 'Parking Lot' },
+  ]);
+  assert.deepEqual(
+    facts.map(({ field, value }) => [field, value]),
+    [
+      ['parcelId', '140200 · 111.53-3-3.1'],
+      ['propertyClass', '438 · Parking Lot'],
+      ['totalValue', 439100],
+      ['frontage', [80, 120]],
+    ],
+  );
+});
+
+test('histories are fetched once per lot, and a failure is tried again', async () => {
+  clearAssessmentHistoryCache();
+  const parcel = {
+    history: 'nys-assessment-rolls',
+    swis: '140200',
+    printKey: '1-1',
+  };
+  let calls = 0;
+  let fail = true;
+  const fetchImpl = async () => {
+    calls += 1;
+    if (fail) return { ok: false, status: 503 };
+    return {
+      ok: true,
+      json: async () => [{ roll_year: '2025', assessment_total: '10' }],
+    };
+  };
+  await assert.rejects(loadAssessmentHistory(parcel, { fetchImpl }), /503/);
+  fail = false;
+  const first = await loadAssessmentHistory(parcel, { fetchImpl });
+  const second = await loadAssessmentHistory(parcel, { fetchImpl });
+  assert.equal(calls, 2);
+  assert.equal(first, second);
+  assert.equal(first[0].totalValue, 10);
+  assert.deepEqual(
+    await loadAssessmentHistory({ history: null }, { fetchImpl }),
+    [],
+  );
+  clearAssessmentHistoryCache();
+});

@@ -4428,5 +4428,31 @@
   },
   "{count} fossil occurrences": {
     "other": "化石産出 {count} 件"
-  }
+  },
+  "Parcel": "区画",
+  "Municipality": "自治体",
+  "Owner": "所有者",
+  "Property class": "資産区分",
+  "Assessed value": "評価額",
+  "Land value": "土地評価額",
+  "Full market value": "市場価値",
+  "Lot size": "敷地面積",
+  "Frontage × depth": "間口 × 奥行",
+  "Year built": "建築年",
+  "Zoning": "用途地域",
+  "Last sale": "最終売買",
+  "Sale price": "売買価格",
+  "{n} ac": "{n} エーカー",
+  "{front} × {depth} ft": "{front} × {depth} フィート",
+  "Tax parcel": "課税区画",
+  "Assessment history": "評価履歴",
+  "Loading the assessment rolls…": "評価台帳を読み込み中…",
+  "No assessment roll rows for this parcel.": "この区画の評価台帳の記録はありません。",
+  "The assessment rolls did not answer. Try again later.": "評価台帳から応答がありません。後でもう一度お試しください。",
+  "Roll": "年度",
+  "Assessed": "評価額",
+  "Market": "市場",
+  "Change": "変化",
+  "Assessed value fell 15% or more from the year before": "評価額が前年から15%以上下落",
+  "NYS assessment rolls (ORPTS), data.ny.gov": "ニューヨーク州評価台帳（ORPTS）、data.ny.gov"
 }

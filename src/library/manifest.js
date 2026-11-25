@@ -204,12 +204,47 @@ const DISPLAY_KEYS = new Set([
   'rank',
   'colorBy',
   'edges',
+  'parcel',
   'legend',
   'outline',
   'opacity',
   'aerial',
   'noDataColor',
 ]);
+/**
+ * What a tax-parcel card shows (`display.parcel`): each role names the
+ * source's property holding it.
+ */
+export const PARCEL_ROLES = Object.freeze([
+  'address',
+  'municipality',
+  'swis',
+  'printKey',
+  'owner',
+  'propertyClass',
+  'classDescription',
+  'landValue',
+  'totalValue',
+  'marketValue',
+  'acres',
+  'yearBuilt',
+  'frontage',
+  'depth',
+  'zoning',
+  'saleDate',
+  'salePrice',
+]);
+/** A parcel role's value: one property name, or 1–3 joined with spaces. */
+function parcelFieldList(value) {
+  const fields = Array.isArray(value) ? value : [value];
+  return (
+    fields.length >= 1 &&
+    fields.length <= 3 &&
+    fields.every((field) => FIELD_PATTERN.test(field ?? ''))
+  );
+}
+/** Where a parcel's assessment history comes from, joined on SWIS + print key. */
+export const PARCEL_HISTORY_SOURCES = Object.freeze(['nys-assessment-rolls']);
 const COUNTRY_PATTERN = /^[A-Z]{2}$/;
 const COLOR_PATTERN = /^#[0-9a-f]{6}$/i;
 const ENV_PATTERN = /^[A-Z][A-Z0-9_]{2,63}$/;
@@ -570,6 +605,26 @@ function checkDisplay(entry, errors) {
       );
     if (kind !== 'dataset' || entry.source?.view === undefined)
       errors.push('display.edges applies to view-bounded datasets only');
+  }
+  if (display.parcel !== undefined) {
+    const { parcel } = display;
+    const roles = isObject(parcel) ? Object.entries(parcel) : [];
+    const valid =
+      isObject(parcel) &&
+      roles.every(([role, value]) =>
+        role === 'history'
+          ? PARCEL_HISTORY_SOURCES.includes(value)
+          : PARCEL_ROLES.includes(role) && parcelFieldList(value),
+      ) &&
+      parcelFieldList(parcel.address);
+    if (!valid)
+      errors.push(
+        `display.parcel maps ${PARCEL_ROLES.join(', ')} to a property name or up to three joined with spaces (address required), and an optional history (${PARCEL_HISTORY_SOURCES.join(', ')})`,
+      );
+    if (parcel?.history && !(parcel.swis && parcel.printKey))
+      errors.push('display.parcel history needs swis and printKey');
+    if (kind !== 'dataset')
+      errors.push('display.parcel applies to datasets only');
   }
   if (display.legend !== undefined) {
     const valid =
