@@ -124,6 +124,85 @@ test('below it, the layer loads the box around the view centre and reads PARTIAL
   assert.equal(drawn().length, 0);
 });
 
+test('an oblique view also loads the foreground between the camera and the screen centre', async (t) => {
+  // As a share link over Niagara Falls opens: 5 km up, pitched down, the
+  // screen centre ~5 km north of the camera and the city in the foreground.
+  const calls = [];
+  const layer = createLibraryViewLayer(
+    libraryEntry('epa-toxic-release-facilities'),
+    {
+      source: {
+        loadDataset: async (target, options) => {
+          calls.push(options.bbox);
+          return { features: [], truncated: false };
+        },
+      },
+    },
+  );
+  const viewer = { canvas: { clientWidth: 800, clientHeight: 600 } };
+  const camera = fakeCameraPort();
+  const [lon, lat] = [-79.045, 43.093];
+  camera.setPose({
+    lon,
+    lat,
+    height: 5000,
+    position: fromDegrees(lon, lat, 5000),
+  });
+  camera.setViewRectangle({
+    west: -79.21,
+    south: 43.12,
+    east: -78.88,
+    north: 43.315,
+  });
+  const centre = fromDegrees(lon, 43.157, 0);
+  const { unbind } = bindFakeDraw(viewer, {
+    camera: camera.port,
+    query: { pickEllipsoid: () => centre },
+  });
+  t.after(unbind);
+  await layer.init(viewer);
+  await layer.enable(viewer);
+  assert.equal(calls.length, 1);
+  const [west, south, east, north] = calls[0];
+  // Reaches back to the bottom of the screen, not only ±2.5 km of the centre.
+  assert.ok(Math.abs(south - 43.12) < 1e-6, String(calls[0]));
+  assert.ok(north > 43.157 && north < 43.19, String(calls[0]));
+  assert.ok(west < lon && east > lon, String(calls[0]));
+  await layer.destroy(viewer);
+});
+
+test('a steep low view still reaches back at most two windows from the centre', async (t) => {
+  const calls = [];
+  const layer = createLibraryViewLayer(entry, {
+    source: {
+      loadDataset: async (target, options) => {
+        calls.push(options.bbox);
+        return { features: [], truncated: false };
+      },
+    },
+  });
+  const viewer = { canvas: { clientWidth: 800, clientHeight: 600 } };
+  const camera = fakeCameraPort();
+  camera.setPose({
+    lon: -77.03,
+    lat: 38.5,
+    height: 2000,
+    position: fromDegrees(-77.03, 38.5, 2000),
+  });
+  const centre = fromDegrees(-77.03, 38.89, 0);
+  const { unbind } = bindFakeDraw(viewer, {
+    camera: camera.port,
+    query: { pickEllipsoid: () => centre },
+  });
+  t.after(unbind);
+  await layer.init(viewer);
+  await layer.enable(viewer);
+  const [, south, , north] = calls[0];
+  const half = north - 38.89;
+  assert.ok(Math.abs(38.89 - south - 3 * half) < 1e-9, String(calls[0]));
+  await layer.destroy(viewer);
+});
+
 test('returning to the drawn view cancels the request for the view in between', async (t) => {
   let release;
   const signals = [];

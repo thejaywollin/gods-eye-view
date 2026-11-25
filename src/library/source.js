@@ -25,6 +25,12 @@ const PARTIAL_INDEX_RETRY_MS = 5 * 60_000;
 // is no longer read and is removed on first use.
 const EXTENT_STORAGE_PREFIX = 'gev:library:extent:v2:';
 const RETIRED_EXTENT_STORAGE_PREFIX = 'gev:library:extent:';
+/**
+ * How long a browser-direct dataset request waits for the upstream to
+ * answer, as the library server's proxy does: a stalled upstream ends in an
+ * error instead of loading forever. A body still arriving is not cut off.
+ */
+const DIRECT_RESPONSE_TIMEOUT_MS = 30_000;
 
 const overlaps = (a, b) =>
   a[0] < b[2] && a[2] > b[0] && a[1] < b[3] && a[3] > b[1];
@@ -187,6 +193,8 @@ function unlisted(entries) {
  *   place of the library server's `/index/<id>`.
  * @param {boolean} [options.buildIndex] Build a partition index here when
  *   no complete one can be fetched; false uses an incomplete one or fails.
+ * @param {number} [options.responseTimeoutMs] How long a browser-direct
+ *   dataset request waits for the upstream's answer.
  */
 export function createLibrarySource({
   entries,
@@ -201,6 +209,7 @@ export function createLibrarySource({
   storage = null,
   now = () => Date.now(),
   loadParquet = () => import('./parquet.js'),
+  responseTimeoutMs = DIRECT_RESPONSE_TIMEOUT_MS,
 }) {
   const known = new Set(entries.map(({ id }) => id));
   /** Entries the library server routes through itself (its catalog says). */
@@ -525,18 +534,38 @@ export function createLibrarySource({
     const collection = await loadLibraryDataset(
       entry,
       async (url, budget) => {
-        const response = await fetchImpl(url, {
-          signal,
-          mode: 'cors',
-          credentials: 'omit',
-          referrerPolicy: 'no-referrer',
-          redirect: 'error',
-        });
+        // The caller's signal ends the request; so does an upstream that has
+        // not answered in time.
+        const request = new AbortController();
+        const forward = () => request.abort(signal.reason);
+        if (signal?.aborted) forward();
+        else signal?.addEventListener('abort', forward, { once: true });
+        const timer = setTimeout(
+          () =>
+            request.abort(
+              new Error(
+                `no answer in ${Math.round(responseTimeoutMs / 1000)} s`,
+              ),
+            ),
+          responseTimeoutMs,
+        );
+        let response;
+        try {
+          response = await fetchImpl(url, {
+            signal: request.signal,
+            mode: 'cors',
+            credentials: 'omit',
+            referrerPolicy: 'no-referrer',
+            redirect: 'error',
+          });
+        } finally {
+          clearTimeout(timer);
+        }
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
         const text = await readResponseTextCapped(
           response,
           budget.remainingBytes,
-          signal,
+          request.signal,
         );
         budget.remainingBytes -= new TextEncoder().encode(text).byteLength;
         return text;
