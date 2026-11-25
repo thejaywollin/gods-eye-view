@@ -832,7 +832,8 @@ export function createLibraryViewLayer(
   /**
    * The box to query: a window around the point the camera looks at, sized
    * by camera height (an oblique view's visible area reaches the horizon,
-   * far beyond what one page can fill), clipped to what is in view.
+   * far beyond what one page can fill), stretched back toward the ground
+   * below the camera, clipped to what is in view.
    */
   function viewBox(camera, pose) {
     const canvas = canvasOf(viewer);
@@ -854,6 +855,23 @@ export function createLibraryViewLayer(
     );
     const halfLon = halfLat / Math.max(0.2, Math.cos((lat * Math.PI) / 180));
     let box = [lon - halfLon, lat - halfLat, lon + halfLon, lat + halfLat];
+    // An oblique view looks past the ground below the camera: reach back
+    // toward it (at most two windows) so the foreground in view is covered,
+    // not only the screen centre. The visible clip below trims what is
+    // behind the bottom of the screen.
+    const below = pose.position && toLonLatH(pose.position);
+    if (below && Number.isFinite(below.lon) && Number.isFinite(below.lat)) {
+      const reach = (from, to, span) =>
+        from + Math.max(-2 * span, Math.min(2 * span, to - from));
+      const nearLon = reach(lon, below.lon, halfLon);
+      const nearLat = reach(lat, below.lat, halfLat);
+      box = [
+        Math.min(box[0], nearLon - halfLon),
+        Math.min(box[1], nearLat - halfLat),
+        Math.max(box[2], nearLon + halfLon),
+        Math.max(box[3], nearLat + halfLat),
+      ];
+    }
     const visible = camera.viewRectangle?.();
     if (visible && visible.west < visible.east)
       box = [
