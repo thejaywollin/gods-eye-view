@@ -108,3 +108,70 @@ test("a host's tile fetch reaches the imagery spec, told the entry", async () =>
     null,
   );
 });
+
+/** A fetch that never answers until its signal ends it. */
+function stalledFetch(calls = []) {
+  return (url, init = {}) => {
+    calls.push(String(url));
+    return new Promise((resolve, reject) => {
+      if (init.signal?.aborted) return reject(init.signal.reason);
+      init.signal?.addEventListener('abort', () => reject(init.signal.reason));
+    });
+  };
+}
+
+test('a browser-direct dataset whose upstream never answers fails instead of loading forever', async () => {
+  const calls = [];
+  const source = createLibrarySource({
+    entries,
+    base: null,
+    fetchImpl: stalledFetch(calls),
+    responseTimeoutMs: 20,
+  });
+  await assert.rejects(
+    source.loadDataset(view, { bbox: [-77.04, 38.88, -77.02, 38.9] }),
+    /no answer in/,
+  );
+  assert.equal(calls.length, 1);
+});
+
+test("a browser-direct dataset still ends with the caller's signal", async () => {
+  const source = createLibrarySource({
+    entries,
+    base: null,
+    fetchImpl: stalledFetch(),
+    responseTimeoutMs: 60_000,
+  });
+  const controller = new AbortController();
+  const pending = source.loadDataset(view, {
+    signal: controller.signal,
+    bbox: [-77.04, 38.88, -77.02, 38.9],
+  });
+  controller.abort();
+  await assert.rejects(pending, { name: 'AbortError' });
+});
+
+test('an upstream that answered in time is not cut off while its body arrives', async () => {
+  const source = createLibrarySource({
+    entries,
+    base: null,
+    responseTimeoutMs: 20,
+    fetchImpl: async () => {
+      const body = JSON.stringify({ type: 'FeatureCollection', features: [] });
+      const stream = new ReadableStream({
+        async start(stream) {
+          await new Promise((resolve) => setTimeout(resolve, 60));
+          stream.enqueue(new TextEncoder().encode(body));
+          stream.close();
+        },
+      });
+      return new Response(stream, {
+        headers: { 'content-type': 'application/json' },
+      });
+    },
+  });
+  const result = await source.loadDataset(view, {
+    bbox: [-77.04, 38.88, -77.02, 38.9],
+  });
+  assert.deepEqual(result.features, []);
+});
