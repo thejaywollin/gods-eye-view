@@ -1,0 +1,47 @@
+{
+  "id": "niagara-county-parcels",
+  "kind": "dataset",
+  "family": "infrastructure",
+  "title": "Property lines, tax parcels (Niagara County NY)",
+  "provider": "Niagara County",
+  "description": "Niagara County's own tax parcels, which the statewide layer leaves out, with property class and assessment. Loads the lots in view below 1.5 km. An operator switches it on.",
+  "icon": "▢",
+  "maintainer": "github:thejaywollin",
+  "coverage": {
+    "countries": ["US"],
+    "bbox": [-79.08, 43.05, -78.46, 43.38]
+  },
+  "source": {
+    "format": "arcgis",
+    "url": "https://gis.niagaracounty.gov/server/rest/services/PublicViewer/Public_Viewer/FeatureServer/4",
+    "query": {
+      "outFields": "PrclNumb,PrclStreet,SwisCode,PrintKey,PropClsite,PropertyClassDescription,TotAssess,FullMktVal,ACRES"
+    },
+    "fetch": "proxied",
+    "view": {
+      "maxAltitudeM": 1500,
+      "sample": [-79.065, 43.085, -79.055, 43.095]
+    },
+    "cacheSeconds": 86400,
+    "maxBytes": 16777216,
+    "maxFeatures": 5000,
+    "maxPages": 3
+  },
+  "display": {
+    "color": "#ffd166",
+    "label": "PropertyClassDescription",
+    "fields": ["PrclNumb", "PrclStreet"],
+    "edges": { "color": "#ffd166", "widthPx": 1.5, "fillOpacity": 0.06 }
+  },
+  "licence": {
+    "name": "No licence published; county says tax purposes only, not for surveying or conveyancing",
+    "url": "https://gis.niagaracounty.gov/server/rest/services/PublicViewer/Public_Viewer/FeatureServer/4",
+    "operatorOptIn": true
+  },
+  "attribution": {
+    "text": "County of Niagara Real Property Services, Tax Mapping Division",
+    "url": "https://gis.niagaracounty.gov/"
+  },
+  "status": "community",
+  "reviewed": "2026-11-25"
+}

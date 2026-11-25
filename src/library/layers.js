@@ -717,6 +717,14 @@ export function createLibraryViewLayer(
     return colorByValue.get(String(key ?? '')) || color;
   }
   const withAlpha = (rgba, alpha) => [rgba[0], rgba[1], rgba[2], alpha];
+  // `display.edges`: polygons also draw their rings as draped lines (parcel
+  // boundaries), over a fainter fill that keeps the area clickable.
+  const edges = entry.display.edges || null;
+  const edgeColor = edges
+    ? (cssColor(edges.color || entry.display.color || DEFAULT_DATASET_COLOR) ??
+      color)
+    : null;
+  const edgeWidthPx = edges?.widthPx ?? 1.5;
   let viewer = null;
   let enabled = false;
   /** The sets drawing the current view's features, or null. */
@@ -771,6 +779,9 @@ export function createLibraryViewLayer(
       const fills = [];
       const lines = [];
       const dots = [];
+      // Stacked parcels (condominium units share their lot's outline) would
+      // pile their faint fills up into a solid block: draw each outline once.
+      const outlines = edges ? new Set() : null;
       for (const part of localGeojsonParts(features)) {
         const meta = { layerId: id, id: part.id };
         const style = part.feature.properties;
@@ -778,21 +789,42 @@ export function createLibraryViewLayer(
         // As the GeoJSON loader drew them: edges along rhumb lines, and a
         // feature's simplestyle fill and stroke over the entry's colour (a
         // colorBy fill over both).
-        if (part.kind === 'polygon')
+        if (part.kind === 'polygon') {
+          if (outlines) {
+            const key = JSON.stringify(part.coordinates);
+            if (outlines.has(key)) continue;
+            outlines.add(key);
+          }
+          const rings = part.coordinates.map(rhumbPositions);
           fills.push({
             id: part.id,
-            geometry: {
-              kind: 'polygon',
-              rings: part.coordinates.map(rhumbPositions),
-            },
-            fill: colorBy
-              ? withAlpha(own, 0.45)
-              : fillOf(style, withAlpha(color, 0.35)),
+            geometry: { kind: 'polygon', rings },
+            fill:
+              edges?.fillOpacity !== undefined
+                ? withAlpha(own, edges.fillOpacity)
+                : colorBy
+                  ? withAlpha(own, 0.45)
+                  : fillOf(style, withAlpha(color, 0.35)),
             height: 'clampGround',
             clampTo: 'both',
             meta,
           });
-        else if (part.kind === 'line') {
+          if (edges)
+            rings.forEach((ring, index) =>
+              lines.push({
+                id: `${part.id}:edge:${index}`,
+                positions: ring.map(({ lon, lat }) => fromDegrees(lon, lat, 0)),
+                widthPx: edgeWidthPx,
+                mode: 'draped',
+                clampTo: 'both',
+                style: {
+                  kind: 'solid',
+                  color: colorBy ? withAlpha(own, 1) : edgeColor,
+                },
+                meta,
+              }),
+            );
+        } else if (part.kind === 'line') {
           const stroke = strokeOf(style, color);
           lines.push({
             id: part.id,

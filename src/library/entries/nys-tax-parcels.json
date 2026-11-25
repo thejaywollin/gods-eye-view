@@ -1,0 +1,46 @@
+{
+  "id": "nys-tax-parcels",
+  "kind": "dataset",
+  "family": "infrastructure",
+  "title": "Property lines, 2025 tax parcels (NYS)",
+  "provider": "NYS ITS / ORPTS",
+  "description": "Tax parcel boundaries with property class and assessed value for the 38 New York counties that publish them, NYC included (Niagara and others are not). Loads the lots in view below 1.5 km.",
+  "icon": "▢",
+  "maintainer": "github:thejaywollin",
+  "coverage": {
+    "countries": ["US"],
+    "bbox": [-79.77, 40.48, -71.78, 45.02]
+  },
+  "source": {
+    "format": "arcgis",
+    "url": "https://services6.arcgis.com/EbVsqZ18sv1kVJ3k/arcgis/rest/services/NYS_Tax_Parcels_Public/FeatureServer/1",
+    "query": {
+      "outFields": "PARCEL_ADDR,MUNI_NAME,SWIS,PRINT_KEY,PROP_CLASS,TOTAL_AV,FULL_MARKET_VAL,ACRES"
+    },
+    "fetch": "browser-direct",
+    "view": {
+      "maxAltitudeM": 1500,
+      "sample": [-78.88, 42.88, -78.87, 42.89]
+    },
+    "cacheSeconds": 86400,
+    "maxBytes": 16777216,
+    "maxFeatures": 5000,
+    "maxPages": 5
+  },
+  "display": {
+    "color": "#ffd166",
+    "label": "PARCEL_ADDR",
+    "fields": ["PROP_CLASS", "TOTAL_AV"],
+    "edges": { "color": "#ffd166", "widthPx": 1.5, "fillOpacity": 0.06 }
+  },
+  "licence": {
+    "name": "NYS ITS: available to the public, as is, for the counties that permit redistribution",
+    "url": "https://www.arcgis.com/home/item.html?id=8af5cef967f8474a9f262684b8908737"
+  },
+  "attribution": {
+    "text": "Contributing counties, NYS ITS Geospatial Services and NYS Office of Real Property Tax Services",
+    "url": "https://gis.ny.gov/parcels"
+  },
+  "status": "community",
+  "reviewed": "2026-11-25"
+}

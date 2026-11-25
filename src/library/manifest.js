@@ -203,6 +203,7 @@ const DISPLAY_KEYS = new Set([
   'fields',
   'rank',
   'colorBy',
+  'edges',
   'legend',
   'outline',
   'opacity',
@@ -387,15 +388,13 @@ function checkSource(entry, errors) {
         `source.view needs maxAltitudeM (${MIN_VIEW_ALTITUDE_M}–${MAX_VIEW_ALTITUDE_M}) and an optional sample bbox`,
       );
     // View-bounded loading queries the camera's box; this build does that
-    // for ArcGIS layers and partitioned GeoParquet, fetched by the browser
-    // (or, when a server routes the entry, by its proxy).
-    if (
-      !['arcgis', 'geoparquet'].includes(source.format) ||
-      source.fetch !== 'browser-direct'
-    )
-      errors.push(
-        'source.view needs format arcgis or geoparquet and fetch browser-direct',
-      );
+    // for ArcGIS layers, fetched by the browser or by the library proxy
+    // (`/data/<id>?bbox=…`), and for partitioned GeoParquet, which the
+    // browser reads itself.
+    if (!['arcgis', 'geoparquet'].includes(source.format))
+      errors.push('source.view needs format arcgis or geoparquet');
+    else if (source.format === 'geoparquet' && source.fetch !== 'browser-direct')
+      errors.push('a view-bounded geoparquet source needs fetch browser-direct');
   }
   if (source.partitions !== undefined) {
     const { partitions } = source;
@@ -548,6 +547,29 @@ function checkDisplay(entry, errors) {
     );
     if (groups.size > 12)
       errors.push('display.colorBy can show at most 12 legend groups');
+  }
+  if (display.edges !== undefined) {
+    const { edges } = display;
+    const valid =
+      isObject(edges) &&
+      Object.keys(edges).every((key) =>
+        ['color', 'widthPx', 'fillOpacity'].includes(key),
+      ) &&
+      (edges.color === undefined || COLOR_PATTERN.test(edges.color)) &&
+      (edges.widthPx === undefined ||
+        (Number.isFinite(edges.widthPx) &&
+          edges.widthPx >= 1 &&
+          edges.widthPx <= 4)) &&
+      (edges.fillOpacity === undefined ||
+        (Number.isFinite(edges.fillOpacity) &&
+          edges.fillOpacity > 0 &&
+          edges.fillOpacity <= 1));
+    if (!valid)
+      errors.push(
+        'display.edges takes an optional color (#rrggbb), widthPx (1–4) and fillOpacity (0, 1]',
+      );
+    if (kind !== 'dataset' || entry.source?.view === undefined)
+      errors.push('display.edges applies to view-bounded datasets only');
   }
   if (display.legend !== undefined) {
     const valid =

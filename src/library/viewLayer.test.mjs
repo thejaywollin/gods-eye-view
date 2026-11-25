@@ -403,3 +403,57 @@ test('features draw as the GeoJSON loader drew them: rhumb edges and their own s
   assert.ok(line.positions.length > 40);
   await layer.destroy(viewer);
 });
+
+test('an entry with display.edges draws each polygon ring as a clickable property line over a faint fill', async (t) => {
+  const parcels = libraryEntry('nys-tax-parcels');
+  const layer = createLibraryViewLayer(parcels, {
+    source: {
+      loadDataset: async () => ({
+        // Two condominium units on one lot share its outline.
+        features: [
+          { ...polygon, id: 'lot-1' },
+          { ...polygon, id: 'lot-1-unit-2' },
+        ],
+        truncated: false,
+      }),
+    },
+  });
+  const { viewer, draw } = fakeViewer(t, { height: 1000 });
+  await layer.init(viewer);
+  await layer.enable(viewer);
+  const live = (suffix) =>
+    [...draw.sets.values()].find(
+      (set) => !set.disposed && set.spec.id.endsWith(suffix),
+    );
+  const [fill] = live(':fills').items.values();
+  const [edge, ...more] = live(':lines').items.values();
+  assert.equal(more.length, 0);
+  assert.equal(live(':fills').items.size, 1);
+  assert.equal(fill.fill[3], 0.06);
+  assert.equal(edge.id, 'lot-1:edge:0');
+  assert.equal(edge.mode, 'draped');
+  assert.equal(edge.clampTo, 'both');
+  assert.equal(edge.widthPx, 1.5);
+  // The ring closes, and a click on the line names the same feature as
+  // a click on the fill.
+  assert.ok(edge.positions.length >= 4);
+  assert.deepEqual(edge.positions.at(0), edge.positions.at(-1));
+  assert.deepEqual(edge.meta, fill.meta);
+  await layer.destroy(viewer);
+});
+
+test('without display.edges a view-bounded polygon draws no lines', async (t) => {
+  const layer = createLibraryViewLayer(entry, {
+    source: {
+      loadDataset: async () => ({ features: [polygon], truncated: false }),
+    },
+  });
+  const { viewer, draw } = fakeViewer(t, { height: 2000 });
+  await layer.init(viewer);
+  await layer.enable(viewer);
+  const lines = [...draw.sets.values()].find(
+    (set) => !set.disposed && set.spec.id.endsWith(':lines'),
+  );
+  assert.equal(lines.items.size, 0);
+  await layer.destroy(viewer);
+});
