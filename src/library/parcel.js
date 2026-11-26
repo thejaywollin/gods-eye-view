@@ -10,9 +10,17 @@
 
 import { msg } from '../i18n/marker.js';
 import { continuesName } from './owner.js';
+import { bblOf } from './acris.js';
+import { isCondoBillingLot, loadCondo } from './nycCondo.js';
 
 /** The New York assessment rolls (ORPTS) on data.ny.gov, one row per roll year. */
 const NYS_ROLLS_URL = 'https://data.ny.gov/resource/7vem-aaz7.json';
+/**
+ * New York City's own rolls (the state rolls leave the city out): NYC
+ * Property Valuation and Assessment Data, one row per fiscal year and roll
+ * period, keyed on the BBL.
+ */
+const NYC_ROLLS_URL = 'https://data.cityofnewyork.us/resource/8y4t-faws.json';
 /** Roles whose 0 means "not recorded", not a value of zero. */
 const ZERO_UNKNOWN = new Set([
   'yearBuilt',
@@ -71,6 +79,8 @@ const CONDITIONS = Object.freeze({
   4: msg('Good'),
   5: msg('Excellent'),
 });
+/** New York City's placeholder for an owner it does not publish. */
+const WITHHELD_OWNER = /^UNAVAILABLE OWNER$/i;
 /** Descriptions that say nothing. */
 const UNRECORDED = /^(unknown|none|n\/a)$/i;
 /** A drop in assessed value this large, year on year, is flagged. */
@@ -136,14 +146,74 @@ export function parcelOf(entry, properties) {
   ])
     if (typeof parcel[role] === 'string' && UNRECORDED.test(parcel[role]))
       parcel[role] = null;
+  // New York City's placeholder for an owner it does not publish.
+  for (const role of ['owner', 'secondOwner'])
+    if (typeof parcel[role] === 'string' && WITHHELD_OWNER.test(parcel[role]))
+      parcel[role] = null;
   parcel.context = mapping.context || null;
   parcel.sales = mapping.sales || null;
+  // The New York rolls: the state's by SWIS + print key, or the city's by
+  // BBL for a lot in New York City.
   parcel.history =
-    mapping.history && parcel.swis && parcel.printKey ? mapping.history : null;
+    mapping.history && ((parcel.swis && parcel.printKey) || bblOf(parcel))
+      ? mapping.history
+      : null;
   return parcel;
 }
 
 const soqlText = (value) => `'${String(value).replaceAll("'", "''")}'`;
+
+/** The rolls' owner name columns: primary, then up to three more. */
+const OWNER_COLUMNS = [
+  [
+    'primary_owner_first_name',
+    'primary_owner_mi',
+    'primary_owner_last_name',
+    'primary_owner_suffix',
+  ],
+  [
+    'additional_owner_1_first',
+    'additional_owner_1_mi',
+    'additional_owner_1_last_name',
+    'additional_owner_1_suffix',
+  ],
+  [
+    'additional_owner_2_first',
+    'additional_owner_2_mi',
+    'additional_owner_2_last_name',
+    'additional_owner_2_suffix',
+  ],
+  [
+    'additional_owner_3_first',
+    'additional_owner_3_mi',
+    'additional_owner_3_last_name',
+    'additional_owner_3_suffix',
+  ],
+];
+
+/** A roll row's owners: "Last, First MI Suffix", or a company's name alone. */
+function rollOwners(row) {
+  const names = [];
+  for (const [first, mi, last, suffix] of OWNER_COLUMNS) {
+    const surname = clean(row?.[last]);
+    if (!surname) continue;
+    const given = [clean(row[first]), clean(row[mi]), clean(row[suffix])]
+      .filter(Boolean)
+      .join(' ');
+    const name = given ? `${surname}, ${given}` : surname;
+    if (!names.some((known) => sameOwner(known, name))) names.push(name);
+  }
+  return names;
+}
+
+/** Two spellings of one owner: case, spacing and punctuation aside. */
+export function sameOwner(a, b) {
+  const key = (value) =>
+    String(value ?? '')
+      .toUpperCase()
+      .replace(/[^A-Z0-9]/g, '');
+  return key(a) !== '' && key(a) === key(b);
+}
 
 /**
  * The request for a lot's rows on the state assessment rolls.
@@ -155,7 +225,17 @@ export function assessmentHistoryUrl(swis, printKey) {
   const url = new URL(NYS_ROLLS_URL);
   url.searchParams.set(
     '$select',
-    'roll_year,property_class,property_class_description,assessment_land,assessment_total,full_market_value',
+    [
+      'roll_year',
+      'property_class',
+      'property_class_description',
+      'assessment_land',
+      'assessment_total',
+      'full_market_value',
+      'deed_book',
+      'page',
+      ...OWNER_COLUMNS.flat(),
+    ].join(','),
   );
   url.searchParams.set(
     '$where',
@@ -185,8 +265,18 @@ export function readAssessmentHistory(rows) {
       landValue: numberOf(clean(row.assessment_land)),
       totalValue: numberOf(clean(row.assessment_total)),
       marketValue: numberOf(clean(row.full_market_value)),
+      owners: rollOwners(row),
+      deed:
+        clean(row.deed_book) && clean(row.page)
+          ? `${clean(row.deed_book)}/${clean(row.page)}`
+          : null,
     });
   }
+  return withChanges(byYear);
+}
+
+/** Oldest first, each year's change in total assessed value from the last. */
+function withChanges(byYear) {
   const years = [...byYear.values()].sort((a, b) => a.year - b.year);
   return years.map((entry, index) => {
     const before = years[index - 1]?.totalValue;
@@ -200,6 +290,88 @@ export function readAssessmentHistory(rows) {
       dropped: change !== null && change <= -ASSESSMENT_DROP_SHARE,
     };
   });
+}
+
+/** The request for a New York City lot's rows on the city's rolls. */
+export function nycAssessmentUrl({ borough, block, lot }) {
+  const url = new URL(NYC_ROLLS_URL);
+  url.searchParams.set(
+    '$select',
+    'year,period,owner,bldg_class,finactland,finacttot,finmkttot,curactland,curacttot,curmkttot',
+  );
+  url.searchParams.set(
+    '$where',
+    `parid=${soqlText(`${borough}${String(block).padStart(5, '0')}${String(lot).padStart(4, '0')}`)}`,
+  );
+  url.searchParams.set('$order', 'year,period');
+  url.searchParams.set('$limit', String(MAX_HISTORY_ROWS * 4));
+  return url.href;
+}
+
+/**
+ * City roll rows as the same history: per fiscal year the final roll
+ * (period 3), else the latest period's current values.
+ */
+export function readNycAssessment(rows) {
+  const byYear = new Map();
+  for (const row of Array.isArray(rows) ? rows : []) {
+    const year = numberOf(clean(row?.year));
+    const period = numberOf(clean(row?.period)) ?? 0;
+    if (year === null || year < 1900) continue;
+    const known = byYear.get(year);
+    if (known && known.period > period) continue;
+    const final = period === 3 && numberOf(clean(row.finmkttot)) > 0;
+    const value = (fin, cur) => {
+      const number = numberOf(clean(final ? row[fin] : row[cur]));
+      return number && number > 0 ? number : null;
+    };
+    const named = clean(String(row.owner ?? '').replace(/^"|"$/g, ''));
+    const owner = named && !WITHHELD_OWNER.test(named) ? named : null;
+    byYear.set(year, {
+      year,
+      period,
+      propertyClass: clean(row.bldg_class),
+      classDescription: null,
+      landValue: value('finactland', 'curactland'),
+      totalValue: value('finacttot', 'curacttot'),
+      marketValue: value('finmkttot', 'curmkttot'),
+      owners: owner ? [owner] : [],
+      deed: null,
+    });
+  }
+  for (const entry of byYear.values()) delete entry.period;
+  return withChanges(byYear);
+}
+
+/**
+ * Who owned the lot, newest first, from its yearly rolls: one entry per run
+ * of years with the same owners, with the deed the roll cites. A change of
+ * owners or deed between two rolls is a recorded transfer.
+ * @param {ReturnType<typeof readAssessmentHistory>} history Oldest first.
+ * @returns {Array<{ owners: string[], from: number, to: number, deed: string|null }>}
+ */
+export function ownershipFromRolls(history) {
+  const runs = [];
+  for (const row of history || []) {
+    if (!row.owners?.length) continue;
+    const last = runs.at(-1);
+    const same =
+      last &&
+      last.owners.length === row.owners.length &&
+      last.owners.every((name, i) => sameOwner(name, row.owners[i])) &&
+      (last.deed === row.deed || !row.deed || !last.deed);
+    if (same) {
+      last.to = row.year;
+      last.deed ||= row.deed;
+    } else
+      runs.push({
+        owners: row.owners,
+        from: row.year,
+        to: row.year,
+        deed: row.deed,
+      });
+  }
+  return runs.reverse();
 }
 
 const historyCache = new Map();
@@ -216,17 +388,29 @@ export function loadAssessmentHistory(
   { fetchImpl = globalThis.fetch, signal } = {},
 ) {
   if (parcel?.history !== 'nys-assessment-rolls') return Promise.resolve([]);
-  const url = assessmentHistoryUrl(parcel.swis, parcel.printKey);
+  const city = !parcel.printKey ? bblOf(parcel) : null;
+  if (!city && !(parcel.swis && parcel.printKey)) return Promise.resolve([]);
+  const url = city
+    ? nycAssessmentUrl(city)
+    : assessmentHistoryUrl(parcel.swis, parcel.printKey);
   const known = historyCache.get(url);
   if (known) return known;
   const pending = (async () => {
+    // A condo building's lot has no value of its own: its units', summed.
+    if (city && isCondoBillingLot(city)) {
+      const condo = await loadCondo(city, { fetchImpl, signal });
+      return withChanges(
+        new Map((condo?.totals || []).map((row) => [row.year, row])),
+      );
+    }
     const response = await fetchImpl(url, {
       signal,
       headers: { Accept: 'application/json' },
     });
     if (!response.ok)
       throw new Error(`assessment rolls answered ${response.status}`);
-    return readAssessmentHistory(await response.json());
+    const rows = await response.json();
+    return city ? readNycAssessment(rows) : readAssessmentHistory(rows);
   })();
   historyCache.set(url, pending);
   while (historyCache.size > HISTORY_CACHE_LIMIT)

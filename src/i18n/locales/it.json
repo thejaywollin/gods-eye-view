@@ -4825,5 +4825,33 @@
     "one": "Mostra {count} atto",
     "many": "Mostra tutti i {count} di atti",
     "other": "Mostra tutti i {count} atti"
+  },
+  "Owner not published by the city": "Proprietario non pubblicato dalla città",
+  "Unit {units}": "Unità {units}",
+  "market value {price}": "valore di mercato {price}",
+  "{from} to {to}": "dal {from} al {to}",
+  "Since {date}": "Dal {date}",
+  "On the {year} roll": "Nel ruolo {year}",
+  "On the rolls since {year}": "Nei ruoli dal {year}",
+  "On the {from}–{to} rolls": "Nei ruoli {from}–{to}",
+  "Owners": "Proprietari",
+  "Reading the records…": "Lettura degli atti…",
+  "The records did not answer. Try again later.": "Gli atti non rispondono. Riprova più tardi.",
+  "No owners on record for this lot.": "Nessun proprietario registrato per questo lotto.",
+  "bought for {price}": "acquistato per {price}",
+  "deed {ref}": "atto {ref}",
+  "A condominium: each unit is a lot of its own, with its own owner and deeds (on the city’s latest roll).": "Un condominio: ogni unità è un lotto a sé, con proprietario e atti propri (secondo l’ultimo ruolo della città).",
+  "From the deeds recorded in ACRIS: each buyer owns the lot until the next deed.": "Dagli atti registrati in ACRIS: ogni acquirente possiede il lotto fino all’atto successivo.",
+  "From the state assessment rolls (2021 on): a change of owner between two rolls is a recorded transfer. Sale prices outside New York City are not published as open data; the county clerk records the deed.": "Dai ruoli di stima statali (dal 2021): un cambio di proprietario tra due ruoli è un trasferimento registrato. I prezzi di vendita fuori da New York City non sono pubblicati come dati aperti; l’atto è registrato dal cancelliere della contea.",
+  "NYC Department of Finance assessment rolls by fiscal year, NYC Open Data": "Ruoli di stima del Department of Finance di NYC per anno fiscale, NYC Open Data",
+  "Owners · {count} units": {
+    "one": "Proprietari · {count} unità",
+    "many": "Proprietari · {count} di unità",
+    "other": "Proprietari · {count} unità"
+  },
+  "A condominium of {count} units: too many to read every unit’s deeds here.": {
+    "one": "Un condominio di {count} unità: troppe per leggere qui gli atti di ciascuna.",
+    "many": "Un condominio di {count} di unità: troppe per leggere qui gli atti di ciascuna.",
+    "other": "Un condominio di {count} unità: troppe per leggere qui gli atti di ciascuna."
   }
 }

@@ -5176,5 +5176,39 @@
     "few": "عرض كل السندات الـ {count}",
     "many": "عرض كل السندات الـ {count}",
     "other": "عرض كل السندات الـ {count}"
+  },
+  "Owner not published by the city": "المالك غير منشور من المدينة",
+  "Unit {units}": "الوحدة {units}",
+  "market value {price}": "القيمة السوقية {price}",
+  "{from} to {to}": "من {from} إلى {to}",
+  "Since {date}": "منذ {date}",
+  "On the {year} roll": "في سجل {year}",
+  "On the rolls since {year}": "في السجلات منذ {year}",
+  "On the {from}–{to} rolls": "في سجلات {from}–{to}",
+  "Owners": "المالكون",
+  "Reading the records…": "جارٍ قراءة السجلات…",
+  "The records did not answer. Try again later.": "السجلات لا تستجيب. حاول لاحقًا.",
+  "No owners on record for this lot.": "لا يوجد مالكون مسجلون لهذه القطعة.",
+  "bought for {price}": "اشتُري بمبلغ {price}",
+  "deed {ref}": "سند {ref}",
+  "A condominium: each unit is a lot of its own, with its own owner and deeds (on the city’s latest roll).": "مبنى شقق تمليك: كل وحدة قطعة قائمة بذاتها لها مالكها وسنداتها (وفق أحدث سجل للمدينة).",
+  "From the deeds recorded in ACRIS: each buyer owns the lot until the next deed.": "من السندات المسجلة في ACRIS: كل مشترٍ يملك القطعة حتى السند التالي.",
+  "From the state assessment rolls (2021 on): a change of owner between two rolls is a recorded transfer. Sale prices outside New York City are not published as open data; the county clerk records the deed.": "من سجلات التقييم في الولاية (منذ 2021): تغيّر المالك بين سجلين هو نقل مسجل. أسعار البيع خارج مدينة نيويورك لا تُنشر كبيانات مفتوحة؛ ويسجّل كاتب المقاطعة السند.",
+  "NYC Department of Finance assessment rolls by fiscal year, NYC Open Data": "سجلات التقييم لإدارة المالية في مدينة نيويورك حسب السنة المالية، بيانات NYC المفتوحة",
+  "Owners · {count} units": {
+    "zero": "المالكون · {count} وحدة",
+    "one": "المالكون · وحدة واحدة ({count})",
+    "two": "المالكون · وحدتان ({count})",
+    "few": "المالكون · {count} وحدات",
+    "many": "المالكون · {count} وحدة",
+    "other": "المالكون · {count} وحدة"
+  },
+  "A condominium of {count} units: too many to read every unit’s deeds here.": {
+    "zero": "مبنى تمليك من {count} وحدة: أكثر من أن تُقرأ سندات كل وحدة هنا.",
+    "one": "مبنى تمليك من وحدة واحدة ({count}): أكثر من أن تُقرأ سندات كل وحدة هنا.",
+    "two": "مبنى تمليك من وحدتين ({count}): أكثر من أن تُقرأ سندات كل وحدة هنا.",
+    "few": "مبنى تمليك من {count} وحدات: أكثر من أن تُقرأ سندات كل وحدة هنا.",
+    "many": "مبنى تمليك من {count} وحدة: أكثر من أن تُقرأ سندات كل وحدة هنا.",
+    "other": "مبنى تمليك من {count} وحدة: أكثر من أن تُقرأ سندات كل وحدة هنا."
   }
 }

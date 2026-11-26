@@ -67,10 +67,12 @@ function soql(base, params) {
 }
 
 /** The request for the documents naming a lot. */
-export function legalsQuery({ borough, block, lot }) {
+export function legalsQuery({ borough, block, lot }, lots = [lot]) {
+  const which =
+    lots.length === 1 ? `lot=${lots[0]}` : `lot in(${lots.join(',')})`;
   return soql(LEGALS, {
-    $select: 'document_id',
-    $where: `borough=${borough} AND block=${block} AND lot=${lot}`,
+    $select: 'document_id,lot',
+    $where: `borough=${borough} AND block=${block} AND ${which}`,
     $limit: String(MAX_LEGALS),
   });
 }
@@ -119,7 +121,17 @@ const day = (value) => {
  * than once in Master (a corrected record) is one sale.
  * @returns {Array<{ id: string, type: string, typeName: string, date: string|null, recorded: string|null, amount: number|null, percent: number|null, lots: number, sellers: string[], buyers: string[] }>}
  */
-export function readSales(deeds, parties = [], lotCounts = []) {
+export function readSales(deeds, parties = [], lotCounts = [], named = []) {
+  // Which of the asked-for lots each document names (a condo's units).
+  const namedLots = new Map();
+  for (const row of Array.isArray(named) ? named : []) {
+    const id = text(row.document_id);
+    const lot = Number(row.lot);
+    if (!id || !Number.isFinite(lot)) continue;
+    const list = namedLots.get(id) || [];
+    if (!list.includes(lot)) list.push(lot);
+    namedLots.set(id, list);
+  }
   const lotSets = new Map();
   for (const row of Array.isArray(lotCounts) ? lotCounts : []) {
     const id = text(row.document_id);
@@ -165,6 +177,7 @@ export function readSales(deeds, parties = [], lotCounts = []) {
       amount: Number.isFinite(amount) && amount > 0 ? amount : null,
       percent: Number.isFinite(percent) && percent > 0 ? percent : null,
       lots: lots.get(id) || 1,
+      namedLots: (namedLots.get(id) || []).sort((a, b) => a - b),
       sellers: names.get(id)?.sellers || [],
       buyers: names.get(id)?.buyers || [],
     });
@@ -230,15 +243,17 @@ export function loadSaleHistory(
     fetchImpl = globalThis.fetch,
     signal,
     retryDelaysMs = RETRY_DELAYS_MS,
+    // A condo building's units, asked for together in place of its lot.
+    lots = [bbl.lot],
   } = {},
 ) {
-  const key = `${bbl.borough}-${bbl.block}-${bbl.lot}`;
+  const key = `${bbl.borough}-${bbl.block}-${lots.join('.')}`;
   const known = cache.get(key);
   if (known) return known;
   const pending = (async () => {
     const legals = await getJson(
       fetchImpl,
-      legalsQuery(bbl),
+      legalsQuery(bbl, lots),
       signal,
       retryDelaysMs,
     );
@@ -273,7 +288,7 @@ export function loadSaleHistory(
         ),
       ).then((parts) => parts.flat()),
     ]);
-    return readSales(deeds, parties, lotCounts);
+    return readSales(deeds, parties, lotCounts, legals);
   })();
   cache.set(key, pending);
   while (cache.size > CACHE_LIMIT) cache.delete(cache.keys().next().value);
@@ -286,4 +301,42 @@ export function loadSaleHistory(
 /** Forget cached histories (tests). */
 export function clearSaleHistoryCache() {
   cache.clear();
+}
+
+const ownerKey = (name) =>
+  String(name ?? '')
+    .toUpperCase()
+    .replace(/[^A-Z0-9]/g, '');
+const sameNames = (a, b) =>
+  a.length === b.length &&
+  a.every((name) => b.some((other) => ownerKey(other) === ownerKey(name)));
+
+/**
+ * Who owned the lot, newest first, from its deeds: each deed's buyers own
+ * it from that date until the next deed. A correction or confirmatory deed
+ * to the same buyers stays one ownership; a deed with no buyers named is
+ * skipped.
+ * @param {ReturnType<typeof readSales>} sales Newest first.
+ * @returns {Array<{ owners: string[], since: string|null, until: string|null, price: number|null, from: string[] }>}
+ */
+export function ownersFromSales(sales) {
+  const chain = [];
+  const oldestFirst = [...(sales || [])].reverse();
+  for (const sale of oldestFirst) {
+    if (!sale.buyers?.length) continue;
+    const last = chain.at(-1);
+    if (last && sameNames(last.owners, sale.buyers)) {
+      last.price ??= sale.amount;
+      continue;
+    }
+    if (last) last.until = sale.date;
+    chain.push({
+      owners: sale.buyers,
+      since: sale.date,
+      until: null,
+      price: sale.amount,
+      from: sale.sellers,
+    });
+  }
+  return chain.reverse();
 }

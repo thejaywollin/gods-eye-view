@@ -4708,5 +4708,31 @@
   "Show all {count} deeds": {
     "one": "Alle {count} Urkunde anzeigen",
     "other": "Alle {count} Urkunden anzeigen"
+  },
+  "Owner not published by the city": "Eigentümer von der Stadt nicht veröffentlicht",
+  "Unit {units}": "Einheit {units}",
+  "market value {price}": "Marktwert {price}",
+  "{from} to {to}": "{from} bis {to}",
+  "Since {date}": "Seit {date}",
+  "On the {year} roll": "In der Rolle {year}",
+  "On the rolls since {year}": "In den Rollen seit {year}",
+  "On the {from}–{to} rolls": "In den Rollen {from}–{to}",
+  "Owners": "Eigentümer",
+  "Reading the records…": "Unterlagen werden gelesen…",
+  "The records did not answer. Try again later.": "Die Unterlagen antworten nicht. Später erneut versuchen.",
+  "No owners on record for this lot.": "Für dieses Grundstück sind keine Eigentümer verzeichnet.",
+  "bought for {price}": "gekauft für {price}",
+  "deed {ref}": "Urkunde {ref}",
+  "A condominium: each unit is a lot of its own, with its own owner and deeds (on the city’s latest roll).": "Eine Eigentumswohnanlage: Jede Einheit ist ein eigenes Grundstück mit eigenem Eigentümer und eigenen Urkunden (laut der neuesten Rolle der Stadt).",
+  "From the deeds recorded in ACRIS: each buyer owns the lot until the next deed.": "Aus den in ACRIS eingetragenen Urkunden: Jeder Käufer besitzt das Grundstück bis zur nächsten Urkunde.",
+  "From the state assessment rolls (2021 on): a change of owner between two rolls is a recorded transfer. Sale prices outside New York City are not published as open data; the county clerk records the deed.": "Aus den staatlichen Bewertungsrollen (ab 2021): Ein Eigentümerwechsel zwischen zwei Rollen ist eine eingetragene Übertragung. Verkaufspreise außerhalb von New York City werden nicht als offene Daten veröffentlicht; das County Clerk Office trägt die Urkunde ein.",
+  "NYC Department of Finance assessment rolls by fiscal year, NYC Open Data": "Bewertungsrollen des NYC Department of Finance nach Haushaltsjahr, NYC Open Data",
+  "Owners · {count} units": {
+    "one": "Eigentümer · {count} Einheit",
+    "other": "Eigentümer · {count} Einheiten"
+  },
+  "A condominium of {count} units: too many to read every unit’s deeds here.": {
+    "one": "Eine Eigentumswohnanlage mit {count} Einheit: zu viele, um hier die Urkunden jeder Einheit zu lesen.",
+    "other": "Eine Eigentumswohnanlage mit {count} Einheiten: zu viele, um hier die Urkunden jeder Einheit zu lesen."
   }
 }

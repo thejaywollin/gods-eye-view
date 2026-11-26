@@ -9,8 +9,10 @@ import {
   mailingAddressOf,
   mailsElsewhere,
   parcelFacts,
+  ownershipFromRolls,
   parcelOf,
   readAssessmentHistory,
+  readNycAssessment,
 } from './parcel.js';
 
 const statewide = libraryEntry('nys-tax-parcels');
@@ -291,4 +293,101 @@ test('Niagara style and condition codes read as words; a vacant lot has no build
     ),
     [],
   );
+});
+
+test('roll history reads each year’s owners and deed, and the owner chain marks transfers', () => {
+  const history = readAssessmentHistory([
+    {
+      roll_year: '2021',
+      assessment_total: '310000',
+      primary_owner_last_name: 'Globe Metallurgical Inc',
+    },
+    {
+      roll_year: '2022',
+      assessment_total: '310000',
+      primary_owner_last_name: 'Globe Niagara LLC',
+      deed_book: '3200',
+      page: '15',
+    },
+    {
+      roll_year: '2023',
+      assessment_total: '310000',
+      primary_owner_last_name: 'GLOBE NIAGARA, LLC',
+      deed_book: '3200',
+      page: '15',
+    },
+    {
+      roll_year: '2024',
+      assessment_total: '164500',
+      primary_owner_last_name: 'Smith',
+      primary_owner_first_name: 'Ann',
+      primary_owner_mi: 'B',
+      additional_owner_1_last_name: 'Smith',
+      additional_owner_1_first: 'Carl',
+    },
+  ]);
+  assert.deepEqual(history[3].owners, ['Smith, Ann B', 'Smith, Carl']);
+  assert.equal(history[1].deed, '3200/15');
+  assert.deepEqual(
+    ownershipFromRolls(history).map(({ owners, from, to, deed }) => [
+      owners.join(' & '),
+      from,
+      to,
+      deed,
+    ]),
+    [
+      ['Smith, Ann B & Smith, Carl', 2024, 2024, null],
+      ['Globe Niagara LLC', 2022, 2023, '3200/15'],
+      ['Globe Metallurgical Inc', 2021, 2021, null],
+    ],
+  );
+});
+
+test('the city rolls read the final roll per fiscal year, and a withheld owner is no owner', () => {
+  const history = readNycAssessment([
+    {
+      year: '2026',
+      period: '1',
+      owner: '"ROERAADE, PAUL   "',
+      finmkttot: '0',
+      curmkttot: '3800000',
+      curacttot: '228000',
+    },
+    {
+      year: '2026',
+      period: '3',
+      owner: 'ROERAADE, PAUL',
+      finmkttot: '3800000',
+      finacttot: '228000',
+    },
+    {
+      year: '2027',
+      period: '1',
+      owner: 'UNAVAILABLE OWNER',
+      finmkttot: '0',
+      curmkttot: '4027000',
+      curacttot: '241620',
+    },
+  ]);
+  assert.deepEqual(
+    history.map(({ year, marketValue, totalValue, owners }) => [
+      year,
+      marketValue,
+      totalValue,
+      owners,
+    ]),
+    [
+      [2026, 3800000, 228000, ['ROERAADE, PAUL']],
+      [2027, 4027000, 241620, []],
+    ],
+  );
+  const parcel = parcelOf(statewide, {
+    PARCEL_ADDR: 'A',
+    SWIS: '610100',
+    SBL: '3009597504',
+    PRIMARY_OWNER: 'UNAVAILABLE OWNER',
+  });
+  assert.equal(parcel.owner, null);
+  // A city lot has history through its BBL, though it has no print key.
+  assert.equal(parcel.history, 'nys-assessment-rolls');
 });

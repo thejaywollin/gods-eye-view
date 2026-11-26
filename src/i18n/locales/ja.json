@@ -4591,5 +4591,29 @@
   },
   "Show all {count} deeds": {
     "other": "譲渡証書 {count} 件をすべて表示"
+  },
+  "Owner not published by the city": "所有者は市により非公開",
+  "Unit {units}": "ユニット {units}",
+  "market value {price}": "市場価値 {price}",
+  "{from} to {to}": "{from}〜{to}",
+  "Since {date}": "{date} から",
+  "On the {year} roll": "{year} 年度の台帳",
+  "On the rolls since {year}": "{year} 年度以降の台帳",
+  "On the {from}–{to} rolls": "{from}–{to} 年度の台帳",
+  "Owners": "所有者",
+  "Reading the records…": "記録を読み込み中…",
+  "The records did not answer. Try again later.": "記録から応答がありません。後でもう一度お試しください。",
+  "No owners on record for this lot.": "この区画の所有者の記録はありません。",
+  "bought for {price}": "{price} で取得",
+  "deed {ref}": "譲渡証書 {ref}",
+  "A condominium: each unit is a lot of its own, with its own owner and deeds (on the city’s latest roll).": "コンドミニアム：各ユニットはそれぞれ独立した区画で、所有者と譲渡証書も別です（市の最新台帳による）。",
+  "From the deeds recorded in ACRIS: each buyer owns the lot until the next deed.": "ACRIS に登記された譲渡証書より：各買主は次の譲渡証書まで区画を所有します。",
+  "From the state assessment rolls (2021 on): a change of owner between two rolls is a recorded transfer. Sale prices outside New York City are not published as open data; the county clerk records the deed.": "州の評価台帳（2021 年以降）より：2 つの台帳間で所有者が変わっていれば、登記された譲渡を示します。ニューヨーク市外の売買価格はオープンデータとして公開されておらず、譲渡証書は郡書記官が登記します。",
+  "NYC Department of Finance assessment rolls by fiscal year, NYC Open Data": "ニューヨーク市財務局の会計年度別評価台帳、NYC Open Data",
+  "Owners · {count} units": {
+    "other": "所有者 · {count} ユニット"
+  },
+  "A condominium of {count} units: too many to read every unit’s deeds here.": {
+    "other": "{count} ユニットのコンドミニアム：各ユニットの譲渡証書をここで読むには多すぎます。"
   }
 }

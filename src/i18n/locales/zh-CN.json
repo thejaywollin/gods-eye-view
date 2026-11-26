@@ -4591,5 +4591,29 @@
   },
   "Show all {count} deeds": {
     "other": "显示全部 {count} 份契据"
+  },
+  "Owner not published by the city": "业主未由市政府公开",
+  "Unit {units}": "单元 {units}",
+  "market value {price}": "市场价值 {price}",
+  "{from} to {to}": "{from} 至 {to}",
+  "Since {date}": "自 {date} 起",
+  "On the {year} roll": "见于 {year} 年度名册",
+  "On the rolls since {year}": "自 {year} 年度起见于名册",
+  "On the {from}–{to} rolls": "见于 {from}–{to} 年度名册",
+  "Owners": "业主",
+  "Reading the records…": "正在读取记录…",
+  "The records did not answer. Try again later.": "记录没有响应。请稍后再试。",
+  "No owners on record for this lot.": "此地块没有业主记录。",
+  "bought for {price}": "以 {price} 购入",
+  "deed {ref}": "契据 {ref}",
+  "A condominium: each unit is a lot of its own, with its own owner and deeds (on the city’s latest roll).": "共管公寓：每个单元都是独立地块，有各自的业主和契据（依据市政府最新名册）。",
+  "From the deeds recorded in ACRIS: each buyer owns the lot until the next deed.": "来自 ACRIS 登记的契据：每位买方拥有该地块直至下一份契据。",
+  "From the state assessment rolls (2021 on): a change of owner between two rolls is a recorded transfer. Sale prices outside New York City are not published as open data; the county clerk records the deed.": "来自州评估名册（2021 年起）：两份名册之间业主变更即为一次已登记的转让。纽约市以外的成交价格未作为开放数据发布；契据由县书记官登记。",
+  "NYC Department of Finance assessment rolls by fiscal year, NYC Open Data": "纽约市财政局按财政年度的评估名册，NYC Open Data",
+  "Owners · {count} units": {
+    "other": "业主 · {count} 个单元"
+  },
+  "A condominium of {count} units: too many to read every unit’s deeds here.": {
+    "other": "有 {count} 个单元的共管公寓：单元太多，无法在此读取每个单元的契据。"
   }
 }

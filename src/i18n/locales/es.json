@@ -4825,5 +4825,33 @@
     "one": "Mostrar {count} escritura",
     "many": "Mostrar las {count} de escrituras",
     "other": "Mostrar las {count} escrituras"
+  },
+  "Owner not published by the city": "Propietario no publicado por la ciudad",
+  "Unit {units}": "Unidad {units}",
+  "market value {price}": "valor de mercado {price}",
+  "{from} to {to}": "{from} a {to}",
+  "Since {date}": "Desde {date}",
+  "On the {year} roll": "En el registro de {year}",
+  "On the rolls since {year}": "En los registros desde {year}",
+  "On the {from}–{to} rolls": "En los registros de {from}–{to}",
+  "Owners": "Propietarios",
+  "Reading the records…": "Leyendo los registros…",
+  "The records did not answer. Try again later.": "Los registros no responden. Inténtalo más tarde.",
+  "No owners on record for this lot.": "No hay propietarios registrados para este lote.",
+  "bought for {price}": "comprado por {price}",
+  "deed {ref}": "escritura {ref}",
+  "A condominium: each unit is a lot of its own, with its own owner and deeds (on the city’s latest roll).": "Un condominio: cada unidad es un lote propio, con su propio dueño y escrituras (según el último registro de la ciudad).",
+  "From the deeds recorded in ACRIS: each buyer owns the lot until the next deed.": "De las escrituras registradas en ACRIS: cada comprador es dueño del lote hasta la siguiente escritura.",
+  "From the state assessment rolls (2021 on): a change of owner between two rolls is a recorded transfer. Sale prices outside New York City are not published as open data; the county clerk records the deed.": "De los registros de tasación del estado (desde 2021): un cambio de propietario entre dos registros es una transmisión registrada. Los precios de venta fuera de la ciudad de Nueva York no se publican como datos abiertos; el secretario del condado registra la escritura.",
+  "NYC Department of Finance assessment rolls by fiscal year, NYC Open Data": "Registros de tasación del Departamento de Finanzas de NYC por año fiscal, NYC Open Data",
+  "Owners · {count} units": {
+    "one": "Propietarios · {count} unidad",
+    "many": "Propietarios · {count} de unidades",
+    "other": "Propietarios · {count} unidades"
+  },
+  "A condominium of {count} units: too many to read every unit’s deeds here.": {
+    "one": "Un condominio de {count} unidad: demasiadas para leer aquí las escrituras de cada una.",
+    "many": "Un condominio de {count} de unidades: demasiadas para leer aquí las escrituras de cada una.",
+    "other": "Un condominio de {count} unidades: demasiadas para leer aquí las escrituras de cada una."
   }
 }
