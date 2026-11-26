@@ -4564,5 +4564,32 @@
   },
   "{count} full baths": {
     "other": "フルバス {count}"
+  },
+  "Deed": "譲渡証書",
+  "Deed, other": "譲渡証書（その他）",
+  "Deed, before transfer tax": "譲渡税導入前の譲渡証書",
+  "Deed with restrictive covenant": "制限付き譲渡証書",
+  "Life estate deed": "終身不動産権の譲渡証書",
+  "Timeshare deed": "タイムシェア譲渡証書",
+  "Confirmatory deed": "確認譲渡証書",
+  "Correction deed": "訂正譲渡証書",
+  "In rem deed (city tax foreclosure)": "対物譲渡証書（市の税滞納差押え）",
+  "Real estate investment trust deed": "不動産投資信託の譲渡証書",
+  "Sale history": "売買履歴",
+  "Reading the city register (ACRIS)…": "市の登記簿（ACRIS）を読み込み中…",
+  "No deeds recorded against this lot. A condominium’s sales are recorded against each unit’s own lot.": "この区画に登記された譲渡証書はありません。コンドミニアムの売買は各ユニットの区画に登記されます。",
+  "The city register did not answer. Try again later.": "市の登記簿から応答がありません。後でもう一度お試しください。",
+  "Last sold for {price} on {date}": "最終売買 {price}（{date}）",
+  "No price recorded": "価格の記録なし",
+  "{n}% interest": "持分 {n}%",
+  "To {names}": "譲受人：{names}",
+  "From {names}": "譲渡人：{names}",
+  "Show fewer": "表示を減らす",
+  "Deeds recorded with the NYC Department of Finance (ACRIS, NYC Open Data). No price recorded means a transfer for nothing, such as to an heir or the owner’s own company, or an older deed indexed without one.": "ニューヨーク市財務局に登記された譲渡証書（ACRIS、NYC Open Data）。価格の記録がないのは、相続人や所有者の会社への無償譲渡、または価格なしで索引化された古い証書です。",
+  "One price for {count} lots": {
+    "other": "{count} 区画で1つの価格"
+  },
+  "Show all {count} deeds": {
+    "other": "譲渡証書 {count} 件をすべて表示"
   }
 }

@@ -220,6 +220,8 @@ export const PARCEL_ROLES = Object.freeze([
   'municipality',
   'swis',
   'printKey',
+  // New York City's 10-digit borough-block-lot (the statewide layer's SBL).
+  'bbl',
   'owner',
   'secondOwner',
   'ownerType',
@@ -265,6 +267,8 @@ function parcelFieldList(value) {
 export const PARCEL_HISTORY_SOURCES = Object.freeze(['nys-assessment-rolls']);
 /** What else a parcel card looks up for the lot (src/library/siteContext.js). */
 export const PARCEL_CONTEXT_SETS = Object.freeze(['nys-reuse']);
+/** Where a parcel's sale history comes from (src/library/acris.js). */
+export const PARCEL_SALES_SOURCES = Object.freeze(['nyc-acris']);
 const COUNTRY_PATTERN = /^[A-Z]{2}$/;
 const COLOR_PATTERN = /^#[0-9a-f]{6}$/i;
 const ENV_PATTERN = /^[A-Z][A-Z0-9_]{2,63}$/;
@@ -448,8 +452,13 @@ function checkSource(entry, errors) {
     // browser reads itself.
     if (!['arcgis', 'geoparquet'].includes(source.format))
       errors.push('source.view needs format arcgis or geoparquet');
-    else if (source.format === 'geoparquet' && source.fetch !== 'browser-direct')
-      errors.push('a view-bounded geoparquet source needs fetch browser-direct');
+    else if (
+      source.format === 'geoparquet' &&
+      source.fetch !== 'browser-direct'
+    )
+      errors.push(
+        'a view-bounded geoparquet source needs fetch browser-direct',
+      );
   }
   if (source.partitions !== undefined) {
     const { partitions } = source;
@@ -636,15 +645,19 @@ function checkDisplay(entry, errors) {
           ? PARCEL_HISTORY_SOURCES.includes(value)
           : role === 'context'
             ? PARCEL_CONTEXT_SETS.includes(value)
-            : PARCEL_ROLES.includes(role) && parcelFieldList(value),
+            : role === 'sales'
+              ? PARCEL_SALES_SOURCES.includes(value)
+              : PARCEL_ROLES.includes(role) && parcelFieldList(value),
       ) &&
       parcelFieldList(parcel.address);
     if (!valid)
       errors.push(
-        `display.parcel maps ${PARCEL_ROLES.join(', ')} to a property name or up to three joined with spaces (address required), an optional history (${PARCEL_HISTORY_SOURCES.join(', ')}) and context (${PARCEL_CONTEXT_SETS.join(', ')})`,
+        `display.parcel maps ${PARCEL_ROLES.join(', ')} to a property name or up to three joined with spaces (address required), an optional history (${PARCEL_HISTORY_SOURCES.join(', ')}) context (${PARCEL_CONTEXT_SETS.join(', ')}) and sales (${PARCEL_SALES_SOURCES.join(', ')})`,
       );
     if (parcel?.history && !(parcel.swis && parcel.printKey))
       errors.push('display.parcel history needs swis and printKey');
+    if (parcel?.sales && !(parcel.swis && parcel.bbl))
+      errors.push('display.parcel sales needs swis and bbl');
     if (kind !== 'dataset')
       errors.push('display.parcel applies to datasets only');
   }

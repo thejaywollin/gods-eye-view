@@ -15,7 +15,7 @@
     "format": "arcgis",
     "url": "https://services6.arcgis.com/EbVsqZ18sv1kVJ3k/arcgis/rest/services/NYS_Tax_Parcels_Public/FeatureServer/1",
     "query": {
-      "outFields": "PARCEL_ADDR,MUNI_NAME,SWIS,PRINT_KEY,PRIMARY_OWNER,PROP_CLASS,LAND_AV,TOTAL_AV,FULL_MARKET_VAL,ACRES,YR_BLT,FRONT,DEPTH,ADD_OWNER,OWNER_TYPE,MAIL_ADDR,PO_BOX,MAIL_CITY,MAIL_STATE,MAIL_ZIP,SQFT_LIVING,NBR_BEDROOMS,NBR_FULL_BATHS,NBR_KITCHENS,BLDG_STYLE,HEAT_TYPE_DESC,FUEL_TYPE_DESC,SEWER_DESC,WATER_DESC,UTILITIES_DESC"
+      "outFields": "PARCEL_ADDR,MUNI_NAME,SWIS,PRINT_KEY,SBL,PRIMARY_OWNER,PROP_CLASS,LAND_AV,TOTAL_AV,FULL_MARKET_VAL,ACRES,YR_BLT,FRONT,DEPTH,ADD_OWNER,OWNER_TYPE,MAIL_ADDR,PO_BOX,MAIL_CITY,MAIL_STATE,MAIL_ZIP,SQFT_LIVING,NBR_BEDROOMS,NBR_FULL_BATHS,NBR_KITCHENS,BLDG_STYLE,HEAT_TYPE_DESC,FUEL_TYPE_DESC,SEWER_DESC,WATER_DESC,UTILITIES_DESC"
     },
     "fetch": "browser-direct",
     "view": {
@@ -41,6 +41,7 @@
       "municipality": "MUNI_NAME",
       "swis": "SWIS",
       "printKey": "PRINT_KEY",
+      "bbl": "SBL",
       "owner": "PRIMARY_OWNER",
       "secondOwner": "ADD_OWNER",
       "ownerType": "OWNER_TYPE",
@@ -66,7 +67,8 @@
       "water": "WATER_DESC",
       "utilities": "UTILITIES_DESC",
       "history": "nys-assessment-rolls",
-      "context": "nys-reuse"
+      "context": "nys-reuse",
+      "sales": "nyc-acris"
     }
   },
   "licence": {

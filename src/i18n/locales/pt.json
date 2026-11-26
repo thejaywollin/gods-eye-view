@@ -4794,5 +4794,36 @@
     "one": "{count} casa de banho completa",
     "many": "{count} de casas de banho completas",
     "other": "{count} casas de banho completas"
+  },
+  "Deed": "Escritura",
+  "Deed, other": "Escritura, outra",
+  "Deed, before transfer tax": "Escritura anterior ao imposto de transmissão",
+  "Deed with restrictive covenant": "Escritura com restrições de uso",
+  "Life estate deed": "Escritura de usufruto vitalício",
+  "Timeshare deed": "Escritura de tempo partilhado",
+  "Confirmatory deed": "Escritura confirmatória",
+  "Correction deed": "Escritura de retificação",
+  "In rem deed (city tax foreclosure)": "Escritura in rem (execução fiscal municipal)",
+  "Real estate investment trust deed": "Escritura de fundo de investimento imobiliário (REIT)",
+  "Sale history": "Histórico de vendas",
+  "Reading the city register (ACRIS)…": "A ler o registo municipal (ACRIS)…",
+  "No deeds recorded against this lot. A condominium’s sales are recorded against each unit’s own lot.": "Sem escrituras registadas para este lote. As vendas de um condomínio são registadas no lote de cada fração.",
+  "The city register did not answer. Try again later.": "O registo municipal não respondeu. Tente mais tarde.",
+  "Last sold for {price} on {date}": "Última venda por {price} em {date}",
+  "No price recorded": "Sem preço registado",
+  "{n}% interest": "participação de {n}%",
+  "To {names}": "Para {names}",
+  "From {names}": "De {names}",
+  "Show fewer": "Mostrar menos",
+  "Deeds recorded with the NYC Department of Finance (ACRIS, NYC Open Data). No price recorded means a transfer for nothing, such as to an heir or the owner’s own company, or an older deed indexed without one.": "Escrituras registadas no Department of Finance de NYC (ACRIS, NYC Open Data). Sem preço significa uma transmissão sem contrapartida, como a um herdeiro ou à empresa do proprietário, ou uma escritura antiga indexada sem preço.",
+  "One price for {count} lots": {
+    "one": "Um preço para {count} lote",
+    "many": "Um preço para {count} de lotes",
+    "other": "Um preço para {count} lotes"
+  },
+  "Show all {count} deeds": {
+    "one": "Mostrar {count} escritura",
+    "many": "Mostrar as {count} de escrituras",
+    "other": "Mostrar as {count} escrituras"
   }
 }

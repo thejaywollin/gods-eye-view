@@ -4679,5 +4679,34 @@
   "{count} full baths": {
     "one": "{count} Vollbad",
     "other": "{count} Vollbäder"
+  },
+  "Deed": "Urkunde",
+  "Deed, other": "Urkunde, sonstige",
+  "Deed, before transfer tax": "Urkunde vor Grunderwerbsteuer",
+  "Deed with restrictive covenant": "Urkunde mit Nutzungsbeschränkung",
+  "Life estate deed": "Urkunde mit Nießbrauch auf Lebenszeit",
+  "Timeshare deed": "Teilzeitwohnrecht-Urkunde",
+  "Confirmatory deed": "Bestätigungsurkunde",
+  "Correction deed": "Berichtigungsurkunde",
+  "In rem deed (city tax foreclosure)": "Urkunde nach Steuerzwangsvollstreckung der Stadt",
+  "Real estate investment trust deed": "Urkunde eines Immobilienfonds (REIT)",
+  "Sale history": "Verkaufshistorie",
+  "Reading the city register (ACRIS)…": "Stadtregister (ACRIS) wird gelesen…",
+  "No deeds recorded against this lot. A condominium’s sales are recorded against each unit’s own lot.": "Keine Urkunden für dieses Grundstück eingetragen. Verkäufe von Eigentumswohnungen werden auf dem Grundstück der jeweiligen Einheit eingetragen.",
+  "The city register did not answer. Try again later.": "Das Stadtregister antwortet nicht. Später erneut versuchen.",
+  "Last sold for {price} on {date}": "Zuletzt verkauft für {price} am {date}",
+  "No price recorded": "Kein Preis eingetragen",
+  "{n}% interest": "{n} % Anteil",
+  "To {names}": "An {names}",
+  "From {names}": "Von {names}",
+  "Show fewer": "Weniger anzeigen",
+  "Deeds recorded with the NYC Department of Finance (ACRIS, NYC Open Data). No price recorded means a transfer for nothing, such as to an heir or the owner’s own company, or an older deed indexed without one.": "Beim NYC Department of Finance eingetragene Urkunden (ACRIS, NYC Open Data). Kein Preis heißt: eine Übertragung ohne Gegenleistung, etwa an Erben oder die eigene Firma des Eigentümers, oder eine ältere Urkunde, die ohne Preis erfasst wurde.",
+  "One price for {count} lots": {
+    "one": "Ein Preis für {count} Grundstück",
+    "other": "Ein Preis für {count} Grundstücke"
+  },
+  "Show all {count} deeds": {
+    "one": "Alle {count} Urkunde anzeigen",
+    "other": "Alle {count} Urkunden anzeigen"
   }
 }

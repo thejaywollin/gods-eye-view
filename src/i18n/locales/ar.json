@@ -5139,5 +5139,42 @@
     "few": "{count} حمامات كاملة",
     "many": "{count} حمامًا كاملًا",
     "other": "{count} حمام كامل"
+  },
+  "Deed": "سند ملكية",
+  "Deed, other": "سند ملكية، آخر",
+  "Deed, before transfer tax": "سند ملكية قبل ضريبة النقل",
+  "Deed with restrictive covenant": "سند ملكية بقيود استخدام",
+  "Life estate deed": "سند انتفاع مدى الحياة",
+  "Timeshare deed": "سند ملكية بالمشاركة الزمنية",
+  "Confirmatory deed": "سند تأكيدي",
+  "Correction deed": "سند تصحيحي",
+  "In rem deed (city tax foreclosure)": "سند عيني (حجز ضريبي من المدينة)",
+  "Real estate investment trust deed": "سند صندوق استثمار عقاري (REIT)",
+  "Sale history": "سجل المبيعات",
+  "Reading the city register (ACRIS)…": "جارٍ قراءة سجل المدينة (ACRIS)…",
+  "No deeds recorded against this lot. A condominium’s sales are recorded against each unit’s own lot.": "لا توجد سندات مسجلة لهذه القطعة. تُسجَّل مبيعات الشقق السكنية على قطعة كل وحدة.",
+  "The city register did not answer. Try again later.": "سجل المدينة لا يستجيب. حاول لاحقًا.",
+  "Last sold for {price} on {date}": "آخر بيع بمبلغ {price} في {date}",
+  "No price recorded": "لا يوجد سعر مسجل",
+  "{n}% interest": "حصة {n}٪",
+  "To {names}": "إلى {names}",
+  "From {names}": "من {names}",
+  "Show fewer": "عرض أقل",
+  "Deeds recorded with the NYC Department of Finance (ACRIS, NYC Open Data). No price recorded means a transfer for nothing, such as to an heir or the owner’s own company, or an older deed indexed without one.": "سندات مسجلة لدى إدارة المالية في مدينة نيويورك (ACRIS، بيانات NYC المفتوحة). عدم وجود سعر يعني نقلًا دون مقابل، كإلى وارث أو إلى شركة المالك، أو سندًا قديمًا فُهرس دون سعر.",
+  "One price for {count} lots": {
+    "zero": "سعر واحد لـ {count} قطع",
+    "one": "سعر واحد لقطعة واحدة ({count})",
+    "two": "سعر واحد لقطعتين ({count})",
+    "few": "سعر واحد لـ {count} قطع",
+    "many": "سعر واحد لـ {count} قطعة",
+    "other": "سعر واحد لـ {count} قطعة"
+  },
+  "Show all {count} deeds": {
+    "zero": "عرض {count} سندات",
+    "one": "عرض السند الوحيد ({count})",
+    "two": "عرض السندين ({count})",
+    "few": "عرض كل السندات الـ {count}",
+    "many": "عرض كل السندات الـ {count}",
+    "other": "عرض كل السندات الـ {count}"
   }
 }

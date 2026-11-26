@@ -103,7 +103,7 @@ export function parcelOf(entry, properties) {
   if (!mapping || !properties || typeof properties !== 'object') return null;
   const parcel = {};
   for (const [role, fields] of Object.entries(mapping)) {
-    if (role === 'history' || role === 'context') continue;
+    if (role === 'history' || role === 'context' || role === 'sales') continue;
     const parts = (Array.isArray(fields) ? fields : [fields])
       .map((field) => clean(properties[field]))
       .filter((part) => part !== null);
@@ -137,6 +137,7 @@ export function parcelOf(entry, properties) {
     if (typeof parcel[role] === 'string' && UNRECORDED.test(parcel[role]))
       parcel[role] = null;
   parcel.context = mapping.context || null;
+  parcel.sales = mapping.sales || null;
   parcel.history =
     mapping.history && parcel.swis && parcel.printKey ? mapping.history : null;
   return parcel;
@@ -344,7 +345,7 @@ export function parcelFacts(parcel, history = []) {
       msg('Parcel'),
       parcel.swis && parcel.printKey
         ? `${parcel.swis} · ${parcel.printKey}`
-        : parcel.printKey,
+        : parcel.printKey || dashedBbl(parcel.bbl),
       'text',
     ],
     ['municipality', msg('Municipality'), parcel.municipality, 'text'],
@@ -381,6 +382,14 @@ export function parcelFacts(parcel, history = []) {
       ([, , value]) => value !== null && value !== undefined && value !== '',
     )
     .map(([field, label, value, format]) => ({ field, label, value, format }));
+}
+
+/** New York City's BBL as the city writes it: borough-block-lot. */
+function dashedBbl(bbl) {
+  const value = String(bbl ?? '');
+  return /^[1-5]\d{9}$/.test(value)
+    ? `${value[0]}-${value.slice(1, 6)}-${value.slice(6)}`
+    : null;
 }
 
 /**

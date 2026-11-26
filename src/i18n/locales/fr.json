@@ -4794,5 +4794,36 @@
     "one": "{count} salle de bain complète",
     "many": "{count} de salles de bain complètes",
     "other": "{count} salles de bain complètes"
+  },
+  "Deed": "Acte de vente",
+  "Deed, other": "Acte, autre",
+  "Deed, before transfer tax": "Acte antérieur à la taxe de mutation",
+  "Deed with restrictive covenant": "Acte avec servitude restrictive",
+  "Life estate deed": "Acte d’usufruit viager",
+  "Timeshare deed": "Acte de multipropriété",
+  "Confirmatory deed": "Acte confirmatif",
+  "Correction deed": "Acte rectificatif",
+  "In rem deed (city tax foreclosure)": "Acte in rem (saisie fiscale municipale)",
+  "Real estate investment trust deed": "Acte de fonds de placement immobilier (REIT)",
+  "Sale history": "Historique des ventes",
+  "Reading the city register (ACRIS)…": "Lecture du registre de la ville (ACRIS)…",
+  "No deeds recorded against this lot. A condominium’s sales are recorded against each unit’s own lot.": "Aucun acte enregistré pour ce lot. Les ventes d’une copropriété sont enregistrées sur le lot de chaque unité.",
+  "The city register did not answer. Try again later.": "Le registre de la ville ne répond pas. Réessayez plus tard.",
+  "Last sold for {price} on {date}": "Dernière vente à {price} le {date}",
+  "No price recorded": "Aucun prix enregistré",
+  "{n}% interest": "part de {n} %",
+  "To {names}": "À {names}",
+  "From {names}": "De {names}",
+  "Show fewer": "Afficher moins",
+  "Deeds recorded with the NYC Department of Finance (ACRIS, NYC Open Data). No price recorded means a transfer for nothing, such as to an heir or the owner’s own company, or an older deed indexed without one.": "Actes enregistrés auprès du Department of Finance de NYC (ACRIS, NYC Open Data). Aucun prix signifie une cession sans contrepartie, par exemple à un héritier ou à la société du propriétaire, ou un acte plus ancien indexé sans prix.",
+  "One price for {count} lots": {
+    "one": "Un prix pour {count} lot",
+    "many": "Un prix pour {count} de lots",
+    "other": "Un prix pour {count} lots"
+  },
+  "Show all {count} deeds": {
+    "one": "Afficher {count} acte",
+    "many": "Afficher les {count} d’actes",
+    "other": "Afficher les {count} actes"
   }
 }

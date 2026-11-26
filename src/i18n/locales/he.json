@@ -4794,5 +4794,36 @@
     "one": "חדר רחצה מלא {count}",
     "two": "{count} חדרי רחצה מלאים",
     "other": "{count} חדרי רחצה מלאים"
+  },
+  "Deed": "שטר מכר",
+  "Deed, other": "שטר, אחר",
+  "Deed, before transfer tax": "שטר לפני מס העברה",
+  "Deed with restrictive covenant": "שטר עם הגבלות שימוש",
+  "Life estate deed": "שטר זכות לכל החיים",
+  "Timeshare deed": "שטר נופש משותף",
+  "Confirmatory deed": "שטר מאשר",
+  "Correction deed": "שטר מתקן",
+  "In rem deed (city tax foreclosure)": "שטר in rem (עיקול מס עירוני)",
+  "Real estate investment trust deed": "שטר של קרן השקעות במקרקעין (REIT)",
+  "Sale history": "היסטוריית מכירות",
+  "Reading the city register (ACRIS)…": "קורא את מרשם העיר (ACRIS)…",
+  "No deeds recorded against this lot. A condominium’s sales are recorded against each unit’s own lot.": "לא נרשמו שטרות למגרש זה. מכירות בבניין משותף נרשמות על המגרש של כל יחידה.",
+  "The city register did not answer. Try again later.": "מרשם העיר אינו עונה. נסו שוב מאוחר יותר.",
+  "Last sold for {price} on {date}": "נמכר לאחרונה ב-{price} ב-{date}",
+  "No price recorded": "לא נרשם מחיר",
+  "{n}% interest": "חלק של {n}%",
+  "To {names}": "אל {names}",
+  "From {names}": "מאת {names}",
+  "Show fewer": "הצג פחות",
+  "Deeds recorded with the NYC Department of Finance (ACRIS, NYC Open Data). No price recorded means a transfer for nothing, such as to an heir or the owner’s own company, or an older deed indexed without one.": "שטרות שנרשמו במחלקת הכספים של ניו יורק (ACRIS, ‏NYC Open Data). ללא מחיר פירושו העברה ללא תמורה, למשל ליורש או לחברה של הבעלים, או שטר ישן שנרשם בלי מחיר.",
+  "One price for {count} lots": {
+    "one": "מחיר אחד למגרש {count}",
+    "two": "מחיר אחד ל-{count} מגרשים",
+    "other": "מחיר אחד ל-{count} מגרשים"
+  },
+  "Show all {count} deeds": {
+    "one": "הצג שטר {count}",
+    "two": "הצג את כל {count} השטרות",
+    "other": "הצג את כל {count} השטרות"
   }
 }

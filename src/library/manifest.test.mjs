@@ -342,3 +342,22 @@ test('display.parcel maps known roles to fields, needs an address, and history n
     ),
   );
 });
+
+test('display.parcel sales takes nyc-acris and needs swis and bbl', () => {
+  const errors = (parcel) =>
+    validateLibraryManifest(arcgisView('browser-direct', { parcel })).errors;
+  assert.deepEqual(
+    errors({ address: 'A', swis: 'SWIS', bbl: 'SBL', sales: 'nyc-acris' }),
+    [],
+  );
+  assert.ok(
+    errors({ address: 'A', swis: 'SWIS', sales: 'nyc-acris' }).includes(
+      'display.parcel sales needs swis and bbl',
+    ),
+  );
+  assert.ok(
+    errors({ address: 'A', swis: 'S', bbl: 'B', sales: 'zillow' }).some(
+      (error) => error.startsWith('display.parcel maps'),
+    ),
+  );
+});

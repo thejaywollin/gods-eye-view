@@ -4564,5 +4564,32 @@
   },
   "{count} full baths": {
     "other": "{count} 間完整衛浴"
+  },
+  "Deed": "契據",
+  "Deed, other": "契據（其他）",
+  "Deed, before transfer tax": "轉讓稅實施前的契據",
+  "Deed with restrictive covenant": "附限制條款的契據",
+  "Life estate deed": "終身產權契據",
+  "Timeshare deed": "分時度假契據",
+  "Confirmatory deed": "確認契據",
+  "Correction deed": "更正契據",
+  "In rem deed (city tax foreclosure)": "對物契據（市政欠稅沒收）",
+  "Real estate investment trust deed": "房地產投資信託契據",
+  "Sale history": "交易歷史",
+  "Reading the city register (ACRIS)…": "正在讀取市登記冊（ACRIS）…",
+  "No deeds recorded against this lot. A condominium’s sales are recorded against each unit’s own lot.": "此地塊沒有登記的契據。共管公寓的交易登記在各單元自己的地塊上。",
+  "The city register did not answer. Try again later.": "市登記冊沒有響應。請稍後再試。",
+  "Last sold for {price} on {date}": "最近一次以 {price} 售出，日期 {date}",
+  "No price recorded": "未登記價格",
+  "{n}% interest": "{n}% 權益",
+  "To {names}": "受讓人：{names}",
+  "From {names}": "出讓人：{names}",
+  "Show fewer": "收起",
+  "Deeds recorded with the NYC Department of Finance (ACRIS, NYC Open Data). No price recorded means a transfer for nothing, such as to an heir or the owner’s own company, or an older deed indexed without one.": "在紐約市財政局登記的契據（ACRIS，NYC Open Data）。未登記價格表示無償轉讓（如轉給繼承人或業主自己的公司），或是未帶價格編入索引的舊契據。",
+  "One price for {count} lots": {
+    "other": "{count} 個地塊共用一個價格"
+  },
+  "Show all {count} deeds": {
+    "other": "顯示全部 {count} 份契據"
   }
 }

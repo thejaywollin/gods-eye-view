@@ -4909,5 +4909,38 @@
     "few": "{count} полные ванные",
     "many": "{count} полных ванных",
     "other": "{count} полной ванной"
+  },
+  "Deed": "Купчая",
+  "Deed, other": "Купчая, иная",
+  "Deed, before transfer tax": "Купчая до налога на переход",
+  "Deed with restrictive covenant": "Купчая с ограничениями",
+  "Life estate deed": "Купчая с пожизненным правом",
+  "Timeshare deed": "Купчая на таймшер",
+  "Confirmatory deed": "Подтверждающая купчая",
+  "Correction deed": "Исправленная купчая",
+  "In rem deed (city tax foreclosure)": "Купчая in rem (изъятие городом за налоги)",
+  "Real estate investment trust deed": "Купчая инвестиционного фонда недвижимости (REIT)",
+  "Sale history": "История продаж",
+  "Reading the city register (ACRIS)…": "Чтение городского реестра (ACRIS)…",
+  "No deeds recorded against this lot. A condominium’s sales are recorded against each unit’s own lot.": "Для этого участка нет зарегистрированных купчих. Продажи квартир в кондоминиуме регистрируются на участке каждой квартиры.",
+  "The city register did not answer. Try again later.": "Городской реестр не отвечает. Повторите позже.",
+  "Last sold for {price} on {date}": "Последняя продажа за {price}, {date}",
+  "No price recorded": "Цена не указана",
+  "{n}% interest": "доля {n}%",
+  "To {names}": "Кому: {names}",
+  "From {names}": "От: {names}",
+  "Show fewer": "Показать меньше",
+  "Deeds recorded with the NYC Department of Finance (ACRIS, NYC Open Data). No price recorded means a transfer for nothing, such as to an heir or the owner’s own company, or an older deed indexed without one.": "Купчие, зарегистрированные в Департаменте финансов Нью-Йорка (ACRIS, NYC Open Data). Без цены — передача без оплаты, например наследнику или компании владельца, или старая купчая, внесённая без цены.",
+  "One price for {count} lots": {
+    "one": "Одна цена за {count} участок",
+    "few": "Одна цена за {count} участка",
+    "many": "Одна цена за {count} участков",
+    "other": "Одна цена за {count} участка"
+  },
+  "Show all {count} deeds": {
+    "one": "Показать {count} купчую",
+    "few": "Показать все {count} купчие",
+    "many": "Показать все {count} купчих",
+    "other": "Показать все {count} купчей"
   }
 }

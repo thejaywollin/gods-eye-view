@@ -4909,5 +4909,38 @@
     "few": "{count} повні ванні",
     "many": "{count} повних ванних",
     "other": "{count} повної ванної"
+  },
+  "Deed": "Купча",
+  "Deed, other": "Купча, інша",
+  "Deed, before transfer tax": "Купча до податку на перехід",
+  "Deed with restrictive covenant": "Купча з обмеженнями",
+  "Life estate deed": "Купча з довічним правом",
+  "Timeshare deed": "Купча на таймшер",
+  "Confirmatory deed": "Підтвердна купча",
+  "Correction deed": "Виправлена купча",
+  "In rem deed (city tax foreclosure)": "Купча in rem (вилучення містом за податки)",
+  "Real estate investment trust deed": "Купча інвестиційного фонду нерухомості (REIT)",
+  "Sale history": "Історія продажів",
+  "Reading the city register (ACRIS)…": "Читання міського реєстру (ACRIS)…",
+  "No deeds recorded against this lot. A condominium’s sales are recorded against each unit’s own lot.": "Для цієї ділянки немає зареєстрованих купчих. Продажі квартир у кондомініумі реєструються на ділянці кожної квартири.",
+  "The city register did not answer. Try again later.": "Міський реєстр не відповідає. Спробуйте пізніше.",
+  "Last sold for {price} on {date}": "Останній продаж за {price}, {date}",
+  "No price recorded": "Ціну не вказано",
+  "{n}% interest": "частка {n}%",
+  "To {names}": "Кому: {names}",
+  "From {names}": "Від: {names}",
+  "Show fewer": "Показати менше",
+  "Deeds recorded with the NYC Department of Finance (ACRIS, NYC Open Data). No price recorded means a transfer for nothing, such as to an heir or the owner’s own company, or an older deed indexed without one.": "Купчі, зареєстровані в Департаменті фінансів Нью-Йорка (ACRIS, NYC Open Data). Без ціни — передача без оплати, наприклад спадкоємцю чи компанії власника, або стара купча, внесена без ціни.",
+  "One price for {count} lots": {
+    "one": "Одна ціна за {count} ділянку",
+    "few": "Одна ціна за {count} ділянки",
+    "many": "Одна ціна за {count} ділянок",
+    "other": "Одна ціна за {count} ділянки"
+  },
+  "Show all {count} deeds": {
+    "one": "Показати {count} купчу",
+    "few": "Показати всі {count} купчі",
+    "many": "Показати всі {count} купчих",
+    "other": "Показати всі {count} купчої"
   }
 }

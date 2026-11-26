@@ -2,6 +2,7 @@
 import { computed, onBeforeUnmount, ref, watch } from 'vue';
 import { formatNumber, t, tn } from '../../../i18n/index.js';
 import SiteContext from './SiteContext.vue';
+import SaleHistory from './SaleHistory.vue';
 import {
   buildingFacts,
   loadAssessmentHistory,
@@ -174,6 +175,7 @@ function change(row) {
     </dl>
     <p class="parcel-details__note">{{ t('From the assessment roll’s inventory, kept mainly for homes; commercial buildings often have none.') }}</p>
   </section>
+  <SaleHistory v-if="parcel.sales" :parcel="parcel" />
   <OwnerRecord v-if="lookup" :name="lookup" @lookup="(name) => (lookup = name)" />
   <section v-if="parcel.history" class="entity-card__section parcel-details" data-parcel-history>
     <h4>{{ t('Assessment history') }}</h4>

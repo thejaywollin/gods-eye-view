@@ -4794,5 +4794,36 @@
     "one": "{count} bagno completo",
     "many": "{count} di bagni completi",
     "other": "{count} bagni completi"
+  },
+  "Deed": "Atto",
+  "Deed, other": "Atto, altro",
+  "Deed, before transfer tax": "Atto precedente all’imposta di trasferimento",
+  "Deed with restrictive covenant": "Atto con vincoli d’uso",
+  "Life estate deed": "Atto di usufrutto vitalizio",
+  "Timeshare deed": "Atto di multiproprietà",
+  "Confirmatory deed": "Atto di conferma",
+  "Correction deed": "Atto di rettifica",
+  "In rem deed (city tax foreclosure)": "Atto in rem (pignoramento fiscale comunale)",
+  "Real estate investment trust deed": "Atto di fondo d’investimento immobiliare (REIT)",
+  "Sale history": "Storico delle vendite",
+  "Reading the city register (ACRIS)…": "Lettura del registro cittadino (ACRIS)…",
+  "No deeds recorded against this lot. A condominium’s sales are recorded against each unit’s own lot.": "Nessun atto registrato per questo lotto. Le vendite di un condominio sono registrate sul lotto di ciascuna unità.",
+  "The city register did not answer. Try again later.": "Il registro cittadino non risponde. Riprova più tardi.",
+  "Last sold for {price} on {date}": "Ultima vendita a {price} il {date}",
+  "No price recorded": "Nessun prezzo registrato",
+  "{n}% interest": "quota del {n}%",
+  "To {names}": "A {names}",
+  "From {names}": "Da {names}",
+  "Show fewer": "Mostra meno",
+  "Deeds recorded with the NYC Department of Finance (ACRIS, NYC Open Data). No price recorded means a transfer for nothing, such as to an heir or the owner’s own company, or an older deed indexed without one.": "Atti registrati presso il Department of Finance di NYC (ACRIS, NYC Open Data). Nessun prezzo indica un trasferimento senza corrispettivo, ad esempio a un erede o alla società del proprietario, o un atto più vecchio indicizzato senza prezzo.",
+  "One price for {count} lots": {
+    "one": "Un prezzo per {count} lotto",
+    "many": "Un prezzo per {count} di lotti",
+    "other": "Un prezzo per {count} lotti"
+  },
+  "Show all {count} deeds": {
+    "one": "Mostra {count} atto",
+    "many": "Mostra tutti i {count} di atti",
+    "other": "Mostra tutti i {count} atti"
   }
 }

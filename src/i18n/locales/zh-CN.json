@@ -4564,5 +4564,32 @@
   },
   "{count} full baths": {
     "other": "{count} 间完整卫浴"
+  },
+  "Deed": "契据",
+  "Deed, other": "契据（其他）",
+  "Deed, before transfer tax": "转让税实施前的契据",
+  "Deed with restrictive covenant": "附限制条款的契据",
+  "Life estate deed": "终身产权契据",
+  "Timeshare deed": "分时度假契据",
+  "Confirmatory deed": "确认契据",
+  "Correction deed": "更正契据",
+  "In rem deed (city tax foreclosure)": "对物契据（市政欠税没收）",
+  "Real estate investment trust deed": "房地产投资信托契据",
+  "Sale history": "交易历史",
+  "Reading the city register (ACRIS)…": "正在读取市登记册（ACRIS）…",
+  "No deeds recorded against this lot. A condominium’s sales are recorded against each unit’s own lot.": "此地块没有登记的契据。共管公寓的交易登记在各单元自己的地块上。",
+  "The city register did not answer. Try again later.": "市登记册没有响应。请稍后再试。",
+  "Last sold for {price} on {date}": "最近一次以 {price} 售出，日期 {date}",
+  "No price recorded": "未登记价格",
+  "{n}% interest": "{n}% 权益",
+  "To {names}": "受让人：{names}",
+  "From {names}": "出让人：{names}",
+  "Show fewer": "收起",
+  "Deeds recorded with the NYC Department of Finance (ACRIS, NYC Open Data). No price recorded means a transfer for nothing, such as to an heir or the owner’s own company, or an older deed indexed without one.": "在纽约市财政局登记的契据（ACRIS，NYC Open Data）。未登记价格表示无偿转让（如转给继承人或业主自己的公司），或是未带价格编入索引的旧契据。",
+  "One price for {count} lots": {
+    "other": "{count} 个地块共用一个价格"
+  },
+  "Show all {count} deeds": {
+    "other": "显示全部 {count} 份契据"
   }
 }

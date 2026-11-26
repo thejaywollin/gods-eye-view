@@ -4679,5 +4679,34 @@
   "{count} full baths": {
     "one": "{count} helt badrum",
     "other": "{count} hela badrum"
+  },
+  "Deed": "Köpebrev",
+  "Deed, other": "Köpebrev, annat",
+  "Deed, before transfer tax": "Köpebrev före överlåtelseskatt",
+  "Deed with restrictive covenant": "Köpebrev med inskränkande villkor",
+  "Life estate deed": "Köpebrev med livstids nyttjanderätt",
+  "Timeshare deed": "Köpebrev för andelsboende i tid",
+  "Confirmatory deed": "Bekräftande köpebrev",
+  "Correction deed": "Rättat köpebrev",
+  "In rem deed (city tax foreclosure)": "Köpebrev efter stadens skatteutmätning",
+  "Real estate investment trust deed": "Köpebrev för fastighetsfond (REIT)",
+  "Sale history": "Försäljningshistorik",
+  "Reading the city register (ACRIS)…": "Läser stadens register (ACRIS)…",
+  "No deeds recorded against this lot. A condominium’s sales are recorded against each unit’s own lot.": "Inga köpebrev registrerade för den här tomten. En bostadsrätts försäljningar registreras på varje enhets egen tomt.",
+  "The city register did not answer. Try again later.": "Stadens register svarar inte. Försök igen senare.",
+  "Last sold for {price} on {date}": "Senast såld för {price} den {date}",
+  "No price recorded": "Inget pris registrerat",
+  "{n}% interest": "{n} % andel",
+  "To {names}": "Till {names}",
+  "From {names}": "Från {names}",
+  "Show fewer": "Visa färre",
+  "Deeds recorded with the NYC Department of Finance (ACRIS, NYC Open Data). No price recorded means a transfer for nothing, such as to an heir or the owner’s own company, or an older deed indexed without one.": "Köpebrev registrerade hos NYC Department of Finance (ACRIS, NYC Open Data). Inget pris betyder en överlåtelse utan ersättning, till exempel till en arvinge eller ägarens eget bolag, eller ett äldre köpebrev som registrerades utan pris.",
+  "One price for {count} lots": {
+    "one": "Ett pris för {count} tomt",
+    "other": "Ett pris för {count} tomter"
+  },
+  "Show all {count} deeds": {
+    "one": "Visa alla {count} köpebrev",
+    "other": "Visa alla {count} köpebrev"
   }
 }
