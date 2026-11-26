@@ -9,6 +9,7 @@
  */
 
 import { msg } from '../i18n/marker.js';
+import { continuesName } from './owner.js';
 
 /** The New York assessment rolls (ORPTS) on data.ny.gov, one row per roll year. */
 const NYS_ROLLS_URL = 'https://data.ny.gov/resource/7vem-aaz7.json';
@@ -70,6 +71,12 @@ export function parcelOf(entry, properties) {
       if (value === 0 && ZERO_UNKNOWN.has(role)) value = null;
     }
     parcel[role] = value;
+  }
+  // A long company name runs on into the second owner's field ("Manufacturers
+  // & Traders" / "Trust Co"): one owner, not two.
+  if (continuesName(parcel.owner, parcel.secondOwner)) {
+    parcel.owner = `${parcel.owner} ${parcel.secondOwner}`;
+    parcel.secondOwner = null;
   }
   parcel.history =
     mapping.history && parcel.swis && parcel.printKey ? mapping.history : null;
@@ -175,6 +182,86 @@ export function clearAssessmentHistoryCache() {
   historyCache.clear();
 }
 
+/** A ZIP+4 written as nine digits, and a state without the comma before it. */
+function cityLine(text) {
+  if (!text) return null;
+  let line = text.replace(/\b(\d{5})-?(\d{4})\b/, '$1-$2');
+  if (!line.includes(','))
+    line = line.replace(/\s+([A-Za-z]{2})\s+(\d{5}(?:-\d{4})?)$/, ', $1 $2');
+  return line;
+}
+
+/**
+ * Where the tax bill goes: street or PO box, then city, state and ZIP.
+ * @param {ReturnType<typeof parcelOf>} parcel
+ * @returns {string|null}
+ */
+export function mailingAddressOf(parcel) {
+  if (!parcel) return null;
+  const box = parcel.mailingPoBox
+    ? /^\d[\w-]*$/.test(String(parcel.mailingPoBox))
+      ? `PO Box ${parcel.mailingPoBox}`
+      : String(parcel.mailingPoBox)
+    : null;
+  const parts = [
+    parcel.mailingStreet,
+    box,
+    cityLine(parcel.mailingCity),
+  ].filter(Boolean);
+  return parts.length ? parts.join(', ') : null;
+}
+
+const STREET_WORDS = new Map(
+  Object.entries({
+    STREET: 'ST',
+    AVENUE: 'AVE',
+    AV: 'AVE',
+    ROAD: 'RD',
+    DRIVE: 'DR',
+    BOULEVARD: 'BLVD',
+    LANE: 'LN',
+    PLACE: 'PL',
+    COURT: 'CT',
+    TERRACE: 'TER',
+    PARKWAY: 'PKWY',
+    HIGHWAY: 'HWY',
+    NORTH: 'N',
+    SOUTH: 'S',
+    EAST: 'E',
+    WEST: 'W',
+  }),
+);
+function streetKey(text) {
+  return String(text)
+    .toUpperCase()
+    .replace(/[^A-Z0-9 ]+/g, ' ')
+    .split(/\s+/)
+    .filter(Boolean)
+    .map((word) => STREET_WORDS.get(word) || word)
+    .join(' ');
+}
+
+/**
+ * Whether the tax bill goes somewhere other than the lot itself: a landlord,
+ * a company office or an owner who lives away. Null when either address is
+ * missing or the bill goes to a PO box (which says nothing either way).
+ * @param {ReturnType<typeof parcelOf>} parcel
+ * @returns {boolean|null}
+ */
+export function mailsElsewhere(parcel) {
+  if (!parcel?.address || !parcel.mailingStreet) return null;
+  if (/^P\.?\s*O\.?\s*BOX\b/i.test(parcel.mailingStreet)) return null;
+  const lot = streetKey(parcel.address).split(' ');
+  const mail = streetKey(parcel.mailingStreet).split(' ');
+  // A lot address without a house number cannot be compared.
+  if (!/^\d/.test(lot[0])) return null;
+  // Either may leave off the street type or add a unit: "345 Main" is
+  // "345 Main St", and "1 Elm St Apt 2" is "1 Elm St".
+  const shared = Math.min(lot.length, mail.length);
+  if (shared < 2) return true;
+  return lot.slice(0, shared).join(' ') !== mail.slice(0, shared).join(' ');
+}
+
 /**
  * The lot's facts in card order, leaving out what is not recorded. Values
  * stay raw; `format` says how to show them: `money`, `number`, `acres`,
@@ -203,6 +290,13 @@ export function parcelFacts(parcel, history = []) {
     ],
     ['municipality', msg('Municipality'), parcel.municipality, 'text'],
     ['owner', msg('Owner'), parcel.owner, 'text'],
+    ['secondOwner', msg('Also owned by'), parcel.secondOwner, 'text'],
+    [
+      'mailingAddress',
+      msg('Tax bill mailed to'),
+      mailingAddressOf(parcel),
+      'text',
+    ],
     [
       'propertyClass',
       msg('Property class'),

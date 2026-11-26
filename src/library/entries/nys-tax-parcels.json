@@ -15,7 +15,7 @@
     "format": "arcgis",
     "url": "https://services6.arcgis.com/EbVsqZ18sv1kVJ3k/arcgis/rest/services/NYS_Tax_Parcels_Public/FeatureServer/1",
     "query": {
-      "outFields": "PARCEL_ADDR,MUNI_NAME,SWIS,PRINT_KEY,PRIMARY_OWNER,PROP_CLASS,LAND_AV,TOTAL_AV,FULL_MARKET_VAL,ACRES,YR_BLT,FRONT,DEPTH"
+      "outFields": "PARCEL_ADDR,MUNI_NAME,SWIS,PRINT_KEY,PRIMARY_OWNER,PROP_CLASS,LAND_AV,TOTAL_AV,FULL_MARKET_VAL,ACRES,YR_BLT,FRONT,DEPTH,ADD_OWNER,OWNER_TYPE,MAIL_ADDR,PO_BOX,MAIL_CITY,MAIL_STATE,MAIL_ZIP"
     },
     "fetch": "browser-direct",
     "view": {
@@ -42,6 +42,11 @@
       "swis": "SWIS",
       "printKey": "PRINT_KEY",
       "owner": "PRIMARY_OWNER",
+      "secondOwner": "ADD_OWNER",
+      "ownerType": "OWNER_TYPE",
+      "mailingStreet": "MAIL_ADDR",
+      "mailingPoBox": "PO_BOX",
+      "mailingCity": ["MAIL_CITY", "MAIL_STATE", "MAIL_ZIP"],
       "propertyClass": "PROP_CLASS",
       "landValue": "LAND_AV",
       "totalValue": "TOTAL_AV",

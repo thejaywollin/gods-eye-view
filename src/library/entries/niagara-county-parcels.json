@@ -15,7 +15,7 @@
     "format": "arcgis",
     "url": "https://gis.niagaracounty.gov/server/rest/services/PublicViewer/Public_Viewer/FeatureServer/4",
     "query": {
-      "outFields": "PrclNumb,PrclStreet,SwisCode,PrintKey,OwnrName,PropClsite,PropertyClassDescription,LandAssess,TotAssess,FullMktVal,ACRES,YrBuilt,Frontage,Depth,ZoneCode,SaleDate,SalePrice"
+      "outFields": "PrclNumb,PrclStreet,SwisCode,PrintKey,OwnrName,PropClsite,PropertyClassDescription,LandAssess,TotAssess,FullMktVal,ACRES,YrBuilt,Frontage,Depth,ZoneCode,SaleDate,SalePrice,own_street_address,own_city_state_zip"
     },
     "fetch": "proxied",
     "view": {
@@ -41,6 +41,8 @@
       "swis": "SwisCode",
       "printKey": "PrintKey",
       "owner": "OwnrName",
+      "mailingStreet": "own_street_address",
+      "mailingCity": "own_city_state_zip",
       "propertyClass": "PropClsite",
       "classDescription": "PropertyClassDescription",
       "landValue": "LandAssess",

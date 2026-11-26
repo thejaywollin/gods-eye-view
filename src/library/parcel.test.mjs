@@ -5,6 +5,8 @@ import {
   assessmentHistoryUrl,
   clearAssessmentHistoryCache,
   loadAssessmentHistory,
+  mailingAddressOf,
+  mailsElsewhere,
   parcelFacts,
   parcelOf,
   readAssessmentHistory,
@@ -156,4 +158,67 @@ test('histories are fetched once per lot, and a failure is tried again', async (
     [],
   );
   clearAssessmentHistoryCache();
+});
+
+test('the tax bill address reads street, PO box and city, and says when it is not the lot', () => {
+  const parcel = parcelOf(statewide, {
+    PARCEL_ADDR: '1180 Abbott Rd',
+    PRIMARY_OWNER: '1180 Abbott LLC',
+    ADD_OWNER: 'Walton, Gail',
+    OWNER_TYPE: '8',
+    MAIL_ADDR: '1540 Walden Ave',
+    MAIL_CITY: 'Cheektowaga',
+    MAIL_STATE: 'NY',
+    MAIL_ZIP: '142252835',
+  });
+  assert.equal(parcel.ownerType, '8');
+  assert.equal(
+    mailingAddressOf(parcel),
+    '1540 Walden Ave, Cheektowaga, NY 14225-2835',
+  );
+  assert.equal(mailsElsewhere(parcel), true);
+  const facts = parcelFacts(parcel).map(({ field }) => field);
+  assert.deepEqual(facts, ['owner', 'secondOwner', 'mailingAddress']);
+
+  const box = parcelOf(statewide, {
+    PARCEL_ADDR: '17 Turner Ave',
+    PO_BOX: '38120',
+    MAIL_CITY: 'Albany',
+    MAIL_STATE: 'NY',
+    MAIL_ZIP: '12207',
+  });
+  assert.equal(mailingAddressOf(box), 'PO Box 38120, Albany, NY 12207');
+  assert.equal(mailsElsewhere(box), null);
+
+  // Niagara writes the city line whole; the same street spelled out is home.
+  const home = parcelOf(niagara, {
+    PrclNumb: '990',
+    PrclStreet: 'River Road',
+    own_street_address: '990 River Rd ',
+    own_city_state_zip: 'Youngstown, NY 14174',
+  });
+  assert.equal(mailingAddressOf(home), '990 River Rd, Youngstown, NY 14174');
+  assert.equal(mailsElsewhere(home), false);
+  assert.equal(
+    mailsElsewhere(
+      parcelOf(niagara, {
+        PrclStreet: 'River Rd',
+        own_street_address: '5 Elm St',
+      }),
+    ),
+    null,
+  );
+});
+
+test('a roll name split across both owner fields reads as one owner', () => {
+  const parcel = parcelOf(statewide, {
+    PARCEL_ADDR: '345 Main St',
+    PRIMARY_OWNER: 'Manufacturers & Traders',
+    ADD_OWNER: 'Trust Co',
+    MAIL_ADDR: '345 Main',
+  });
+  assert.equal(parcel.owner, 'Manufacturers & Traders Trust Co');
+  assert.equal(parcel.secondOwner, null);
+  // The street type left off is the same street.
+  assert.equal(mailsElsewhere(parcel), false);
 });

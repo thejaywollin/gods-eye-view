@@ -3,8 +3,12 @@ import { computed, onBeforeUnmount, ref, watch } from 'vue';
 import { formatNumber, t } from '../../../i18n/index.js';
 import {
   loadAssessmentHistory,
+  mailsElsewhere,
   parcelFacts,
 } from '../../../library/parcel.js';
+import { classifyOwner } from '../../../library/owner.js';
+import UiButton from '../../kit/UiButton.vue';
+import OwnerRecord from './OwnerRecord.vue';
 
 // A tax parcel's card section: the lot's facts from the parcel layer, then
 // its assessment history from the state rolls, newest year first.
@@ -51,6 +55,24 @@ onBeforeUnmount(() => {
   controller = null;
 });
 
+// A company owner's name opens its state record; a record can lead on to
+// the company named for its service of process.
+const lookup = ref(null);
+const lot = computed(() =>
+  [props.parcel?.swis, props.parcel?.printKey, props.parcel?.address].join('|'),
+);
+watch(lot, () => {
+  lookup.value = null;
+});
+const ownerKind = computed(() =>
+  classifyOwner(props.parcel?.owner, props.parcel?.ownerType),
+);
+const ownerLooksUp = computed(() => ownerKind.value === 'business');
+function toggleOwner() {
+  lookup.value = lookup.value ? null : props.parcel.owner;
+}
+const elsewhere = computed(() => mailsElsewhere(props.parcel));
+
 const money = (value) =>
   formatNumber(value, {
     style: 'currency',
@@ -77,7 +99,13 @@ function shown(fact) {
 }
 
 /** Facts that take the card's full width: long names and ids. */
-const WIDE = new Set(['parcelId', 'owner', 'propertyClass']);
+const WIDE = new Set([
+  'parcelId',
+  'owner',
+  'secondOwner',
+  'mailingAddress',
+  'propertyClass',
+]);
 const facts = computed(() => parcelFacts(props.parcel, history.value));
 /** Newest roll first. */
 const rows = computed(() => [...history.value].reverse());
@@ -104,10 +132,22 @@ function change(row) {
         :class="{ 'parcel-details__wide': WIDE.has(fact.field) }"
       >
         <dt>{{ t(fact.label) }}</dt>
-        <dd :title="shown(fact)">{{ shown(fact) }}</dd>
+        <dd v-if="fact.field === 'owner' && ownerLooksUp">
+          <UiButton
+            class="parcel-details__owner"
+            :pressed="Boolean(lookup)"
+            :title="t('Look up this company in the New York corporation records')"
+            @click="toggleOwner"
+          >
+            {{ shown(fact) }}
+          </UiButton>
+        </dd>
+        <dd v-else :title="shown(fact)">{{ shown(fact) }}</dd>
       </div>
     </dl>
+    <p v-if="elsewhere" class="parcel-details__note">{{ t('The tax bill goes to another address: a landlord, a company office or an owner who lives elsewhere.') }}</p>
   </section>
+  <OwnerRecord v-if="lookup" :name="lookup" @lookup="(name) => (lookup = name)" />
   <section v-if="parcel.history" class="entity-card__section parcel-details" data-parcel-history>
     <h4>{{ t('Assessment history') }}</h4>
     <p v-if="state === 'loading'" class="parcel-details__note">{{ t('Loading the assessment rolls…') }}</p>
@@ -138,6 +178,23 @@ function change(row) {
 <style scoped>
 .parcel-details__wide {
   grid-column: 1 / -1;
+}
+
+.parcel-details__owner {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #ffd166;
+  font: inherit;
+  text-align: left;
+  text-decoration: underline dotted;
+  text-underline-offset: 0.15rem;
+  cursor: pointer;
+}
+
+.parcel-details__owner:hover,
+.parcel-details__owner.ui-button--pressed {
+  text-decoration-style: solid;
 }
 
 .parcel-details__note,
