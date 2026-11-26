@@ -7,6 +7,7 @@ import {
   legalsQuery,
   loadSaleHistory,
   lotCountsQuery,
+  ownersFromSales,
   partiesQuery,
   readSales,
 } from './acris.js';
@@ -171,4 +172,66 @@ test('a lot is looked up once, through legals, deeds, then parties and lots; a f
   await loadSaleHistory(bbl, { fetchImpl });
   assert.equal(asked.length, 5);
   clearSaleHistoryCache();
+});
+
+test('a condo building asks for all its units at once, and each deed names its unit', () => {
+  assert.equal(
+    new URL(
+      legalsQuery({ borough: 3, block: 959, lot: 7504 }, [1301, 1302]),
+    ).searchParams.get('$where'),
+    'borough=3 AND block=959 AND lot in(1301,1302)',
+  );
+  const [sale] = readSales(
+    [
+      {
+        document_id: 'D1',
+        doc_type: 'DEED',
+        document_date: '2021-09-15T00:00:00.000',
+        document_amt: '1505000',
+      },
+    ],
+    [],
+    [],
+    [
+      { document_id: 'D1', lot: '1303' },
+      { document_id: 'D1', lot: '1303' },
+    ],
+  );
+  assert.deepEqual(sale.namedLots, [1303]);
+});
+
+test('owners follow the deeds: buyers own until the next deed, a correction deed is one ownership', () => {
+  const chain = ownersFromSales([
+    {
+      date: '2012-04-05',
+      amount: 1730000,
+      buyers: ['ROERAADE, PAUL'],
+      sellers: ['BROOKS, KENNETH C'],
+    },
+    {
+      date: '2001-06-01',
+      amount: null,
+      buyers: ['BROOKS, KENNETH C'],
+      sellers: ['B'],
+    },
+    {
+      date: '2001-05-01',
+      amount: 400000,
+      buyers: ['BROOKS, KENNETH C.'],
+      sellers: ['MORRIS, GEORGE'],
+    },
+    { date: '1999-01-01', amount: null, buyers: [], sellers: ['X'] },
+  ]);
+  assert.deepEqual(
+    chain.map(({ owners, since, until, price }) => [
+      owners.join(),
+      since,
+      until,
+      price,
+    ]),
+    [
+      ['ROERAADE, PAUL', '2012-04-05', null, 1730000],
+      ['BROOKS, KENNETH C.', '2001-05-01', '2012-04-05', 400000],
+    ],
+  );
 });

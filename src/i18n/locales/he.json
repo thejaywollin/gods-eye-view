@@ -4825,5 +4825,33 @@
     "one": "הצג שטר {count}",
     "two": "הצג את כל {count} השטרות",
     "other": "הצג את כל {count} השטרות"
+  },
+  "Owner not published by the city": "הבעלים לא פורסמו על ידי העירייה",
+  "Unit {units}": "יחידה {units}",
+  "market value {price}": "שווי שוק {price}",
+  "{from} to {to}": "מ-{from} עד {to}",
+  "Since {date}": "מאז {date}",
+  "On the {year} roll": "בפנקס {year}",
+  "On the rolls since {year}": "בפנקסים מאז {year}",
+  "On the {from}–{to} rolls": "בפנקסים {from}–{to}",
+  "Owners": "בעלים",
+  "Reading the records…": "קורא את הרשומות…",
+  "The records did not answer. Try again later.": "הרשומות אינן עונות. נסו שוב מאוחר יותר.",
+  "No owners on record for this lot.": "לא רשומים בעלים למגרש זה.",
+  "bought for {price}": "נקנה ב-{price}",
+  "deed {ref}": "שטר {ref}",
+  "A condominium: each unit is a lot of its own, with its own owner and deeds (on the city’s latest roll).": "בית משותף: כל יחידה היא מגרש נפרד עם בעלים ושטרות משלה (לפי הפנקס העירוני האחרון).",
+  "From the deeds recorded in ACRIS: each buyer owns the lot until the next deed.": "מהשטרות הרשומים ב-ACRIS: כל קונה מחזיק במגרש עד השטר הבא.",
+  "From the state assessment rolls (2021 on): a change of owner between two rolls is a recorded transfer. Sale prices outside New York City are not published as open data; the county clerk records the deed.": "מפנקסי השומה של המדינה (מ-2021): החלפת בעלים בין שני פנקסים היא העברה רשומה. מחירי מכירה מחוץ לניו יורק סיטי אינם מתפרסמים כנתונים פתוחים; רשם המחוז רושם את השטר.",
+  "NYC Department of Finance assessment rolls by fiscal year, NYC Open Data": "פנקסי השומה של מחלקת הכספים של ניו יורק לפי שנת כספים, NYC Open Data",
+  "Owners · {count} units": {
+    "one": "בעלים · יחידה {count}",
+    "two": "בעלים · {count} יחידות",
+    "other": "בעלים · {count} יחידות"
+  },
+  "A condominium of {count} units: too many to read every unit’s deeds here.": {
+    "one": "בית משותף של יחידה {count}: יותר מדי כדי לקרוא כאן את השטרות של כל יחידה.",
+    "two": "בית משותף של {count} יחידות: יותר מדי כדי לקרוא כאן את השטרות של כל יחידה.",
+    "other": "בית משותף של {count} יחידות: יותר מדי כדי לקרוא כאן את השטרות של כל יחידה."
   }
 }

@@ -4708,5 +4708,31 @@
   "Show all {count} deeds": {
     "one": "Visa alla {count} köpebrev",
     "other": "Visa alla {count} köpebrev"
+  },
+  "Owner not published by the city": "Ägaren publiceras inte av staden",
+  "Unit {units}": "Enhet {units}",
+  "market value {price}": "marknadsvärde {price}",
+  "{from} to {to}": "{from} till {to}",
+  "Since {date}": "Sedan {date}",
+  "On the {year} roll": "I längden {year}",
+  "On the rolls since {year}": "I längderna sedan {year}",
+  "On the {from}–{to} rolls": "I längderna {from}–{to}",
+  "Owners": "Ägare",
+  "Reading the records…": "Läser handlingarna…",
+  "The records did not answer. Try again later.": "Handlingarna svarar inte. Försök igen senare.",
+  "No owners on record for this lot.": "Inga ägare registrerade för den här tomten.",
+  "bought for {price}": "köpt för {price}",
+  "deed {ref}": "köpebrev {ref}",
+  "A condominium: each unit is a lot of its own, with its own owner and deeds (on the city’s latest roll).": "Ett ägarlägenhetshus: varje enhet är en egen fastighet med egen ägare och egna köpebrev (enligt stadens senaste längd).",
+  "From the deeds recorded in ACRIS: each buyer owns the lot until the next deed.": "Från köpebreven registrerade i ACRIS: varje köpare äger tomten till nästa köpebrev.",
+  "From the state assessment rolls (2021 on): a change of owner between two rolls is a recorded transfer. Sale prices outside New York City are not published as open data; the county clerk records the deed.": "Från delstatens taxeringslängder (från 2021): ett ägarbyte mellan två längder är en registrerad överlåtelse. Försäljningspriser utanför New York City publiceras inte som öppna data; county clerk registrerar köpebrevet.",
+  "NYC Department of Finance assessment rolls by fiscal year, NYC Open Data": "NYC Department of Finance taxeringslängder per budgetår, NYC Open Data",
+  "Owners · {count} units": {
+    "one": "Ägare · {count} enhet",
+    "other": "Ägare · {count} enheter"
+  },
+  "A condominium of {count} units: too many to read every unit’s deeds here.": {
+    "one": "Ett ägarlägenhetshus med {count} enhet: för många för att läsa varje enhets köpebrev här.",
+    "other": "Ett ägarlägenhetshus med {count} enheter: för många för att läsa varje enhets köpebrev här."
   }
 }

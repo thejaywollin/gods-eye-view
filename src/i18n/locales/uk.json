@@ -4942,5 +4942,35 @@
     "few": "Показати всі {count} купчі",
     "many": "Показати всі {count} купчих",
     "other": "Показати всі {count} купчої"
+  },
+  "Owner not published by the city": "Власника не оприлюднено містом",
+  "Unit {units}": "Квартира {units}",
+  "market value {price}": "ринкова вартість {price}",
+  "{from} to {to}": "з {from} до {to}",
+  "Since {date}": "З {date}",
+  "On the {year} roll": "У реєстрі {year}",
+  "On the rolls since {year}": "У реєстрах з {year}",
+  "On the {from}–{to} rolls": "У реєстрах {from}–{to}",
+  "Owners": "Власники",
+  "Reading the records…": "Читання записів…",
+  "The records did not answer. Try again later.": "Записи не відповідають. Спробуйте пізніше.",
+  "No owners on record for this lot.": "Для цієї ділянки власників не записано.",
+  "bought for {price}": "куплено за {price}",
+  "deed {ref}": "купча {ref}",
+  "A condominium: each unit is a lot of its own, with its own owner and deeds (on the city’s latest roll).": "Кондомініум: кожна квартира — окрема ділянка з власним власником і купчими (за останнім реєстром міста).",
+  "From the deeds recorded in ACRIS: each buyer owns the lot until the next deed.": "За купчими з ACRIS: кожен покупець володіє ділянкою до наступної купчої.",
+  "From the state assessment rolls (2021 on): a change of owner between two rolls is a recorded transfer. Sale prices outside New York City are not published as open data; the county clerk records the deed.": "За оціночними реєстрами штату (з 2021 року): зміна власника між двома реєстрами — зареєстрований перехід. Ціни продажів поза Нью-Йорком не оприлюднюються як відкриті дані; купчу реєструє секретар округу.",
+  "NYC Department of Finance assessment rolls by fiscal year, NYC Open Data": "Оціночні реєстри Департаменту фінансів Нью-Йорка за фінансовими роками, NYC Open Data",
+  "Owners · {count} units": {
+    "one": "Власники · {count} квартира",
+    "few": "Власники · {count} квартири",
+    "many": "Власники · {count} квартир",
+    "other": "Власники · {count} квартири"
+  },
+  "A condominium of {count} units: too many to read every unit’s deeds here.": {
+    "one": "Кондомініум з {count} квартири: забагато, щоб читати тут купчі кожної.",
+    "few": "Кондомініум з {count} квартир: забагато, щоб читати тут купчі кожної.",
+    "many": "Кондомініум з {count} квартир: забагато, щоб читати тут купчі кожної.",
+    "other": "Кондомініум з {count} квартири: забагато, щоб читати тут купчі кожної."
   }
 }

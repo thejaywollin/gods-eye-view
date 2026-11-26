@@ -4591,5 +4591,29 @@
   },
   "Show all {count} deeds": {
     "other": "顯示全部 {count} 份契據"
+  },
+  "Owner not published by the city": "業主未由市政府公開",
+  "Unit {units}": "單元 {units}",
+  "market value {price}": "市場價值 {price}",
+  "{from} to {to}": "{from} 至 {to}",
+  "Since {date}": "自 {date} 起",
+  "On the {year} roll": "見於 {year} 年度名冊",
+  "On the rolls since {year}": "自 {year} 年度起見於名冊",
+  "On the {from}–{to} rolls": "見於 {from}–{to} 年度名冊",
+  "Owners": "業主",
+  "Reading the records…": "正在讀取記錄…",
+  "The records did not answer. Try again later.": "記錄沒有響應。請稍後再試。",
+  "No owners on record for this lot.": "此地塊沒有業主記錄。",
+  "bought for {price}": "以 {price} 購入",
+  "deed {ref}": "契據 {ref}",
+  "A condominium: each unit is a lot of its own, with its own owner and deeds (on the city’s latest roll).": "共管公寓：每個單元都是獨立地塊，有各自的業主和契據（依據市政府最新名冊）。",
+  "From the deeds recorded in ACRIS: each buyer owns the lot until the next deed.": "來自 ACRIS 登記的契據：每位買方擁有該地塊直至下一份契據。",
+  "From the state assessment rolls (2021 on): a change of owner between two rolls is a recorded transfer. Sale prices outside New York City are not published as open data; the county clerk records the deed.": "來自州評估名冊（2021 年起）：兩份名冊之間業主變更即為一次已登記的轉讓。紐約市以外的成交價格未作為開放數據發布；契據由縣書記官登記。",
+  "NYC Department of Finance assessment rolls by fiscal year, NYC Open Data": "紐約市財政局按財政年度的評估名冊，NYC Open Data",
+  "Owners · {count} units": {
+    "other": "業主 · {count} 個單元"
+  },
+  "A condominium of {count} units: too many to read every unit’s deeds here.": {
+    "other": "有 {count} 個單元的共管公寓：單元太多，無法在此讀取每個單元的契據。"
   }
 }

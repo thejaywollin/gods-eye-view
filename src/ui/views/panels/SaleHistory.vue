@@ -2,6 +2,7 @@
 import { computed, onBeforeUnmount, ref, watch } from 'vue';
 import { formatDate, formatNumber, t, tn } from '../../../i18n/index.js';
 import { bblOf, loadSaleHistory } from '../../../library/acris.js';
+import { isCondoBillingLot, loadCondo } from '../../../library/nycCondo.js';
 import UiButton from '../../kit/UiButton.vue';
 
 // A New York City lot's recorded deeds from ACRIS, newest first: date,
@@ -16,6 +17,11 @@ const sales = ref([]);
 /** 'loading', 'ready', 'none' or 'failed'. */
 const state = ref('loading');
 const all = ref(false);
+/** A condo building's units by lot: their apartment numbers. */
+const apartments = ref(new Map());
+/** A condo too large to read every unit's deeds for. */
+const tooManyUnits = ref(0);
+const MAX_UNIT_LOTS = 60;
 let controller = null;
 
 const bbl = computed(() => bblOf(props.parcel));
@@ -24,13 +30,31 @@ async function load() {
   controller?.abort();
   sales.value = [];
   all.value = false;
+  apartments.value = new Map();
+  tooManyUnits.value = 0;
   const lot = bbl.value;
   if (!lot) return;
   const current = new AbortController();
   controller = current;
   state.value = 'loading';
   try {
-    const found = await loadSaleHistory(lot, { signal: current.signal });
+    // A condo building's deeds are its units' deeds.
+    let lots = [lot.lot];
+    if (isCondoBillingLot(lot)) {
+      const condo = await loadCondo(lot, { signal: current.signal });
+      if (controller !== current) return;
+      const units = condo?.units || [];
+      if (units.length > MAX_UNIT_LOTS) {
+        tooManyUnits.value = units.length;
+        state.value = 'none';
+        return;
+      }
+      if (units.length) {
+        lots = units.map((unit) => unit.lot);
+        apartments.value = new Map(units.map((unit) => [unit.lot, unit.apartment || String(unit.lot)]));
+      }
+    }
+    const found = await loadSaleHistory(lot, { signal: current.signal, lots });
     if (controller !== current) return;
     sales.value = found;
     state.value = found.length ? 'ready' : 'none';
@@ -61,6 +85,7 @@ const when = (date) =>
   <section v-if="bbl" class="entity-card__section sale-history" data-sale-history>
     <h4>{{ t('Sale history') }}</h4>
     <p v-if="state === 'loading'" class="sale-history__note">{{ t('Reading the city register (ACRIS)…') }}</p>
+    <p v-else-if="state === 'none' && tooManyUnits" class="sale-history__note">{{ tn(tooManyUnits, 'A condominium of {count} unit: too many to read every unit’s deeds here.', 'A condominium of {count} units: too many to read every unit’s deeds here.', { count: formatNumber(tooManyUnits) }) }}</p>
     <p v-else-if="state === 'none'" class="sale-history__note">{{ t('No deeds recorded against this lot. A condominium’s sales are recorded against each unit’s own lot.') }}</p>
     <p v-else-if="state === 'failed'" class="sale-history__note">{{ t('The city register did not answer. Try again later.') }}</p>
     <template v-else>
@@ -74,7 +99,7 @@ const when = (date) =>
             <span>{{ sale.amount === null ? t('No price recorded') : money(sale.amount) }}</span>
           </div>
           <small>
-            {{ t(sale.typeName) }}<template v-if="sale.percent !== null && sale.percent < 100"> · {{ t('{n}% interest', { n: formatNumber(sale.percent, { maximumFractionDigits: 1 }) }) }}</template>
+            <template v-if="apartments.size && sale.namedLots?.length">{{ t('Unit {units}', { units: sale.namedLots.map((lot) => apartments.get(lot) || lot).join(', ') }) }} · </template>{{ t(sale.typeName) }}<template v-if="sale.percent !== null && sale.percent < 100"> · {{ t('{n}% interest', { n: formatNumber(sale.percent, { maximumFractionDigits: 1 }) }) }}</template>
           </small>
           <small v-if="sale.lots > 1" class="sale-history__warn">{{ tn(sale.lots, 'One price for {count} lot', 'One price for {count} lots', { count: formatNumber(sale.lots) }) }}</small>
           <small v-if="sale.buyers.length">{{ t('To {names}', { names: sale.buyers.join('; ') }) }}</small>

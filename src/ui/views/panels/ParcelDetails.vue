@@ -3,6 +3,7 @@ import { computed, onBeforeUnmount, ref, watch } from 'vue';
 import { formatNumber, t, tn } from '../../../i18n/index.js';
 import SiteContext from './SiteContext.vue';
 import SaleHistory from './SaleHistory.vue';
+import OwnerHistory from './OwnerHistory.vue';
 import {
   buildingFacts,
   loadAssessmentHistory,
@@ -49,7 +50,7 @@ async function load(parcel) {
 
 // The card re-reads every few seconds; only another lot loads again.
 watch(
-  () => [props.parcel?.history, props.parcel?.swis, props.parcel?.printKey].join('|'),
+  () => [props.parcel?.history, props.parcel?.swis, props.parcel?.printKey, props.parcel?.bbl].join('|'),
   () => void load(props.parcel),
   { immediate: true },
 );
@@ -175,6 +176,7 @@ function change(row) {
     </dl>
     <p class="parcel-details__note">{{ t('From the assessment roll’s inventory, kept mainly for homes; commercial buildings often have none.') }}</p>
   </section>
+  <OwnerHistory :parcel="parcel" :history="history" :history-state="state" />
   <SaleHistory v-if="parcel.sales" :parcel="parcel" />
   <OwnerRecord v-if="lookup" :name="lookup" @lookup="(name) => (lookup = name)" />
   <section v-if="parcel.history" class="entity-card__section parcel-details" data-parcel-history>
@@ -200,7 +202,7 @@ function change(row) {
         </tr>
       </tbody>
     </table>
-    <p class="parcel-details__source">{{ t('NYS assessment rolls (ORPTS), data.ny.gov') }}</p>
+    <p class="parcel-details__source">{{ parcel.printKey ? t('NYS assessment rolls (ORPTS), data.ny.gov') : t('NYC Department of Finance assessment rolls by fiscal year, NYC Open Data') }}</p>
   </section>
   <SiteContext v-if="parcel.context" :parcel="parcel" />
 </template>
