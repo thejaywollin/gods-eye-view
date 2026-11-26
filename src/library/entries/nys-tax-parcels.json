@@ -1,0 +1,84 @@
+{
+  "id": "nys-tax-parcels",
+  "kind": "dataset",
+  "family": "infrastructure",
+  "title": "Property lines, 2025 tax parcels (NYS)",
+  "provider": "NYS ITS / ORPTS",
+  "description": "Tax parcel boundaries with property class and assessed value for the 38 New York counties that publish them, NYC included (Niagara and others are not). Loads the lots in view below 1.5 km.",
+  "icon": "▢",
+  "maintainer": "github:thejaywollin",
+  "coverage": {
+    "countries": ["US"],
+    "bbox": [-79.77, 40.48, -71.78, 45.02]
+  },
+  "source": {
+    "format": "arcgis",
+    "url": "https://services6.arcgis.com/EbVsqZ18sv1kVJ3k/arcgis/rest/services/NYS_Tax_Parcels_Public/FeatureServer/1",
+    "query": {
+      "outFields": "PARCEL_ADDR,MUNI_NAME,SWIS,PRINT_KEY,SBL,PRIMARY_OWNER,PROP_CLASS,LAND_AV,TOTAL_AV,FULL_MARKET_VAL,ACRES,YR_BLT,FRONT,DEPTH,ADD_OWNER,OWNER_TYPE,MAIL_ADDR,PO_BOX,MAIL_CITY,MAIL_STATE,MAIL_ZIP,SQFT_LIVING,NBR_BEDROOMS,NBR_FULL_BATHS,NBR_KITCHENS,BLDG_STYLE,HEAT_TYPE_DESC,FUEL_TYPE_DESC,SEWER_DESC,WATER_DESC,UTILITIES_DESC"
+    },
+    "fetch": "browser-direct",
+    "view": {
+      "maxAltitudeM": 1500,
+      "sample": [-78.88, 42.88, -78.87, 42.89]
+    },
+    "cacheSeconds": 86400,
+    "maxBytes": 16777216,
+    "maxFeatures": 5000,
+    "maxPages": 5
+  },
+  "display": {
+    "color": "#ffd166",
+    "label": "PARCEL_ADDR",
+    "fields": ["PROP_CLASS", "TOTAL_AV"],
+    "edges": {
+      "color": "#ffd166",
+      "widthPx": 1.5,
+      "fillOpacity": 0.06
+    },
+    "parcel": {
+      "address": "PARCEL_ADDR",
+      "municipality": "MUNI_NAME",
+      "swis": "SWIS",
+      "printKey": "PRINT_KEY",
+      "bbl": "SBL",
+      "owner": "PRIMARY_OWNER",
+      "secondOwner": "ADD_OWNER",
+      "ownerType": "OWNER_TYPE",
+      "mailingStreet": "MAIL_ADDR",
+      "mailingPoBox": "PO_BOX",
+      "mailingCity": ["MAIL_CITY", "MAIL_STATE", "MAIL_ZIP"],
+      "propertyClass": "PROP_CLASS",
+      "landValue": "LAND_AV",
+      "totalValue": "TOTAL_AV",
+      "marketValue": "FULL_MARKET_VAL",
+      "acres": "ACRES",
+      "yearBuilt": "YR_BLT",
+      "frontage": "FRONT",
+      "depth": "DEPTH",
+      "livingArea": "SQFT_LIVING",
+      "bedrooms": "NBR_BEDROOMS",
+      "fullBaths": "NBR_FULL_BATHS",
+      "kitchens": "NBR_KITCHENS",
+      "buildingStyle": "BLDG_STYLE",
+      "heating": "HEAT_TYPE_DESC",
+      "fuel": "FUEL_TYPE_DESC",
+      "sewer": "SEWER_DESC",
+      "water": "WATER_DESC",
+      "utilities": "UTILITIES_DESC",
+      "history": "nys-assessment-rolls",
+      "context": "nys-reuse",
+      "sales": "nyc-acris"
+    }
+  },
+  "licence": {
+    "name": "NYS ITS: available to the public, as is, for the counties that permit redistribution",
+    "url": "https://www.arcgis.com/home/item.html?id=8af5cef967f8474a9f262684b8908737"
+  },
+  "attribution": {
+    "text": "Contributing counties, NYS ITS Geospatial Services and NYS Office of Real Property Tax Services",
+    "url": "https://gis.ny.gov/parcels"
+  },
+  "status": "community",
+  "reviewed": "2026-11-25"
+}

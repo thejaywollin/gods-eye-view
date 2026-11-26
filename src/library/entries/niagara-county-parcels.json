@@ -1,0 +1,77 @@
+{
+  "id": "niagara-county-parcels",
+  "kind": "dataset",
+  "family": "infrastructure",
+  "title": "Property lines, tax parcels (Niagara County NY)",
+  "provider": "Niagara County",
+  "description": "Niagara County's own tax parcels, which the statewide layer leaves out, with property class and assessment. Loads the lots in view below 1.5 km. An operator switches it on.",
+  "icon": "▢",
+  "maintainer": "github:thejaywollin",
+  "coverage": {
+    "countries": ["US"],
+    "bbox": [-79.08, 43.05, -78.46, 43.38]
+  },
+  "source": {
+    "format": "arcgis",
+    "url": "https://gis.niagaracounty.gov/server/rest/services/PublicViewer/Public_Viewer/FeatureServer/4",
+    "query": {
+      "outFields": "PrclNumb,PrclStreet,SwisCode,PrintKey,OwnrName,PropClsite,PropertyClassDescription,LandAssess,TotAssess,FullMktVal,ACRES,YrBuilt,Frontage,Depth,ZoneCode,SaleDate,SalePrice,own_street_address,own_city_state_zip,SFLA,Bldgstyl,Condition,Grade"
+    },
+    "fetch": "proxied",
+    "view": {
+      "maxAltitudeM": 1500,
+      "sample": [-79.065, 43.085, -79.055, 43.095]
+    },
+    "cacheSeconds": 86400,
+    "maxBytes": 16777216,
+    "maxFeatures": 5000,
+    "maxPages": 3
+  },
+  "display": {
+    "color": "#ffd166",
+    "label": "PropertyClassDescription",
+    "fields": ["PrclNumb", "PrclStreet"],
+    "edges": {
+      "color": "#ffd166",
+      "widthPx": 1.5,
+      "fillOpacity": 0.06
+    },
+    "parcel": {
+      "address": ["PrclNumb", "PrclStreet"],
+      "swis": "SwisCode",
+      "printKey": "PrintKey",
+      "owner": "OwnrName",
+      "mailingStreet": "own_street_address",
+      "mailingCity": "own_city_state_zip",
+      "propertyClass": "PropClsite",
+      "classDescription": "PropertyClassDescription",
+      "landValue": "LandAssess",
+      "totalValue": "TotAssess",
+      "marketValue": "FullMktVal",
+      "acres": "ACRES",
+      "yearBuilt": "YrBuilt",
+      "frontage": "Frontage",
+      "depth": "Depth",
+      "zoning": "ZoneCode",
+      "saleDate": "SaleDate",
+      "salePrice": "SalePrice",
+      "livingArea": "SFLA",
+      "buildingStyle": "Bldgstyl",
+      "condition": "Condition",
+      "grade": "Grade",
+      "history": "nys-assessment-rolls",
+      "context": "nys-reuse"
+    }
+  },
+  "licence": {
+    "name": "No licence published; county says tax purposes only, not for surveying or conveyancing",
+    "url": "https://gis.niagaracounty.gov/server/rest/services/PublicViewer/Public_Viewer/FeatureServer/4",
+    "operatorOptIn": true
+  },
+  "attribution": {
+    "text": "County of Niagara Real Property Services, Tax Mapping Division",
+    "url": "https://gis.niagaracounty.gov/"
+  },
+  "status": "community",
+  "reviewed": "2026-11-25"
+}

@@ -240,3 +240,124 @@ test('aerial tiles may be bounded, kept on top and hide a no-data fill', () => {
   assert.ok(pointErrors.includes('display.aerial is a boolean for tiles'));
   assert.ok(pointErrors.includes('display.noDataColor applies to tiles only'));
 });
+
+const arcgisView = (fetch, display) =>
+  dataset({
+    source: {
+      format: 'arcgis',
+      url: 'https://gis.example.org/arcgis/rest/services/Parcels/FeatureServer/0',
+      fetch,
+      view: { maxAltitudeM: 1500 },
+    },
+    ...(display ? { display } : {}),
+  });
+
+test('a view-bounded ArcGIS layer may be proxied; a view-bounded GeoParquet set may not', () => {
+  assert.deepEqual(validateLibraryManifest(arcgisView('proxied')).errors, []);
+  const parquet = dataset({
+    source: {
+      format: 'geoparquet',
+      url: 'https://data.example.org/set.parquet',
+      fetch: 'proxied',
+      view: { maxAltitudeM: 1500 },
+    },
+  });
+  assert.ok(
+    validateLibraryManifest(parquet).errors.includes(
+      'a view-bounded geoparquet source needs fetch browser-direct',
+    ),
+  );
+  const csv = dataset({
+    source: {
+      format: 'csv',
+      url: 'https://data.example.org/p.csv',
+      fetch: 'browser-direct',
+      view: { maxAltitudeM: 1500 },
+    },
+  });
+  assert.ok(
+    validateLibraryManifest(csv).errors.includes(
+      'source.view needs format arcgis or geoparquet',
+    ),
+  );
+});
+
+test('display.edges takes a colour, a width and a fill opacity, on view-bounded datasets only', () => {
+  const good = arcgisView('browser-direct', {
+    edges: { color: '#ffd166', widthPx: 1.5, fillOpacity: 0.06 },
+  });
+  assert.deepEqual(validateLibraryManifest(good).errors, []);
+  assert.deepEqual(
+    validateLibraryManifest(arcgisView('browser-direct', { edges: {} })).errors,
+    [],
+  );
+  for (const edges of [
+    { widthPx: 6 },
+    { fillOpacity: 0 },
+    { color: 'yellow' },
+    { dash: true },
+    true,
+  ])
+    assert.ok(
+      validateLibraryManifest(
+        arcgisView('browser-direct', { edges }),
+      ).errors.some((error) => error.startsWith('display.edges takes')),
+      JSON.stringify(edges),
+    );
+  assert.ok(
+    validateLibraryManifest(
+      dataset({ display: { edges: {} } }),
+    ).errors.includes('display.edges applies to view-bounded datasets only'),
+  );
+});
+
+test('display.parcel maps known roles to fields, needs an address, and history needs SWIS and print key', () => {
+  const withParcel = (parcel) =>
+    validateLibraryManifest(arcgisView('browser-direct', { parcel })).errors;
+  assert.deepEqual(
+    withParcel({
+      address: ['PrclNumb', 'PrclStreet'],
+      swis: 'SwisCode',
+      printKey: 'PrintKey',
+      totalValue: 'TotAssess',
+      history: 'nys-assessment-rolls',
+    }),
+    [],
+  );
+  for (const parcel of [
+    { swis: 'SWIS' },
+    { address: 'A', height: 'H' },
+    { address: ['A', 'B', 'C', 'D'] },
+    { address: 'A', history: 'county-rolls' },
+  ])
+    assert.ok(
+      withParcel(parcel).some((error) =>
+        error.startsWith('display.parcel maps'),
+      ),
+      JSON.stringify(parcel),
+    );
+  assert.ok(
+    withParcel({ address: 'A', history: 'nys-assessment-rolls' }).includes(
+      'display.parcel history needs swis and printKey',
+    ),
+  );
+});
+
+test('display.parcel sales takes nyc-acris and needs swis and bbl', () => {
+  const errors = (parcel) =>
+    validateLibraryManifest(arcgisView('browser-direct', { parcel })).errors;
+  assert.deepEqual(
+    errors({ address: 'A', swis: 'SWIS', bbl: 'SBL', sales: 'nyc-acris' }),
+    [],
+  );
+  assert.ok(
+    errors({ address: 'A', swis: 'SWIS', sales: 'nyc-acris' }).includes(
+      'display.parcel sales needs swis and bbl',
+    ),
+  );
+  assert.ok(
+    errors({ address: 'A', swis: 'S', bbl: 'B', sales: 'zillow' }).some(
+      (error) => error.startsWith('display.parcel maps'),
+    ),
+  );
+});

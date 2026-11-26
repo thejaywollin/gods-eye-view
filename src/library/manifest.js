@@ -203,12 +203,72 @@ const DISPLAY_KEYS = new Set([
   'fields',
   'rank',
   'colorBy',
+  'edges',
+  'parcel',
   'legend',
   'outline',
   'opacity',
   'aerial',
   'noDataColor',
 ]);
+/**
+ * What a tax-parcel card shows (`display.parcel`): each role names the
+ * source's property holding it.
+ */
+export const PARCEL_ROLES = Object.freeze([
+  'address',
+  'municipality',
+  'swis',
+  'printKey',
+  // New York City's 10-digit borough-block-lot (the statewide layer's SBL).
+  'bbl',
+  'owner',
+  'secondOwner',
+  'ownerType',
+  'mailingStreet',
+  'mailingPoBox',
+  'mailingCity',
+  'propertyClass',
+  'classDescription',
+  'landValue',
+  'totalValue',
+  'marketValue',
+  'acres',
+  'yearBuilt',
+  'frontage',
+  'depth',
+  'zoning',
+  'saleDate',
+  'salePrice',
+  // The building, from the roll's residential inventory.
+  'livingArea',
+  'bedrooms',
+  'fullBaths',
+  'kitchens',
+  'buildingStyle',
+  'condition',
+  'grade',
+  'heating',
+  'fuel',
+  'sewer',
+  'water',
+  'utilities',
+]);
+/** A parcel role's value: one property name, or 1–3 joined with spaces. */
+function parcelFieldList(value) {
+  const fields = Array.isArray(value) ? value : [value];
+  return (
+    fields.length >= 1 &&
+    fields.length <= 3 &&
+    fields.every((field) => FIELD_PATTERN.test(field ?? ''))
+  );
+}
+/** Where a parcel's assessment history comes from, joined on SWIS + print key. */
+export const PARCEL_HISTORY_SOURCES = Object.freeze(['nys-assessment-rolls']);
+/** What else a parcel card looks up for the lot (src/library/siteContext.js). */
+export const PARCEL_CONTEXT_SETS = Object.freeze(['nys-reuse']);
+/** Where a parcel's sale history comes from (src/library/acris.js). */
+export const PARCEL_SALES_SOURCES = Object.freeze(['nyc-acris']);
 const COUNTRY_PATTERN = /^[A-Z]{2}$/;
 const COLOR_PATTERN = /^#[0-9a-f]{6}$/i;
 const ENV_PATTERN = /^[A-Z][A-Z0-9_]{2,63}$/;
@@ -387,14 +447,17 @@ function checkSource(entry, errors) {
         `source.view needs maxAltitudeM (${MIN_VIEW_ALTITUDE_M}–${MAX_VIEW_ALTITUDE_M}) and an optional sample bbox`,
       );
     // View-bounded loading queries the camera's box; this build does that
-    // for ArcGIS layers and partitioned GeoParquet, fetched by the browser
-    // (or, when a server routes the entry, by its proxy).
-    if (
-      !['arcgis', 'geoparquet'].includes(source.format) ||
+    // for ArcGIS layers, fetched by the browser or by the library proxy
+    // (`/data/<id>?bbox=…`), and for partitioned GeoParquet, which the
+    // browser reads itself.
+    if (!['arcgis', 'geoparquet'].includes(source.format))
+      errors.push('source.view needs format arcgis or geoparquet');
+    else if (
+      source.format === 'geoparquet' &&
       source.fetch !== 'browser-direct'
     )
       errors.push(
-        'source.view needs format arcgis or geoparquet and fetch browser-direct',
+        'a view-bounded geoparquet source needs fetch browser-direct',
       );
   }
   if (source.partitions !== undefined) {
@@ -548,6 +611,55 @@ function checkDisplay(entry, errors) {
     );
     if (groups.size > 12)
       errors.push('display.colorBy can show at most 12 legend groups');
+  }
+  if (display.edges !== undefined) {
+    const { edges } = display;
+    const valid =
+      isObject(edges) &&
+      Object.keys(edges).every((key) =>
+        ['color', 'widthPx', 'fillOpacity'].includes(key),
+      ) &&
+      (edges.color === undefined || COLOR_PATTERN.test(edges.color)) &&
+      (edges.widthPx === undefined ||
+        (Number.isFinite(edges.widthPx) &&
+          edges.widthPx >= 1 &&
+          edges.widthPx <= 4)) &&
+      (edges.fillOpacity === undefined ||
+        (Number.isFinite(edges.fillOpacity) &&
+          edges.fillOpacity > 0 &&
+          edges.fillOpacity <= 1));
+    if (!valid)
+      errors.push(
+        'display.edges takes an optional color (#rrggbb), widthPx (1–4) and fillOpacity (0, 1]',
+      );
+    if (kind !== 'dataset' || entry.source?.view === undefined)
+      errors.push('display.edges applies to view-bounded datasets only');
+  }
+  if (display.parcel !== undefined) {
+    const { parcel } = display;
+    const roles = isObject(parcel) ? Object.entries(parcel) : [];
+    const valid =
+      isObject(parcel) &&
+      roles.every(([role, value]) =>
+        role === 'history'
+          ? PARCEL_HISTORY_SOURCES.includes(value)
+          : role === 'context'
+            ? PARCEL_CONTEXT_SETS.includes(value)
+            : role === 'sales'
+              ? PARCEL_SALES_SOURCES.includes(value)
+              : PARCEL_ROLES.includes(role) && parcelFieldList(value),
+      ) &&
+      parcelFieldList(parcel.address);
+    if (!valid)
+      errors.push(
+        `display.parcel maps ${PARCEL_ROLES.join(', ')} to a property name or up to three joined with spaces (address required), an optional history (${PARCEL_HISTORY_SOURCES.join(', ')}) context (${PARCEL_CONTEXT_SETS.join(', ')}) and sales (${PARCEL_SALES_SOURCES.join(', ')})`,
+      );
+    if (parcel?.history && !(parcel.swis && parcel.printKey))
+      errors.push('display.parcel history needs swis and printKey');
+    if (parcel?.sales && !(parcel.swis && parcel.bbl))
+      errors.push('display.parcel sales needs swis and bbl');
+    if (kind !== 'dataset')
+      errors.push('display.parcel applies to datasets only');
   }
   if (display.legend !== undefined) {
     const valid =

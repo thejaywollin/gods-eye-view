@@ -80,6 +80,7 @@ import nctcogTx from './entries/nctcog-tx.json' with { type: 'json' };
 import ndStatewideImagery from './entries/nd-statewide-imagery.json' with { type: 'json' };
 import newOrleansRpcLa from './entries/new-orleans-rpc-la.json' with { type: 'json' };
 import nhStatewideImagery from './entries/nh-statewide-imagery.json' with { type: 'json' };
+import niagaraCountyParcels from './entries/niagara-county-parcels.json' with { type: 'json' };
 import njStatewideImagery from './entries/nj-statewide-imagery.json' with { type: 'json' };
 import noaaTideStations from './entries/noaa-tide-stations.json' with { type: 'json' };
 import nrwDop from './entries/nrw-dop.json' with { type: 'json' };
@@ -92,6 +93,7 @@ import nysDecRemediationSites from './entries/nys-dec-remediation-sites.json' wi
 import nysHistoricBuildings from './entries/nys-historic-buildings.json' with { type: 'json' };
 import nysHistoricCreditTracts from './entries/nys-historic-credit-tracts.json' with { type: 'json' };
 import nysHistoricDistricts from './entries/nys-historic-districts.json' with { type: 'json' };
+import nysTaxParcels from './entries/nys-tax-parcels.json' with { type: 'json' };
 import oaklandCountyMi from './entries/oakland-county-mi.json' with { type: 'json' };
 import ohStatewideImagery from './entries/oh-statewide-imagery.json' with { type: 'json' };
 import opentopomap from './entries/opentopomap.json' with { type: 'json' };
@@ -187,6 +189,7 @@ export const LIBRARY_MANIFESTS = Object.freeze([
   ndStatewideImagery,
   newOrleansRpcLa,
   nhStatewideImagery,
+  niagaraCountyParcels,
   njStatewideImagery,
   noaaTideStations,
   nrwDop,
@@ -199,6 +202,7 @@ export const LIBRARY_MANIFESTS = Object.freeze([
   nysHistoricBuildings,
   nysHistoricCreditTracts,
   nysHistoricDistricts,
+  nysTaxParcels,
   oaklandCountyMi,
   ohStatewideImagery,
   opentopomap,

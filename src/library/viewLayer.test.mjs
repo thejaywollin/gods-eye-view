@@ -403,3 +403,138 @@ test('features draw as the GeoJSON loader drew them: rhumb edges and their own s
   assert.ok(line.positions.length > 40);
   await layer.destroy(viewer);
 });
+
+test('an entry with display.edges draws each polygon ring as a clickable property line over a faint fill', async (t) => {
+  const parcels = libraryEntry('nys-tax-parcels');
+  const layer = createLibraryViewLayer(parcels, {
+    source: {
+      loadDataset: async () => ({
+        // Two condominium units on one lot share its outline.
+        features: [
+          { ...polygon, id: 'lot-1' },
+          { ...polygon, id: 'lot-1-unit-2' },
+        ],
+        truncated: false,
+      }),
+    },
+  });
+  const { viewer, draw } = fakeViewer(t, { height: 1000 });
+  await layer.init(viewer);
+  await layer.enable(viewer);
+  const live = (suffix) =>
+    [...draw.sets.values()].find(
+      (set) => !set.disposed && set.spec.id.endsWith(suffix),
+    );
+  const [fill] = live(':fills').items.values();
+  const [edge, ...more] = live(':lines').items.values();
+  assert.equal(more.length, 0);
+  assert.equal(live(':fills').items.size, 1);
+  assert.equal(fill.fill[3], 0.06);
+  assert.equal(edge.id, 'lot-1:edge:0');
+  assert.equal(edge.mode, 'draped');
+  assert.equal(edge.clampTo, 'both');
+  assert.equal(edge.widthPx, 1.5);
+  // The ring closes, and a click on the line names the same feature as
+  // a click on the fill.
+  assert.ok(edge.positions.length >= 4);
+  assert.deepEqual(edge.positions.at(0), edge.positions.at(-1));
+  assert.deepEqual(edge.meta, fill.meta);
+  await layer.destroy(viewer);
+});
+
+test('without display.edges a view-bounded polygon draws no lines', async (t) => {
+  const layer = createLibraryViewLayer(entry, {
+    source: {
+      loadDataset: async () => ({ features: [polygon], truncated: false }),
+    },
+  });
+  const { viewer, draw } = fakeViewer(t, { height: 2000 });
+  await layer.init(viewer);
+  await layer.enable(viewer);
+  const lines = [...draw.sets.values()].find(
+    (set) => !set.disposed && set.spec.id.endsWith(':lines'),
+  );
+  assert.equal(lines.items.size, 0);
+  await layer.destroy(viewer);
+});
+
+test('a click on a lot opens its Context card under its address and outlines it until the card closes', async (t) => {
+  const parcels = libraryEntry('nys-tax-parcels');
+  // The page's window carries the card's events; node has none.
+  const events = new EventTarget();
+  const saved = ['addEventListener', 'removeEventListener', 'dispatchEvent'];
+  const before = saved.map((name) => globalThis[name]);
+  for (const name of saved) globalThis[name] = events[name].bind(events);
+  t.after(() =>
+    saved.forEach((name, index) => {
+      if (before[index] === undefined) delete globalThis[name];
+      else globalThis[name] = before[index];
+    }),
+  );
+  let click = null;
+  const calls = [];
+  const services = {
+    registerEntityContext: (carrier, metadata) =>
+      calls.push(['register', metadata, carrier]),
+    selectEntityContext: (carrier) => calls.push(['select', carrier]),
+    removeEntityContextsForLayer: (layerId) => calls.push(['remove', layerId]),
+    clearSelectedEntityContextForLayer: (layerId) =>
+      calls.push(['clear', layerId]),
+  };
+  const layer = createLibraryViewLayer(parcels, {
+    services,
+    inputFor: () => ({
+      onClick: (handler) => {
+        click = handler;
+        return () => (click = null);
+      },
+    }),
+    source: {
+      loadDataset: async () => ({
+        features: [
+          {
+            ...polygon,
+            id: 'lot-1',
+            properties: {
+              PARCEL_ADDR: '30 Court St',
+              SWIS: '140200',
+              PRINT_KEY: '111.53-3-3.1',
+            },
+          },
+        ],
+        truncated: false,
+      }),
+    },
+  });
+  const { viewer, draw } = fakeViewer(t, { height: 1000 });
+  await layer.init(viewer);
+  await layer.enable(viewer);
+  const lines = [...draw.sets.values()].find(
+    (set) => !set.disposed && set.spec.id.endsWith(':lines'),
+  );
+  // Another layer's shape is not this layer's click.
+  click({ drawHit: { set: 'lib-other:view:1:lines', id: 'lot-1:edge:0' } });
+  assert.equal(calls.length, 0);
+  // A click on the lot's edge names the lot.
+  click({ drawHit: { set: lines.spec.id, id: 'lot-1:edge:0' } });
+  const register = calls.find(([kind]) => kind === 'register');
+  assert.equal(register[1].id, 'lib-nys-tax-parcels:lot-1');
+  assert.equal(register[1].label, '30 Court St');
+  assert.equal(register[1].properties.PRINT_KEY, '111.53-3-3.1');
+  assert.ok(Math.abs(register[1].latitude - 38.8905) < 0.001);
+  assert.equal(register[2].show, true);
+  assert.equal(calls.at(-1)[0], 'select');
+  const outlined = () =>
+    [...draw.sets.values()].find(
+      (set) => !set.disposed && set.spec.id === 'lib-nys-tax-parcels:selected',
+    );
+  assert.equal(outlined().items.size, 1);
+  // Closing the card lets the outline go.
+  globalThis.dispatchEvent(new CustomEvent('gev:entity-card-cleared'));
+  assert.equal(outlined(), undefined);
+  assert.ok(calls.some(([kind]) => kind === 'clear'));
+  await layer.disable(viewer);
+  assert.equal(click, null);
+  assert.equal(register[2].show, false);
+  await layer.destroy(viewer);
+});

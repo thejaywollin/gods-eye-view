@@ -99,5 +99,7 @@
   ["nys-historic-districts", "2p"],
   ["nys-historic-credit-tracts", "2q"],
   ["hud-opportunity-zones-2", "2r"],
-  ["hud-qualified-census-tracts", "2s"]
+  ["hud-qualified-census-tracts", "2s"],
+  ["nys-tax-parcels", "2t"],
+  ["niagara-county-parcels", "2u"]
 ]
