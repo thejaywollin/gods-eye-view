@@ -155,7 +155,9 @@ const parcel = computed(() => {
   const entry = libraryEntry(libraryEntryIdOf(current?.layerId));
   if (!entry?.display?.parcel) return null;
   const record = getContextStore().entities.get(String(current.identity?.id ?? ''));
-  return record?.layerId === current.layerId ? parcelOf(entry, record.properties) : null;
+  if (record?.layerId !== current.layerId) return null;
+  const lot = parcelOf(entry, record.properties);
+  return lot && { ...lot, lotRings: record.lotRings || null };
 });
 
 const gridFacts = computed(() =>

@@ -55,7 +55,8 @@
       "yearBuilt": "YR_BLT",
       "frontage": "FRONT",
       "depth": "DEPTH",
-      "history": "nys-assessment-rolls"
+      "history": "nys-assessment-rolls",
+      "context": "nys-reuse"
     }
   },
   "licence": {

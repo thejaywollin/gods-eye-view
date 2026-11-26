@@ -250,6 +250,8 @@ function parcelFieldList(value) {
 }
 /** Where a parcel's assessment history comes from, joined on SWIS + print key. */
 export const PARCEL_HISTORY_SOURCES = Object.freeze(['nys-assessment-rolls']);
+/** What else a parcel card looks up for the lot (src/library/siteContext.js). */
+export const PARCEL_CONTEXT_SETS = Object.freeze(['nys-reuse']);
 const COUNTRY_PATTERN = /^[A-Z]{2}$/;
 const COLOR_PATTERN = /^#[0-9a-f]{6}$/i;
 const ENV_PATTERN = /^[A-Z][A-Z0-9_]{2,63}$/;
@@ -619,12 +621,14 @@ function checkDisplay(entry, errors) {
       roles.every(([role, value]) =>
         role === 'history'
           ? PARCEL_HISTORY_SOURCES.includes(value)
-          : PARCEL_ROLES.includes(role) && parcelFieldList(value),
+          : role === 'context'
+            ? PARCEL_CONTEXT_SETS.includes(value)
+            : PARCEL_ROLES.includes(role) && parcelFieldList(value),
       ) &&
       parcelFieldList(parcel.address);
     if (!valid)
       errors.push(
-        `display.parcel maps ${PARCEL_ROLES.join(', ')} to a property name or up to three joined with spaces (address required), and an optional history (${PARCEL_HISTORY_SOURCES.join(', ')})`,
+        `display.parcel maps ${PARCEL_ROLES.join(', ')} to a property name or up to three joined with spaces (address required), an optional history (${PARCEL_HISTORY_SOURCES.join(', ')}) and context (${PARCEL_CONTEXT_SETS.join(', ')})`,
       );
     if (parcel?.history && !(parcel.swis && parcel.printKey))
       errors.push('display.parcel history needs swis and printKey');

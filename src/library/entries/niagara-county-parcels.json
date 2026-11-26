@@ -55,7 +55,8 @@
       "zoning": "ZoneCode",
       "saleDate": "SaleDate",
       "salePrice": "SalePrice",
-      "history": "nys-assessment-rolls"
+      "history": "nys-assessment-rolls",
+      "context": "nys-reuse"
     }
   },
   "licence": {

@@ -862,6 +862,10 @@ export function createLibraryViewLayer(
         parcelOf(entry, properties)?.address || properties.name || entry.title,
       properties,
       libraryEntryId: entry.id,
+      // A parcel card looks up what the lot sits in by its outline.
+      ...(entry.display.parcel && part.kind === 'polygon'
+        ? { lotRings: part.coordinates }
+        : {}),
       ...(at
         ? {
             latitude: Number(at.lat.toFixed(6)),

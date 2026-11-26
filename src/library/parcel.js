@@ -61,7 +61,7 @@ export function parcelOf(entry, properties) {
   if (!mapping || !properties || typeof properties !== 'object') return null;
   const parcel = {};
   for (const [role, fields] of Object.entries(mapping)) {
-    if (role === 'history') continue;
+    if (role === 'history' || role === 'context') continue;
     const parts = (Array.isArray(fields) ? fields : [fields])
       .map((field) => clean(properties[field]))
       .filter((part) => part !== null);
@@ -78,6 +78,7 @@ export function parcelOf(entry, properties) {
     parcel.owner = `${parcel.owner} ${parcel.secondOwner}`;
     parcel.secondOwner = null;
   }
+  parcel.context = mapping.context || null;
   parcel.history =
     mapping.history && parcel.swis && parcel.printKey ? mapping.history : null;
   return parcel;

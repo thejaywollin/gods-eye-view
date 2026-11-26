@@ -1,6 +1,7 @@
 <script setup>
 import { computed, onBeforeUnmount, ref, watch } from 'vue';
 import { formatNumber, t } from '../../../i18n/index.js';
+import SiteContext from './SiteContext.vue';
 import {
   loadAssessmentHistory,
   mailsElsewhere,
@@ -173,6 +174,7 @@ function change(row) {
     </table>
     <p class="parcel-details__source">{{ t('NYS assessment rolls (ORPTS), data.ny.gov') }}</p>
   </section>
+  <SiteContext v-if="parcel.context" :parcel="parcel" />
 </template>
 
 <style scoped>
