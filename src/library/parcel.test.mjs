@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { libraryEntry } from './catalog.js';
 import {
   assessmentHistoryUrl,
+  buildingFacts,
   clearAssessmentHistoryCache,
   loadAssessmentHistory,
   mailingAddressOf,
@@ -221,4 +222,73 @@ test('a roll name split across both owner fields reads as one owner', () => {
   assert.equal(parcel.secondOwner, null);
   // The street type left off is the same street.
   assert.equal(mailsElsewhere(parcel), false);
+});
+
+test('a statewide home reads its building inventory, leaving out what is not recorded', () => {
+  const parcel = parcelOf(statewide, {
+    PARCEL_ADDR: '997 Ellicott St',
+    YR_BLT: 1910,
+    SQFT_LIVING: 1159,
+    NBR_BEDROOMS: 3,
+    NBR_FULL_BATHS: 1,
+    NBR_KITCHENS: 1,
+    BLDG_STYLE: '08',
+    HEAT_TYPE_DESC: 'Hot air',
+    FUEL_TYPE_DESC: 'Unknown',
+    SEWER_DESC: 'Comm/public',
+    WATER_DESC: 'Comm/public',
+    UTILITIES_DESC: 'Gas & elec',
+  });
+  assert.deepEqual(
+    buildingFacts(parcel).map(({ field, value }) => [field, value]),
+    [
+      ['yearBuilt', 1910],
+      ['livingArea', 1159],
+      ['rooms', [3, 1]],
+      ['kitchens', 1],
+      ['buildingStyle', 'Old style'],
+      ['heating', 'Hot air'],
+      ['sewer', 'Comm/public'],
+      ['water', 'Comm/public'],
+      ['utilities', 'Gas & elec'],
+    ],
+  );
+  // Year built is the building's, not the lot's.
+  assert.equal(
+    parcelFacts(parcel).some(({ field }) => field === 'yearBuilt'),
+    false,
+  );
+});
+
+test('Niagara style and condition codes read as words; a vacant lot has no building facts', () => {
+  const parcel = parcelOf(niagara, {
+    PrclNumb: '976',
+    PrclStreet: 'River Rd',
+    SFLA: 5028,
+    Bldgstyl: '06',
+    Condition: '5',
+    Grade: 'B',
+    YrBuilt: 2005,
+  });
+  assert.deepEqual(
+    buildingFacts(parcel).map(({ field, value }) => [field, value]),
+    [
+      ['yearBuilt', 2005],
+      ['livingArea', 5028],
+      ['buildingStyle', 'Contemporary'],
+      ['condition', 'Excellent'],
+      ['grade', 'B'],
+    ],
+  );
+  assert.deepEqual(
+    buildingFacts(
+      parcelOf(niagara, {
+        PrclStreet: 'River Rd',
+        SFLA: 0,
+        Bldgstyl: ' ',
+        Grade: ' ',
+      }),
+    ),
+    [],
+  );
 });

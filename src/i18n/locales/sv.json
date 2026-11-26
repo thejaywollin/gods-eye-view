@@ -4639,5 +4639,45 @@
   "and {count} more": {
     "one": "och {count} till",
     "other": "och {count} till"
+  },
+  "Ranch": "Enplanshus",
+  "Raised ranch": "Upphöjt enplanshus",
+  "Split level": "Souterränghus",
+  "Cape Cod": "Cape Cod-hus",
+  "Colonial": "Kolonialstil",
+  "Contemporary": "Modern",
+  "Mansion": "Herrgård",
+  "Old style": "Äldre stil",
+  "Cottage": "Stuga",
+  "Row": "Radhus",
+  "Log home": "Timmerhus",
+  "Duplex": "Parhus",
+  "Bungalow": "Bungalow",
+  "Other style": "Annan stil",
+  "Townhouse": "Stadsradhus",
+  "A-frame": "A-stuga",
+  "Manufactured housing": "Monteringshus",
+  "Poor": "Dålig",
+  "Fair": "Godtagbar",
+  "Good": "Bra",
+  "Excellent": "Utmärkt",
+  "Living area": "Boyta",
+  "Bedrooms · full baths": "Sovrum · hela badrum",
+  "Kitchens": "Kök",
+  "Condition": "Skick",
+  "Grade": "Kvalitetsklass",
+  "Heating": "Uppvärmning",
+  "Sewer": "Avlopp",
+  "Water": "Vatten",
+  "{n} sq ft": "{n} kvadratfot",
+  "Building": "Byggnad",
+  "From the assessment roll’s inventory, kept mainly for homes; commercial buildings often have none.": "Från taxeringslängdens inventering, förs mest för bostäder; kommersiella byggnader saknar den ofta.",
+  "{count} bedrooms": {
+    "one": "{count} sovrum",
+    "other": "{count} sovrum"
+  },
+  "{count} full baths": {
+    "one": "{count} helt badrum",
+    "other": "{count} hela badrum"
   }
 }

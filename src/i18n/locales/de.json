@@ -4639,5 +4639,45 @@
   "and {count} more": {
     "one": "und {count} weiteres",
     "other": "und {count} weitere"
+  },
+  "Ranch": "Bungalow (Ranch)",
+  "Raised ranch": "Ranch mit Hochparterre",
+  "Split level": "Split-Level",
+  "Cape Cod": "Cape-Cod-Haus",
+  "Colonial": "Kolonialstil",
+  "Contemporary": "Modern",
+  "Mansion": "Villa",
+  "Old style": "Altbau",
+  "Cottage": "Cottage",
+  "Row": "Reihenhaus",
+  "Log home": "Blockhaus",
+  "Duplex": "Doppelhaus",
+  "Bungalow": "Bungalow",
+  "Other style": "Anderer Stil",
+  "Townhouse": "Stadthaus",
+  "A-frame": "Finnhütte",
+  "Manufactured housing": "Fertighaus",
+  "Poor": "Schlecht",
+  "Fair": "Mäßig",
+  "Good": "Gut",
+  "Excellent": "Ausgezeichnet",
+  "Living area": "Wohnfläche",
+  "Bedrooms · full baths": "Schlafzimmer · Vollbäder",
+  "Kitchens": "Küchen",
+  "Condition": "Zustand",
+  "Grade": "Bauqualität",
+  "Heating": "Heizung",
+  "Sewer": "Abwasser",
+  "Water": "Wasser",
+  "{n} sq ft": "{n} Quadratfuß",
+  "Building": "Gebäude",
+  "From the assessment roll’s inventory, kept mainly for homes; commercial buildings often have none.": "Aus dem Inventar der Bewertungsrolle, vor allem für Wohnhäuser geführt; bei Gewerbebauten fehlt es oft.",
+  "{count} bedrooms": {
+    "one": "{count} Schlafzimmer",
+    "other": "{count} Schlafzimmer"
+  },
+  "{count} full baths": {
+    "one": "{count} Vollbad",
+    "other": "{count} Vollbäder"
   }
 }

@@ -1,8 +1,9 @@
 <script setup>
 import { computed, onBeforeUnmount, ref, watch } from 'vue';
-import { formatNumber, t } from '../../../i18n/index.js';
+import { formatNumber, t, tn } from '../../../i18n/index.js';
 import SiteContext from './SiteContext.vue';
 import {
+  buildingFacts,
   loadAssessmentHistory,
   mailsElsewhere,
   parcelFacts,
@@ -94,6 +95,19 @@ function shown(fact) {
       });
     case 'year':
       return String(fact.value);
+    case 'sqft':
+      return t('{n} sq ft', { n: formatNumber(fact.value) });
+    case 'number':
+      return formatNumber(fact.value);
+    case 'words':
+      return t(fact.value);
+    case 'rooms': {
+      const [beds, baths] = fact.value;
+      return [
+        beds === null ? '—' : tn(beds, '{count} bedroom', '{count} bedrooms', { count: formatNumber(beds) }),
+        baths === null ? '—' : tn(baths, '{count} full bath', '{count} full baths', { count: formatNumber(baths) }),
+      ].join(' · ');
+    }
     default:
       return String(fact.value);
   }
@@ -108,6 +122,8 @@ const WIDE = new Set([
   'propertyClass',
 ]);
 const facts = computed(() => parcelFacts(props.parcel, history.value));
+/** The building, from the roll's residential inventory. */
+const building = computed(() => buildingFacts(props.parcel));
 /** Newest roll first. */
 const rows = computed(() => [...history.value].reverse());
 
@@ -147,6 +163,16 @@ function change(row) {
       </div>
     </dl>
     <p v-if="elsewhere" class="parcel-details__note">{{ t('The tax bill goes to another address: a landlord, a company office or an owner who lives elsewhere.') }}</p>
+  </section>
+  <section v-if="building.length" class="entity-card__section parcel-details" data-parcel-building>
+    <h4>{{ t('Building') }}</h4>
+    <dl class="entity-card__facts">
+      <div v-for="fact in building" :key="fact.field" class="entity-card__fact" :class="{ 'parcel-details__wide': fact.field === 'rooms' || fact.field === 'heating' }">
+        <dt>{{ t(fact.label) }}</dt>
+        <dd :title="shown(fact)">{{ shown(fact) }}</dd>
+      </div>
+    </dl>
+    <p class="parcel-details__note">{{ t('From the assessment roll’s inventory, kept mainly for homes; commercial buildings often have none.') }}</p>
   </section>
   <OwnerRecord v-if="lookup" :name="lookup" @lookup="(name) => (lookup = name)" />
   <section v-if="parcel.history" class="entity-card__section parcel-details" data-parcel-history>

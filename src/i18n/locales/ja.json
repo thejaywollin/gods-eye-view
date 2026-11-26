@@ -4526,5 +4526,43 @@
   },
   "and {count} more": {
     "other": "ほか {count} 件"
+  },
+  "Ranch": "平屋",
+  "Raised ranch": "高床式平屋",
+  "Split level": "スキップフロア",
+  "Cape Cod": "ケープコッド様式",
+  "Colonial": "コロニアル様式",
+  "Contemporary": "コンテンポラリー",
+  "Mansion": "邸宅",
+  "Old style": "旧様式",
+  "Cottage": "コテージ",
+  "Row": "長屋",
+  "Log home": "ログハウス",
+  "Duplex": "二世帯住宅",
+  "Bungalow": "バンガロー",
+  "Other style": "その他の様式",
+  "Townhouse": "タウンハウス",
+  "A-frame": "A フレーム",
+  "Manufactured housing": "プレハブ住宅",
+  "Poor": "不良",
+  "Fair": "やや不良",
+  "Good": "良好",
+  "Excellent": "優良",
+  "Living area": "居住面積",
+  "Bedrooms · full baths": "寝室 · フルバス",
+  "Kitchens": "キッチン数",
+  "Condition": "状態",
+  "Grade": "品質等級",
+  "Heating": "暖房",
+  "Sewer": "下水",
+  "Water": "上水",
+  "{n} sq ft": "{n} 平方フィート",
+  "Building": "建物",
+  "From the assessment roll’s inventory, kept mainly for homes; commercial buildings often have none.": "評価台帳の調査記録より。主に住宅について記録され、商業建物にはないことが多いです。",
+  "{count} bedrooms": {
+    "other": "寝室 {count}"
+  },
+  "{count} full baths": {
+    "other": "フルバス {count}"
   }
 }

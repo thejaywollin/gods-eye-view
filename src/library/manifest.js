@@ -238,6 +238,19 @@ export const PARCEL_ROLES = Object.freeze([
   'zoning',
   'saleDate',
   'salePrice',
+  // The building, from the roll's residential inventory.
+  'livingArea',
+  'bedrooms',
+  'fullBaths',
+  'kitchens',
+  'buildingStyle',
+  'condition',
+  'grade',
+  'heating',
+  'fuel',
+  'sewer',
+  'water',
+  'utilities',
 ]);
 /** A parcel role's value: one property name, or 1–3 joined with spaces. */
 function parcelFieldList(value) {

@@ -15,7 +15,7 @@
     "format": "arcgis",
     "url": "https://gis.niagaracounty.gov/server/rest/services/PublicViewer/Public_Viewer/FeatureServer/4",
     "query": {
-      "outFields": "PrclNumb,PrclStreet,SwisCode,PrintKey,OwnrName,PropClsite,PropertyClassDescription,LandAssess,TotAssess,FullMktVal,ACRES,YrBuilt,Frontage,Depth,ZoneCode,SaleDate,SalePrice,own_street_address,own_city_state_zip"
+      "outFields": "PrclNumb,PrclStreet,SwisCode,PrintKey,OwnrName,PropClsite,PropertyClassDescription,LandAssess,TotAssess,FullMktVal,ACRES,YrBuilt,Frontage,Depth,ZoneCode,SaleDate,SalePrice,own_street_address,own_city_state_zip,SFLA,Bldgstyl,Condition,Grade"
     },
     "fetch": "proxied",
     "view": {
@@ -55,6 +55,10 @@
       "zoning": "ZoneCode",
       "saleDate": "SaleDate",
       "salePrice": "SalePrice",
+      "livingArea": "SFLA",
+      "buildingStyle": "Bldgstyl",
+      "condition": "Condition",
+      "grade": "Grade",
       "history": "nys-assessment-rolls",
       "context": "nys-reuse"
     }

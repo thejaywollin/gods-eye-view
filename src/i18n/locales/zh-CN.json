@@ -4526,5 +4526,43 @@
   },
   "and {count} more": {
     "other": "另有 {count} 项"
+  },
+  "Ranch": "单层平房",
+  "Raised ranch": "抬高式单层平房",
+  "Split level": "错层",
+  "Cape Cod": "科德角式",
+  "Colonial": "殖民地式",
+  "Contemporary": "现代式",
+  "Mansion": "豪宅",
+  "Old style": "老式",
+  "Cottage": "小屋",
+  "Row": "联排房",
+  "Log home": "原木屋",
+  "Duplex": "双拼住宅",
+  "Bungalow": "平房",
+  "Other style": "其他样式",
+  "Townhouse": "城市联排别墅",
+  "A-frame": "A 字形住宅",
+  "Manufactured housing": "预制住宅",
+  "Poor": "差",
+  "Fair": "一般",
+  "Good": "良好",
+  "Excellent": "优秀",
+  "Living area": "居住面积",
+  "Bedrooms · full baths": "卧室 · 完整卫浴",
+  "Kitchens": "厨房数",
+  "Condition": "状况",
+  "Grade": "质量等级",
+  "Heating": "供暖",
+  "Sewer": "污水",
+  "Water": "供水",
+  "{n} sq ft": "{n} 平方英尺",
+  "Building": "建筑",
+  "From the assessment roll’s inventory, kept mainly for homes; commercial buildings often have none.": "来自评估名册的房产清查，主要针对住宅；商业建筑通常没有。",
+  "{count} bedrooms": {
+    "other": "{count} 间卧室"
+  },
+  "{count} full baths": {
+    "other": "{count} 间完整卫浴"
   }
 }

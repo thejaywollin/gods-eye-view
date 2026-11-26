@@ -16,6 +16,10 @@ const NYS_ROLLS_URL = 'https://data.ny.gov/resource/7vem-aaz7.json';
 /** Roles whose 0 means "not recorded", not a value of zero. */
 const ZERO_UNKNOWN = new Set([
   'yearBuilt',
+  'livingArea',
+  'bedrooms',
+  'fullBaths',
+  'kitchens',
   'frontage',
   'depth',
   'salePrice',
@@ -30,7 +34,45 @@ const NUMERIC = new Set([
   'frontage',
   'depth',
   'salePrice',
+  'livingArea',
+  'bedrooms',
+  'fullBaths',
+  'kitchens',
 ]);
+/**
+ * Residential building style, as the state's RPS codes it (the statewide
+ * layer's BLDG_STYLE / BLDG_STYLE_DESC pairs). A source that gives the
+ * code alone (Niagara County) reads through this.
+ */
+const BUILDING_STYLES = Object.freeze({
+  '01': msg('Ranch'),
+  '02': msg('Raised ranch'),
+  '03': msg('Split level'),
+  '04': msg('Cape Cod'),
+  '05': msg('Colonial'),
+  '06': msg('Contemporary'),
+  '07': msg('Mansion'),
+  '08': msg('Old style'),
+  '09': msg('Cottage'),
+  10: msg('Row'),
+  11: msg('Log home'),
+  12: msg('Duplex'),
+  13: msg('Bungalow'),
+  14: msg('Other style'),
+  15: msg('Townhouse'),
+  16: msg('A-frame'),
+  17: msg('Manufactured housing'),
+});
+/** RPS overall condition, 1–5 (ORPTS residential property record card). */
+const CONDITIONS = Object.freeze({
+  1: msg('Poor'),
+  2: msg('Fair'),
+  3: msg('Normal'),
+  4: msg('Good'),
+  5: msg('Excellent'),
+});
+/** Descriptions that say nothing. */
+const UNRECORDED = /^(unknown|none|n\/a)$/i;
 /** A drop in assessed value this large, year on year, is flagged. */
 export const ASSESSMENT_DROP_SHARE = 0.15;
 const HISTORY_CACHE_LIMIT = 50;
@@ -78,6 +120,22 @@ export function parcelOf(entry, properties) {
     parcel.owner = `${parcel.owner} ${parcel.secondOwner}`;
     parcel.secondOwner = null;
   }
+  // Coded inventory (Niagara's style and condition) reads as words, and a
+  // description that only says "unknown" is not recorded.
+  if (Object.hasOwn(BUILDING_STYLES, String(parcel.buildingStyle ?? '')))
+    parcel.buildingStyle = BUILDING_STYLES[parcel.buildingStyle];
+  if (Object.hasOwn(CONDITIONS, String(parcel.condition ?? '')))
+    parcel.condition = CONDITIONS[parcel.condition];
+  for (const role of [
+    'heating',
+    'fuel',
+    'sewer',
+    'water',
+    'utilities',
+    'grade',
+  ])
+    if (typeof parcel[role] === 'string' && UNRECORDED.test(parcel[role]))
+      parcel[role] = null;
   parcel.context = mapping.context || null;
   parcel.history =
     mapping.history && parcel.swis && parcel.printKey ? mapping.history : null;
@@ -314,10 +372,50 @@ export function parcelFacts(parcel, history = []) {
       parcel.frontage && parcel.depth ? [parcel.frontage, parcel.depth] : null,
       'feet',
     ],
-    ['yearBuilt', msg('Year built'), parcel.yearBuilt, 'year'],
     ['zoning', msg('Zoning'), parcel.zoning, 'text'],
     ['saleDate', msg('Last sale'), parcel.saleDate, 'text'],
     ['salePrice', msg('Sale price'), parcel.salePrice, 'money'],
+  ];
+  return facts
+    .filter(
+      ([, , value]) => value !== null && value !== undefined && value !== '',
+    )
+    .map(([field, label, value, format]) => ({ field, label, value, format }));
+}
+
+/**
+ * The building's facts, from the roll's residential inventory, in card
+ * order; what is not recorded is left out. `format` as in parcelFacts, plus
+ * `sqft`, `rooms` (`[bedrooms, full baths]`) and `words` (a `msg()` style or
+ * condition the UI translates).
+ * @param {ReturnType<typeof parcelOf>} parcel
+ * @returns {Array<{ field: string, label: string, value: unknown, format: string }>}
+ */
+export function buildingFacts(parcel) {
+  if (!parcel) return [];
+  const rooms =
+    parcel.bedrooms !== null && parcel.bedrooms !== undefined
+      ? [parcel.bedrooms, parcel.fullBaths ?? null]
+      : parcel.fullBaths
+        ? [null, parcel.fullBaths]
+        : null;
+  const facts = [
+    ['yearBuilt', msg('Year built'), parcel.yearBuilt, 'year'],
+    ['livingArea', msg('Living area'), parcel.livingArea, 'sqft'],
+    ['rooms', msg('Bedrooms · full baths'), rooms, 'rooms'],
+    ['kitchens', msg('Kitchens'), parcel.kitchens, 'number'],
+    ['buildingStyle', msg('Style'), parcel.buildingStyle, 'words'],
+    ['condition', msg('Condition'), parcel.condition, 'words'],
+    ['grade', msg('Grade'), parcel.grade, 'text'],
+    [
+      'heating',
+      msg('Heating'),
+      [parcel.heating, parcel.fuel].filter(Boolean).join(' · ') || null,
+      'text',
+    ],
+    ['sewer', msg('Sewer'), parcel.sewer, 'text'],
+    ['water', msg('Water'), parcel.water, 'text'],
+    ['utilities', msg('Utilities'), parcel.utilities, 'text'],
   ];
   return facts
     .filter(
