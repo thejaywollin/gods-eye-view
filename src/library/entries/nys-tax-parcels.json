@@ -23,9 +23,9 @@
       "sample": [-78.88, 42.88, -78.87, 42.89]
     },
     "cacheSeconds": 86400,
-    "maxBytes": 16777216,
-    "maxFeatures": 5000,
-    "maxPages": 5
+    "maxBytes": 33554432,
+    "maxFeatures": 20000,
+    "maxPages": 10
   },
   "display": {
     "color": "#ffd166",
