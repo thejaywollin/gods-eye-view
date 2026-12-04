@@ -289,6 +289,32 @@ Clicking the card opens the Wikipedia article (else the Wikidata item), the
 wreck's own web page when EMODnet lists one, else EMODnet's portal. Voice does
 not toggle this layer yet (prompt budget, as for the airspace layer).
 
+## Aircraft Anomalies — emergency squawks and loiters
+
+**Aircraft Anomalies** (`aircraft-anomalies`, share-link token `03`) is off by
+default in the Events group. It has no feed of its own: every 10 s it reads
+the records Live Flights and Military already hold (`getAnalystRecords`), so
+it covers the area those layers have loaded, and it turns Live Flights on when
+neither aircraft layer is. Each aircraft keeps up to 45 minutes of reports in
+memory while the layer is on; nothing is stored or sent.
+
+`src/layers/aircraftAnomalies/detect.js` holds the pure detectors.
+Emergencies come from the squawk (7500, 7600, 7700) or the ADS-B emergency
+status, each kind with its own coloured tag above the aircraft and an optional
+toast (the **Alerts** chip) when one first appears. A loiter is the shortest
+trailing run of reports whose heading turns one way by at least 450° within
+75 km of its centre (30-minute window, breaks at 5-minute gaps); its principal
+axes call it an **orbit** or a **racetrack**, and the path is drawn. A compact
+pattern (long axis ≤ 40 km, one lap every 2.5–12 min, above 600 m) within
+60 km of the flight's adsbdb route airports or a bundled busy airport is a
+**holding pattern**, drawn dashed and grey; the **Holds** chip hides them.
+Zig-zag survey grids cancel out and are not reported; circles tighter than
+the feeds' 15–30 s reports can resolve are missed.
+
+Clicking a tag or path opens a card with callsign and hex, the anomaly, since
+when, and lap details; clicking the card selects and follows the aircraft in
+its own layer (`trackById`). Voice is off for this layer for now.
+
 ## Wildlife Sightings — iNaturalist and Acartia
 
 **Wildlife Sightings** (`wildlife-sightings`, share-link token `9`) is off by

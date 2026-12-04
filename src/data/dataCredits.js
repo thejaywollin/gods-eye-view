@@ -129,6 +129,13 @@ export const DATA_CREDITS = [
       '(ODbL 1.0)',
   },
   {
+    key: 'aircraft-anomalies',
+    html:
+      'Aircraft anomalies: derived in the browser from the Live Flights and Military aircraft above ' +
+      '(<a href="https://opensky-network.org" target="_blank" rel="noopener">OpenSky Network</a>, ' +
+      '<a href="https://adsb.lol" target="_blank" rel="noopener">adsb.lol</a>, ODbL 1.0); a broadcast squawk is not a confirmed incident',
+  },
+  {
     key: 'adsbdb',
     html:
       'Aircraft type, registration &amp; flight routes: ' +

@@ -27,6 +27,7 @@ import { createApplicationLaunches } from './layers/rocketLaunches.js';
 import { createApplicationAlpr } from './layers/alprCameras.js';
 import { createApplicationLocalAdsb } from './layers/localAdsb.js';
 import { createApplicationAwareness } from './layers/militaryAwareness.js';
+import { createApplicationAircraftAnomalies } from './layers/aircraftAnomalies.js';
 import { createApplicationFirms } from './layers/firms.js';
 import { createApplicationEarthquakes } from './layers/earthquakes.js';
 import { createApplicationAirQuality } from './layers/airQuality.js';
@@ -201,6 +202,7 @@ export function createApplicationCatalog({
           vessels,
           installations,
         }),
+        createApplicationAircraftAnomalies({ flights, military }),
         createWindLayer({ feed: sources.wind, clock: weatherClock }),
         createWeatherLayer({
           feed: sources.weather,

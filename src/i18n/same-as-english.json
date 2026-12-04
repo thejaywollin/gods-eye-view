@@ -299,7 +299,8 @@
     "ON AIR",
     "Stream",
     "{seconds} s",
-    "Mode"
+    "Mode",
+    "{hours} h {minutes} min"
   ],
   "es": [
     "1 min/s",
@@ -495,7 +496,8 @@
     "3D",
     "KT",
     "Manual",
-    "{seconds} s"
+    "{seconds} s",
+    "{hours} h {minutes} min"
   ],
   "fr": [
     "1 min/s",
@@ -753,7 +755,9 @@
     "{n} mm",
     "3D",
     "KT",
-    "{seconds} s"
+    "{seconds} s",
+    "{hours} h {minutes} min",
+    "Altitude {feet} ft"
   ],
   "it": [
     "1 min/s",
@@ -987,7 +991,8 @@
     "{n} mm",
     "3D",
     "KT",
-    "{seconds} s"
+    "{seconds} s",
+    "{hours} h {minutes} min"
   ],
   "ja": [
     "1090 MHz",
@@ -1267,7 +1272,9 @@
     "3D",
     "KT",
     "Manual",
-    "{seconds} s"
+    "{seconds} s",
+    "{hours} h {minutes} min",
+    "Altitude {feet} ft"
   ],
   "ru": [
     "1900–1945",
@@ -1505,7 +1512,8 @@
     "{n} mm",
     "3D",
     "KT",
-    "{seconds} s"
+    "{seconds} s",
+    "{hours} h {minutes} min"
   ],
   "uk": [
     "1900–1945",
