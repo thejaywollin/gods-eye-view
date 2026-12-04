@@ -3385,6 +3385,7 @@
   "{region}, {country}": "{region}, {country}",
   "via {source}": "vía {source}",
   "Local in the News layer: the day’s news from the outlets of the country in view": "Local en la capa de noticias: las noticias del día de los medios del país a la vista",
+  "Reddit posts with photos or video about a news event, beside Bluesky’s": "Publicaciones de Reddit con fotos o vídeo sobre un suceso de actualidad, junto a las de Bluesky",
   "{provider} refused its key": "{provider} rechazó su clave",
   "Check {envVars} in Provider Settings": "Revisa {envVars} en Ajustes de proveedores",
   "{provider} key required": "Se necesita una clave de {provider}",

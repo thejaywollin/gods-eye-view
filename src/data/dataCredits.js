@@ -694,6 +694,15 @@ export const DATA_CREDITS = [
       '<a href="https://www.submarinecablemap.com" target="_blank" rel="noopener">submarinecablemap.com</a> ' +
       '(CC BY-NC-SA 3.0 — NonCommercial)',
   },
+  {
+    key: 'eyewitness-social',
+    html:
+      'Eyewitness, social posts: public posts from ' +
+      '<a href="https://bsky.app/" target="_blank" rel="noopener">Bluesky</a> and, with a Reddit app key, ' +
+      '<a href="https://www.reddit.com/" target="_blank" rel="noopener">Reddit</a>; ' +
+      'each post is its author’s, named and linked on its card. Found by keywords from the ' +
+      'news report, so a post may be about something else; its place is the report’s, not the post’s.',
+  },
 ];
 
 /**
