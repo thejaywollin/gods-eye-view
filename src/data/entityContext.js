@@ -112,6 +112,7 @@ const KINDS = Object.freeze({
   },
   fossils: { kind: msg('fossil site'), icon: 'location_on' },
   'internet-outages': { kind: msg('Internet outage'), icon: 'public' },
+  'aircraft-anomalies': { kind: msg('aircraft anomaly'), icon: 'warning' },
 });
 
 /** Fields a record may name itself by, best first. */

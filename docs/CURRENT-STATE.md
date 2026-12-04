@@ -348,7 +348,7 @@ global topographic raster (OpenStreetMap and SRTM; style CC BY-SA 3.0).
 ## Internet Outages — IODA
 
 The Events group includes **Internet Outages** (`internet-outages`, share-link
-token `03`), off by default. `/api/internet-outages/events` asks IODA
+token `08`), off by default. `/api/internet-outages/events` asks IODA
 (Georgia Tech Internet Intelligence Lab, `api.ioda.inetintel.cc.gatech.edu/v2`,
 keyless) for the outage events of the last 24 hours, once for countries and
 once for regions (`/outages/events?entityType=…&format=ioda`; IODA reaches
@@ -375,6 +375,31 @@ start, duration and the signals that dropped; activating it opens the IODA
 dashboard for that country or region over the outage. `getAnalystRecords`
 gives Context each outage by name with its times, severity, score, signals
 and dashboard link. Voice control does not name the layer yet.
+## Aircraft Anomalies — emergency squawks and loiters
+
+**Aircraft Anomalies** (`aircraft-anomalies`, share-link token `0a`) is off by
+default in the Events group. It has no feed of its own: every 10 s it reads
+the records Live Flights and Military already hold (`getAnalystRecords`), so
+it covers the area those layers have loaded, and it turns Live Flights on when
+neither aircraft layer is. Each aircraft keeps up to 45 minutes of reports in
+memory while the layer is on; nothing is stored or sent.
+
+`src/layers/aircraftAnomalies/detect.js` holds the pure detectors.
+Emergencies come from the squawk (7500, 7600, 7700) or the ADS-B emergency
+status, each kind with its own coloured tag above the aircraft and an optional
+toast (the **Alerts** chip) when one first appears. A loiter is the shortest
+trailing run of reports whose heading turns one way by at least 450° within
+75 km of its centre (30-minute window, breaks at 5-minute gaps); its principal
+axes call it an **orbit** or a **racetrack**, and the path is drawn. A compact
+pattern (long axis ≤ 40 km, one lap every 2.5–12 min, above 600 m) within
+60 km of the flight's adsbdb route airports or a bundled busy airport is a
+**holding pattern**, drawn dashed and grey; the **Holds** chip hides them.
+Zig-zag survey grids cancel out and are not reported; circles tighter than
+the feeds' 15–30 s reports can resolve are missed.
+
+Clicking a tag or path opens a card with callsign and hex, the anomaly, since
+when, and lap details; clicking the card selects and follows the aircraft in
+its own layer (`trackById`). Voice is off for this layer for now.
 
 ## Wildlife Sightings — iNaturalist and Acartia
 
@@ -499,7 +524,7 @@ See the live-layers table below.
 ## FAA TFRs — FAA Temporary Flight Restrictions
 
 The Infrastructure group also includes **FAA TFRs** (`faa-tfr`, share-link
-token `03`), off by default, beside the airspace layer. `/api/faa-tfr` reads
+token `09`), off by default, beside the airspace layer. `/api/faa-tfr` reads
 the FAA TFR list (`tfr.faa.gov/tfrapi/getTfrList`) and each TFR's XNOTAM
 document (`tfr.faa.gov/download/detail_<n>_<nnnn>.xml`), because neither
 sends CORS headers. Each area of a TFR keeps its own floor and ceiling

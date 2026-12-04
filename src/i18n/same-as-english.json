@@ -308,7 +308,8 @@
     "Kp {kp}",
     "Radiosonde {serial}",
     "Cottage",
-    "Bungalow"
+    "Bungalow",
+    "{hours} h {minutes} min"
   ],
   "es": [
     "1 min/s",
@@ -512,7 +513,8 @@
     "Manual",
     "{seconds} s",
     "Kp {kp}",
-    "Colonial"
+    "Colonial",
+    "{hours} h {minutes} min"
   ],
   "fr": [
     "1 min/s",
@@ -783,7 +785,9 @@
     "radiosonde",
     "{count} occurrences",
     "Colonial",
-    "Bungalow"
+    "Bungalow",
+    "{hours} h {minutes} min",
+    "Altitude {feet} ft"
   ],
   "it": [
     "1 min/s",
@@ -1027,7 +1031,8 @@
     "Kp {kp}",
     "Neogene",
     "Paleogene",
-    "Bungalow"
+    "Bungalow",
+    "{hours} h {minutes} min"
   ],
   "ja": [
     "1090 MHz",
@@ -1319,7 +1324,9 @@
     "{seconds} s",
     "Kp {kp}",
     "Altitude {km} km",
-    "Colonial"
+    "Colonial",
+    "{hours} h {minutes} min",
+    "Altitude {feet} ft"
   ],
   "ru": [
     "1900–1945",
@@ -1568,7 +1575,8 @@
     "KT",
     "{seconds} s",
     "Kp {kp}",
-    "Bungalow"
+    "Bungalow",
+    "{hours} h {minutes} min"
   ],
   "uk": [
     "1900–1945",

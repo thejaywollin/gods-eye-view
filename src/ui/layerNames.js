@@ -41,6 +41,7 @@ export const LAYER_NAME_KEYS = Object.freeze({
   'wildlife-sightings': msg('Wildlife Sightings'),
   fossils: msg('Fossils'),
   stratigraphy: msg('Stratigraphy'),
+  'aircraft-anomalies': msg('Aircraft Anomalies'),
   's2-ghostmaps': msg('S2 GhostMaps'),
   news: msg('News'),
   shipwrecks: msg('Shipwrecks'),

@@ -78,6 +78,7 @@ const PANEL_GROUPS = [
   {
     label: msg('Events'),
     ids: [
+      'aircraft-anomalies',
       'rocket-launches',
       'earthquakes',
       'local-firms',
