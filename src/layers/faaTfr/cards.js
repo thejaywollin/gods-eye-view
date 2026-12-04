@@ -59,6 +59,16 @@ function altitudeLine(area) {
 }
 
 const MAX_AREA_LINES = 3;
+/** Cards draw each detail on one line: the NOTAM's opening is cut to fit. */
+const MAX_EXCERPT_LINE = 120;
+
+/** `text` cut at a word to at most `max` characters, with an ellipsis. */
+export function faaTfrCardLine(text, max = MAX_EXCERPT_LINE) {
+  if (text.length <= max) return text;
+  const cut = text.slice(0, max - 1);
+  const space = cut.lastIndexOf(' ');
+  return `${(space > max / 2 ? cut.slice(0, space) : cut).replace(/[\s.,;:]+$/, '')}…`;
+}
 
 /**
  * Build the overlay-host entry for one selected TFR. The caller supplies
@@ -81,7 +91,7 @@ export function buildFaaTfrCard(row, now) {
   details.push(...areas);
   const regulation = tfrRegulation(row.cfr);
   if (regulation) details.push(t(regulation));
-  if (row.excerpt) details.push(row.excerpt);
+  if (row.excerpt) details.push(faaTfrCardLine(row.excerpt));
   details.push(t('Informational only · not for flight planning'));
   return {
     id: `faa-tfr-card:${row.stableId}`,

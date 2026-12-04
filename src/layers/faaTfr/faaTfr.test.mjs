@@ -177,7 +177,9 @@ test('the card names the TFR, its times, limits, regulation and use', () => {
   assert.equal(card.details[2], 'Area A: SFC to 2,000 ft AGL');
   assert.equal(card.details[3], 'Area B: 9,000 ft MSL to FL180');
   assert.equal(card.details[4], 'Special security instructions (14 CFR 99.7)');
-  assert.equal(card.details[5], ROW.excerpt);
+  assert.ok(card.details[5].length <= 120);
+  assert.ok(card.details[5].endsWith('…'));
+  assert.ok(ROW.excerpt.startsWith(card.details[5].slice(0, -1)));
   assert.match(card.details.at(-1), /not for flight planning/);
   const upcoming = buildFaaTfrCard(ROW, BEFORE);
   assert.match(upcoming.details[1], /^Starts Dec 4, 20:00 UTC · ends/);
