@@ -98,6 +98,7 @@ const KINDS = Object.freeze({
     headline: ['lowerAltitude', 'upperAltitude'],
   },
   'wildlife-sightings': { kind: msg('sighting'), icon: 'pets' },
+  'internet-outages': { kind: msg('Internet outage'), icon: 'public' },
 });
 
 /** Fields a record may name itself by, best first. */

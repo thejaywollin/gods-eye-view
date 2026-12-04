@@ -646,6 +646,13 @@ export const DATA_CREDITS = [
       ' · Shipwrecks (worldwide): <a href="https://www.wikidata.org/" target="_blank" rel="noopener">Wikidata</a> (CC0)',
   },
   {
+    key: 'internet-outages',
+    html:
+      'Internet outages: <a href="https://ioda.inetintel.cc.gatech.edu/" target="_blank" rel="noopener">IODA</a> (Internet Outage Detection and Analysis), ' +
+      'Georgia Tech Internet Intelligence Lab. Data &copy; Georgia Tech Research Corporation. ' +
+      'Outlines: <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a> (public domain)',
+  },
+  {
     key: 'drivebc-cctv',
     html:
       'CCTV cameras &amp; frames (British Columbia): ' +
