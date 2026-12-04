@@ -486,6 +486,8 @@ export const VOICE_OFF_LAYERS = Object.freeze({
   radiosondes: 'weather balloon tracker; no room in the prompt budget',
   fossils: 'paleontology archive; no room in the prompt budget',
   stratigraphy: 'click-to-probe geology tool; no room in the prompt budget',
+  'internet-outages':
+    'country and regional connectivity outages; no room in the prompt budget',
   news: 'browsed in the News panel; voice tools are a later step',
   'wildlife-sightings':
     'community observation layer; no room in the prompt budget',

@@ -203,8 +203,8 @@ function encode(state) {
 
 test('production registry is exact, canonical, and rejects incomplete contracts', async () => {
   assert.equal(validateLayerStateRegistry(), true);
-  assert.equal(REGISTERED_LAYER_IDS.length, 44);
-  assert.equal(new Set(REGISTERED_LAYER_IDS).size, 44);
+  assert.equal(REGISTERED_LAYER_IDS.length, 45);
+  assert.equal(new Set(REGISTERED_LAYER_IDS).size, 45);
   assert.ok(REGISTERED_LAYER_IDS.includes('transit'));
   assert.deepEqual(REGISTERED_LAYER_IDS, [...REGISTERED_LAYER_IDS].sort());
   assert.deepEqual(LEGACY_LAYER_STATE_TOKENS, {
@@ -245,8 +245,8 @@ test('production registry is exact, canonical, and rejects incomplete contracts'
   }
   // News holds 00, Shipwrecks 01, Rail 02, Aurora 03, Fireballs 04, Weather
   // Balloons 05, Fossils 06 and Stratigraphy 07, the first pairs: the next
-  // token is 08.
-  assert.equal(nextLayerStateToken(), '08');
+  // token is 09.
+  assert.equal(nextLayerStateToken(), '09');
   // The allocation rules below read the ledger before any of them took a pair.
   const beforeNews = { ...LAYER_STATE_TOKEN_RESERVATIONS };
   delete beforeNews.news;
@@ -257,6 +257,7 @@ test('production registry is exact, canonical, and rejects incomplete contracts'
   delete beforeNews.radiosondes;
   delete beforeNews.fossils;
   delete beforeNews.stratigraphy;
+  delete beforeNews['internet-outages'];
   assert.equal(nextLayerStateToken(beforeNews), '00');
   assert.equal(
     nextLayerStateToken({

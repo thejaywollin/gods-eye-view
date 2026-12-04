@@ -41,6 +41,7 @@ import {
   createApplicationFossils,
   createApplicationStratigraphy,
 } from './layers/geology.js';
+import { createApplicationInternetOutages } from './layers/internetOutages.js';
 import { createApplicationDroneAirspace } from './layers/droneAirspace.js';
 import { createApplicationNews } from './layers/news.js';
 import { createApplicationWildlifeSightings } from './layers/wildlifeSightings.js';
@@ -167,6 +168,9 @@ export function createApplicationCatalog({
         createApplicationFireballs({ source: sources.fireballs }),
         createApplicationFossils({ source: sources.fossils }),
         createApplicationStratigraphy({ source: sources.stratigraphy }),
+        createApplicationInternetOutages({
+          source: sources['internet-outages'],
+        }),
         createApplicationDroneAirspace({
           source: sources['drone-airspace'],
         }),

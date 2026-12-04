@@ -106,6 +106,7 @@ const KINDS = Object.freeze({
     headline: ['altitudeM', 'verticalRateMps'],
   },
   fossils: { kind: msg('fossil site'), icon: 'location_on' },
+  'internet-outages': { kind: msg('Internet outage'), icon: 'public' },
 });
 
 /** Fields a record may name itself by, best first. */

@@ -30,6 +30,7 @@ import {
   createFossilSource,
   createStratigraphySource,
 } from '../layers/geology/source.js';
+import { createInternetOutageSource } from '../layers/internetOutages/source.js';
 import { createMapillarySource } from '../layers/streetLevel/providers/mapillary/source.js';
 import { createReferenceSources } from '../sources/reference.js';
 export { createReferenceSources as createStandaloneReferenceSources } from '../sources/reference.js';
@@ -81,6 +82,9 @@ export function createStandaloneLayerSources(
     // Paleobiology Database and Macrostrat answer browsers directly, keyless.
     fossils: createFossilSource(),
     stratigraphy: createStratigraphySource(),
+    // Same-origin /api/internet-outages: IODA folded per country and region
+    // and cached by the local server.
+    'internet-outages': createInternetOutageSource(),
     wind: createWindSource(),
     weather: createWeatherSource(),
     cyclones: createCycloneSource(),

@@ -85,6 +85,7 @@ const PANEL_GROUPS = [
       's2-ghostmaps',
       'shipwrecks',
       'fireballs',
+      'internet-outages',
       'news',
     ],
   },

@@ -44,6 +44,7 @@ export const LAYER_NAME_KEYS = Object.freeze({
   news: msg('News'),
   shipwrecks: msg('Shipwrecks'),
   fireballs: msg('Fireballs'),
+  'internet-outages': msg('Internet Outages'),
   wind: msg('Wind'),
   'weather-radar': msg('Rain radar'),
   'weather-satellite': msg('Satellite clouds'),

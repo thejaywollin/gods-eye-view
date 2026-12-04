@@ -345,6 +345,36 @@ the requests fails the answer is shown as partial.
 
 The Data Library also gains **OpenTopoMap** (`opentopomap`, token `2l`), a
 global topographic raster (OpenStreetMap and SRTM; style CC BY-SA 3.0).
+## Internet Outages — IODA
+
+The Events group includes **Internet Outages** (`internet-outages`, share-link
+token `03`), off by default. `/api/internet-outages/events` asks IODA
+(Georgia Tech Internet Intelligence Lab, `api.ioda.inetintel.cc.gatech.edu/v2`,
+keyless) for the outage events of the last 24 hours, once for countries and
+once for regions (`/outages/events?entityType=…&format=ioda`; IODA reaches
+further back on its own for an outage still running), and folds them into one
+outage per entity: first start, last end, ongoing when its last event runs to
+the end of the window, each signal that dropped (`bgp`, `ping-slash24` active
+probing, `merit-nt` telescope, `gtr` Google traffic) and the highest event
+score. Regions IODA could not place ("Unknown Region in …") are dropped.
+Severity reads the score on a log scale (minor below 10³, moderate, major from
+10⁴·⁵, severe from 10⁶) and moves up one band when two or more of BGP, active
+probing and the telescope agree. The proxy caches for ten minutes, serves the
+last copy for up to six hours while IODA is down (`stale: true`), backs off
+for a minute after a failure and limits each client to 30 requests a minute;
+the layer refreshes every ten minutes.
+
+Each outage is shaded on its outline from the bundled Natural Earth packs
+(`countries.json` by ISO alpha-2 code; `states_provinces.json` by country code
+and folded name or alternative name, which places nearly every IODA region),
+read on first need. Shapes are drawn as an overlay over tiles and terrain,
+countries under regions, ongoing outages darker than ended ones; the row says
+how many are ongoing and how many could not be placed. Clicking an area opens
+a card at the region's label point (a country's largest part) with severity,
+start, duration and the signals that dropped; activating it opens the IODA
+dashboard for that country or region over the outage. `getAnalystRecords`
+gives Context each outage by name with its times, severity, score, signals
+and dashboard link. Voice control does not name the layer yet.
 
 ## Wildlife Sightings — iNaturalist and Acartia
 

@@ -4734,5 +4734,28 @@
   "A condominium of {count} units: too many to read every unit’s deeds here.": {
     "one": "Ett ägarlägenhetshus med {count} enhet: för många för att läsa varje enhets köpebrev här.",
     "other": "Ett ägarlägenhetshus med {count} enheter: för många för att läsa varje enhets köpebrev här."
-  }
+  },
+  "outage severity|Severe": "Mycket allvarligt",
+  "outage severity|Major": "Allvarligt",
+  "outage severity|Moderate": "Måttligt",
+  "outage severity|Minor": "Lindrigt",
+  "BGP": "BGP",
+  "Active probing": "Aktiv sondering",
+  "Telescope": "Teleskop",
+  "Google traffic": "Google-trafik",
+  "duration|{minutes} min": "{minutes} min",
+  "duration|{hours} h {minutes} min": "{hours} h {minutes} min",
+  "duration|{hours} h": "{hours} h",
+  "duration|{days} d {hours} h": "{days} d {hours} h",
+  "{severity} Internet outage": "Internetavbrott: {severity}",
+  "Started {time}": "Började {time}",
+  "Ongoing for {duration}": "Pågått i {duration}",
+  "Lasted {duration}, ended {time}": "Varade {duration}, slutade {time}",
+  "Signals dropped: {signals}": "Signaler som föll: {signals}",
+  "Open the IODA dashboard for {title}": "Öppna IODA-panelen för {title}",
+  "{ongoing} ongoing of {total} in the last 24 h": "{ongoing} pågående av {total} senaste 24 h",
+  "{count} not on the map": "{count} inte på kartan",
+  "Countries and regions where IODA (Georgia Tech Internet Intelligence Lab) detected a drop in Internet connectivity in the last 24 hours, from BGP routing, active probing, the network telescope and Google traffic. Colour shows severity from IODA’s outage score, one step higher when two or more signals agree; ongoing outages are shaded darker. Click an area for its signals and a link to the IODA dashboard. A drop can be a power cut, a cable cut, a government shutdown or a measurement gap.": "Länder och regioner där IODA (Georgia Tech Internet Intelligence Lab) upptäckt ett fall i internetanslutningen de senaste 24 timmarna, från BGP-routning, aktiv sondering, nätverksteleskopet och Google-trafik. Färgen visar allvarlighet efter IODAs avbrottspoäng, ett steg högre när två eller fler signaler stämmer överens; pågående avbrott är mörkare. Klicka på ett område för dess signaler och en länk till IODA-panelen. Ett fall kan vara ett strömavbrott, ett kabelbrott, en statlig nedstängning eller en lucka i mätningen.",
+  "Internet outage": "Internetavbrott",
+  "Internet Outages": "Internetavbrott"
 }

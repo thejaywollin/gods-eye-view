@@ -662,6 +662,11 @@ export const DATA_CREDITS = [
       '(<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>)' +
       ' · Stratigraphy and geologic map units: <a href="https://macrostrat.org/" target="_blank" rel="noopener">Macrostrat</a> ' +
       '(<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>)',
+    key: 'internet-outages',
+    html:
+      'Internet outages: <a href="https://ioda.inetintel.cc.gatech.edu/" target="_blank" rel="noopener">IODA</a> (Internet Outage Detection and Analysis), ' +
+      'Georgia Tech Internet Intelligence Lab. Data &copy; Georgia Tech Research Corporation. ' +
+      'Outlines: <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a> (public domain)',
   },
   {
     key: 'drivebc-cctv',

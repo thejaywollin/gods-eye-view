@@ -55,6 +55,7 @@ export const CATALOG_SOURCE_CONTRACTS = Object.freeze({
   fireballs: contract(['fireballs'], ['getSnapshot']),
   fossils: contract(['fossils'], ['getCollections']),
   stratigraphy: contract(['stratigraphy'], ['getColumnAt']),
+  'internet-outages': contract(['internet-outages'], ['getSnapshot']),
   'drone-airspace': contract(['drone-airspace'], ['getSnapshot']),
   news: contract(['news'], ['getHotspots', 'getFeed', 'getOutline']),
   'wildlife-sightings': contract(['wildlife-sightings'], ['getSnapshot']),

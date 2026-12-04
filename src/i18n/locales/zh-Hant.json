@@ -4615,5 +4615,28 @@
   },
   "A condominium of {count} units: too many to read every unit’s deeds here.": {
     "other": "有 {count} 個單元的共管公寓：單元太多，無法在此讀取每個單元的契據。"
-  }
+  },
+  "outage severity|Severe": "非常嚴重",
+  "outage severity|Major": "嚴重",
+  "outage severity|Moderate": "中等",
+  "outage severity|Minor": "輕微",
+  "BGP": "BGP",
+  "Active probing": "主動探測",
+  "Telescope": "網絡望遠鏡",
+  "Google traffic": "Google 流量",
+  "duration|{minutes} min": "{minutes} 分鐘",
+  "duration|{hours} h {minutes} min": "{hours} 小時 {minutes} 分鐘",
+  "duration|{hours} h": "{hours} 小時",
+  "duration|{days} d {hours} h": "{days} 天 {hours} 小時",
+  "{severity} Internet outage": "{severity}互聯網中斷",
+  "Started {time}": "開始於 {time}",
+  "Ongoing for {duration}": "已持續 {duration}",
+  "Lasted {duration}, ended {time}": "持續 {duration}，結束於 {time}",
+  "Signals dropped: {signals}": "下降的信號：{signals}",
+  "Open the IODA dashboard for {title}": "打開 {title} 的 IODA 儀表板",
+  "{ongoing} ongoing of {total} in the last 24 h": "過去 24 小時共 {total} 起，{ongoing} 起仍在持續",
+  "{count} not on the map": "{count} 個不在地圖上",
+  "Countries and regions where IODA (Georgia Tech Internet Intelligence Lab) detected a drop in Internet connectivity in the last 24 hours, from BGP routing, active probing, the network telescope and Google traffic. Colour shows severity from IODA’s outage score, one step higher when two or more signals agree; ongoing outages are shaded darker. Click an area for its signals and a link to the IODA dashboard. A drop can be a power cut, a cable cut, a government shutdown or a measurement gap.": "IODA（佐治亞理工學院互聯網情報實驗室）在過去 24 小時內檢測到互聯網連接下降的國家和地區，依據 BGP 路由、主動探測、網絡望遠鏡和 Google 流量。顏色按 IODA 的中斷評分顯示嚴重程度，兩個或以上信號一致時提高一級；仍在持續的中斷顏色更深。點擊區域可查看其信號和 IODA 儀表板鏈接。下降可能源於停電、電纜中斷、政府斷網或測量空缺。",
+  "Internet outage": "互聯網中斷",
+  "Internet Outages": "互聯網中斷"
 }
