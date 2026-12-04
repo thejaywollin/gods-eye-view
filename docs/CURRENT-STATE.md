@@ -496,6 +496,41 @@ special-use airspace only, not the UAS Facility Map / LAANC grids, National
 Security UAS Flight Restrictions or TFRs; the label and legend say so.
 See the live-layers table below.
 
+## FAA TFRs — FAA Temporary Flight Restrictions
+
+The Infrastructure group also includes **FAA TFRs** (`faa-tfr`, share-link
+token `03`), off by default, beside the airspace layer. `/api/faa-tfr` reads
+the FAA TFR list (`tfr.faa.gov/tfrapi/getTfrList`) and each TFR's XNOTAM
+document (`tfr.faa.gov/download/detail_<n>_<nnnn>.xml`), because neither
+sends CORS headers. Each area of a TFR keeps its own floor and ceiling
+(`codeDistVer*`: `HEI` above ground, `ALT` above mean sea level, `FL` flight
+levels; 0 is `SFC`, FL999 is unlimited) and its boundary: the FAA's
+`abdMergedArea` ring when there is one, else its base part's points, circles
+(`CIR`) and clockwise or counter-clockwise arcs (`CWA`/`CCA`), tessellated
+here. XNOTAM times are UTC; a 1970 start means "immediately". A document is
+read again only when the list's modification time for it changes, at most six
+at a time; the snapshot is cached for 10 minutes and served stale for a day
+during an outage. Ended TFRs and areas are dropped, and TFRs without a shape
+are counted (the row's info line says how many are not drawn). Only the
+opening of the NOTAM text is kept, cut before any sentence naming a point of
+contact or a phone number.
+
+Each area is drawn as an extruded volume from floor to ceiling over its
+boundary draped on the ground, as the airspace layer draws its zones, coloured
+by category: VIP movement (91.141), security (99.7 and special notices),
+hazards (91.137(a)(1)), disaster relief (91.137(a)(2)/(3), 91.138), space
+operations (91.143), sporting events and gatherings (91.145, UAS public
+gatherings) and other. A TFR announced but not yet started is drawn fainter.
+Limits above ground stand on the terrain height read once under each area
+(`query.sampleHeight` against terrain); mean sea level is taken as the
+ellipsoid and flight levels as pressure altitude, close enough to draw by.
+Clicking an area opens a card with the NOTAM id and category, the place,
+its times, each area's limits, the regulation in words and the NOTAM's
+opening; clicking the card opens the FAA's page for it. `getAnalystRecords`
+gives Context each TFR with its status, times and limits. The layer refreshes
+every 10 minutes. Voice is off for it, as for the airspace layer
+(`VOICE_OFF_LAYERS`).
+
 Vessel sources can report healthy empty coverage using a current, complete
 snapshot with zero raw rows, a healthy transport and a positive last-message
 time. This clears obsolete contacts and settles startup without manufacturing

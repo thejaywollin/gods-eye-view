@@ -4876,5 +4876,42 @@
   "{count} not on the map": "{count} fuera del mapa",
   "Countries and regions where IODA (Georgia Tech Internet Intelligence Lab) detected a drop in Internet connectivity in the last 24 hours, from BGP routing, active probing, the network telescope and Google traffic. Colour shows severity from IODA’s outage score, one step higher when two or more signals agree; ongoing outages are shaded darker. Click an area for its signals and a link to the IODA dashboard. A drop can be a power cut, a cable cut, a government shutdown or a measurement gap.": "Países y regiones donde IODA (Georgia Tech Internet Intelligence Lab) detectó una caída de la conectividad a Internet en las últimas 24 horas, a partir del enrutamiento BGP, el sondeo activo, el telescopio de red y el tráfico de Google. El color indica la gravedad según la puntuación de corte de IODA, un nivel más cuando coinciden dos o más señales; los cortes en curso se sombrean más oscuros. Haga clic en una zona para ver sus señales y un enlace al panel de IODA. Una caída puede ser un apagón eléctrico, un corte de cable, un bloqueo gubernamental o una laguna en la medición.",
   "Internet outage": "Corte de Internet",
-  "Internet Outages": "Cortes de Internet"
+  "Internet Outages": "Cortes de Internet",
+  "Starts {start} · ends {end}": "Empieza {start} · termina {end}",
+  "Starts {start} · until further notice": "Empieza {start} · hasta nuevo aviso",
+  "In effect until {end}": "En vigor hasta {end}",
+  "In effect until further notice": "En vigor hasta nuevo aviso",
+  "+{count} more areas": {
+    "one": "+{count} zona más",
+    "many": "+{count} zonas más",
+    "other": "+{count} zonas más"
+  },
+  "Open the FAA page for NOTAM {id}": "Abrir la página de la FAA del NOTAM {id}",
+  "FAA TFR source unavailable": "Fuente de TFR de la FAA no disponible",
+  "{count} TFRs without a mapped shape are not drawn": {
+    "one": "{count} TFR sin forma cartografiada no se dibuja",
+    "many": "{count} TFR sin forma cartografiada no se dibujan",
+    "other": "{count} TFR sin forma cartografiada no se dibujan"
+  },
+  "FAA Temporary Flight Restrictions in force or announced, each area drawn from its floor to its ceiling; fainter ones have not started yet. Heights above ground stand on the terrain under each area. Informational only — check NOTAMs and official briefings before any flight.": "Restricciones temporales de vuelo (TFR) de la FAA en vigor o anunciadas; cada zona se dibuja desde su límite inferior hasta el superior y las más tenues aún no han empezado. Las alturas sobre el suelo se apoyan en el terreno bajo cada zona. Solo informativo: consulte los NOTAM y los briefings oficiales antes de cualquier vuelo.",
+  "VIP movement": "Movimiento VIP",
+  "Security": "Seguridad",
+  "Hazards": "Peligros",
+  "Disaster relief": "Ayuda en catástrofes",
+  "Space operations": "Operaciones espaciales",
+  "Sporting events & gatherings": "Eventos deportivos y concentraciones",
+  "Special security instructions (14 CFR 99.7)": "Instrucciones especiales de seguridad (14 CFR 99.7)",
+  "Hazard on the surface (14 CFR 91.137(a)(1))": "Peligro en superficie (14 CFR 91.137(a)(1))",
+  "Disaster relief aircraft (14 CFR 91.137(a)(2))": "Aeronaves de ayuda en catástrofes (14 CFR 91.137(a)(2))",
+  "Sightseeing over a disaster (14 CFR 91.137(a)(3))": "Curiosos sobre una catástrofe (14 CFR 91.137(a)(3))",
+  "Hawaii disaster area (14 CFR 91.138)": "Zona de catástrofe en Hawái (14 CFR 91.138)",
+  "Emergency air traffic rules (14 CFR 91.139)": "Reglas de tránsito aéreo de emergencia (14 CFR 91.139)",
+  "VIP movement (14 CFR 91.141)": "Movimiento VIP (14 CFR 91.141)",
+  "Space flight operations (14 CFR 91.143)": "Operaciones de vuelo espacial (14 CFR 91.143)",
+  "High barometric pressure (14 CFR 91.144)": "Presión barométrica alta (14 CFR 91.144)",
+  "Air show or sporting event (14 CFR 91.145)": "Exhibición aérea o evento deportivo (14 CFR 91.145)",
+  "flight restriction": "restricción de vuelo",
+  "FAA TFRs": "TFR de la FAA",
+  "NOTAM {id}": "NOTAM {id}",
+  "Unlimited": "Ilimitado"
 }

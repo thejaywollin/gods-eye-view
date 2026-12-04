@@ -10,6 +10,7 @@
   ["directions", "n"],
   ["drone-airspace", "8"],
   ["earthquakes", "e"],
+  ["faa-tfr", "09"],
   ["fire-perimeters", "2"],
   ["fireballs", "04"],
   ["flights", "f"],

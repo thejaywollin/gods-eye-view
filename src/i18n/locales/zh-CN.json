@@ -4638,5 +4638,38 @@
   "{count} not on the map": "{count} 个不在地图上",
   "Countries and regions where IODA (Georgia Tech Internet Intelligence Lab) detected a drop in Internet connectivity in the last 24 hours, from BGP routing, active probing, the network telescope and Google traffic. Colour shows severity from IODA’s outage score, one step higher when two or more signals agree; ongoing outages are shaded darker. Click an area for its signals and a link to the IODA dashboard. A drop can be a power cut, a cable cut, a government shutdown or a measurement gap.": "IODA（佐治亚理工学院互联网情报实验室）在过去 24 小时内检测到互联网连接下降的国家和地区，依据 BGP 路由、主动探测、网络望远镜和 Google 流量。颜色按 IODA 的中断评分显示严重程度，两个或以上信号一致时提高一级；仍在持续的中断颜色更深。点击区域可查看其信号和 IODA 仪表板链接。下降可能源于停电、电缆中断、政府断网或测量空缺。",
   "Internet outage": "互联网中断",
-  "Internet Outages": "互联网中断"
+  "Internet Outages": "互联网中断",
+  "Starts {start} · ends {end}": "开始 {start} · 结束 {end}",
+  "Starts {start} · until further notice": "开始 {start} · 直至另行通知",
+  "In effect until {end}": "有效至 {end}",
+  "In effect until further notice": "有效直至另行通知",
+  "+{count} more areas": {
+    "other": "另有 {count} 个区域"
+  },
+  "Open the FAA page for NOTAM {id}": "打开 NOTAM {id} 的 FAA 页面",
+  "FAA TFR source unavailable": "FAA TFR 数据源不可用",
+  "{count} TFRs without a mapped shape are not drawn": {
+    "other": "{count} 个没有绘制形状的 TFR 未显示"
+  },
+  "FAA Temporary Flight Restrictions in force or announced, each area drawn from its floor to its ceiling; fainter ones have not started yet. Heights above ground stand on the terrain under each area. Informational only — check NOTAMs and official briefings before any flight.": "正在生效或已公布的 FAA 临时飞行限制 (TFR)，每个区域从下限绘制到上限；颜色较浅的尚未开始。离地高度以各区域下方的地形为基准。仅供参考——任何飞行前请查阅 NOTAM 和官方简报。",
+  "VIP movement": "要员出行",
+  "Security": "安保",
+  "Hazards": "危险",
+  "Disaster relief": "救灾",
+  "Space operations": "航天活动",
+  "Sporting events & gatherings": "体育赛事与集会",
+  "Special security instructions (14 CFR 99.7)": "特别安保指令 (14 CFR 99.7)",
+  "Hazard on the surface (14 CFR 91.137(a)(1))": "地面危险 (14 CFR 91.137(a)(1))",
+  "Disaster relief aircraft (14 CFR 91.137(a)(2))": "救灾航空器 (14 CFR 91.137(a)(2))",
+  "Sightseeing over a disaster (14 CFR 91.137(a)(3))": "灾区上空观光 (14 CFR 91.137(a)(3))",
+  "Hawaii disaster area (14 CFR 91.138)": "夏威夷灾区 (14 CFR 91.138)",
+  "Emergency air traffic rules (14 CFR 91.139)": "紧急空中交通规则 (14 CFR 91.139)",
+  "VIP movement (14 CFR 91.141)": "要员出行 (14 CFR 91.141)",
+  "Space flight operations (14 CFR 91.143)": "航天飞行活动 (14 CFR 91.143)",
+  "High barometric pressure (14 CFR 91.144)": "高气压 (14 CFR 91.144)",
+  "Air show or sporting event (14 CFR 91.145)": "航展或体育赛事 (14 CFR 91.145)",
+  "flight restriction": "飞行限制",
+  "FAA TFRs": "FAA TFR",
+  "NOTAM {id}": "NOTAM {id}",
+  "Unlimited": "无限制"
 }

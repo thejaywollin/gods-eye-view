@@ -4757,5 +4757,40 @@
   "{count} not on the map": "{count} inte på kartan",
   "Countries and regions where IODA (Georgia Tech Internet Intelligence Lab) detected a drop in Internet connectivity in the last 24 hours, from BGP routing, active probing, the network telescope and Google traffic. Colour shows severity from IODA’s outage score, one step higher when two or more signals agree; ongoing outages are shaded darker. Click an area for its signals and a link to the IODA dashboard. A drop can be a power cut, a cable cut, a government shutdown or a measurement gap.": "Länder och regioner där IODA (Georgia Tech Internet Intelligence Lab) upptäckt ett fall i internetanslutningen de senaste 24 timmarna, från BGP-routning, aktiv sondering, nätverksteleskopet och Google-trafik. Färgen visar allvarlighet efter IODAs avbrottspoäng, ett steg högre när två eller fler signaler stämmer överens; pågående avbrott är mörkare. Klicka på ett område för dess signaler och en länk till IODA-panelen. Ett fall kan vara ett strömavbrott, ett kabelbrott, en statlig nedstängning eller en lucka i mätningen.",
   "Internet outage": "Internetavbrott",
-  "Internet Outages": "Internetavbrott"
+  "Internet Outages": "Internetavbrott",
+  "Starts {start} · ends {end}": "Börjar {start} · slutar {end}",
+  "Starts {start} · until further notice": "Börjar {start} · tills vidare",
+  "In effect until {end}": "Gäller till {end}",
+  "In effect until further notice": "Gäller tills vidare",
+  "+{count} more areas": {
+    "one": "+{count} område till",
+    "other": "+{count} områden till"
+  },
+  "Open the FAA page for NOTAM {id}": "Öppna FAA:s sida för NOTAM {id}",
+  "FAA TFR source unavailable": "FAA:s TFR-källa är inte tillgänglig",
+  "{count} TFRs without a mapped shape are not drawn": {
+    "one": "{count} TFR utan kartlagd form visas inte",
+    "other": "{count} TFR utan kartlagd form visas inte"
+  },
+  "FAA Temporary Flight Restrictions in force or announced, each area drawn from its floor to its ceiling; fainter ones have not started yet. Heights above ground stand on the terrain under each area. Informational only — check NOTAMs and official briefings before any flight.": "FAA:s tillfälliga flygrestriktioner (TFR) som gäller eller är aviserade, varje område ritat från sin undre till sin övre gräns; blekare har inte börjat ännu. Höjder över marken utgår från terrängen under varje område. Endast som information — kontrollera NOTAM och officiella genomgångar före varje flygning.",
+  "VIP movement": "VIP-förflyttning",
+  "Security": "Säkerhet",
+  "Hazards": "Faror",
+  "Disaster relief": "Katastrofhjälp",
+  "Space operations": "Rymdverksamhet",
+  "Sporting events & gatherings": "Idrottsevenemang och folksamlingar",
+  "Special security instructions (14 CFR 99.7)": "Särskilda säkerhetsinstruktioner (14 CFR 99.7)",
+  "Hazard on the surface (14 CFR 91.137(a)(1))": "Fara på marken (14 CFR 91.137(a)(1))",
+  "Disaster relief aircraft (14 CFR 91.137(a)(2))": "Luftfartyg för katastrofhjälp (14 CFR 91.137(a)(2))",
+  "Sightseeing over a disaster (14 CFR 91.137(a)(3))": "Nyfikna över en katastrof (14 CFR 91.137(a)(3))",
+  "Hawaii disaster area (14 CFR 91.138)": "Katastrofområde på Hawaii (14 CFR 91.138)",
+  "Emergency air traffic rules (14 CFR 91.139)": "Nödregler för flygtrafik (14 CFR 91.139)",
+  "VIP movement (14 CFR 91.141)": "VIP-förflyttning (14 CFR 91.141)",
+  "Space flight operations (14 CFR 91.143)": "Rymdflygverksamhet (14 CFR 91.143)",
+  "High barometric pressure (14 CFR 91.144)": "Högt lufttryck (14 CFR 91.144)",
+  "Air show or sporting event (14 CFR 91.145)": "Flyguppvisning eller idrottsevenemang (14 CFR 91.145)",
+  "flight restriction": "flygrestriktion",
+  "FAA TFRs": "FAA:s TFR",
+  "NOTAM {id}": "NOTAM {id}",
+  "Unlimited": "Obegränsad"
 }
