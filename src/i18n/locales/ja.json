@@ -3213,6 +3213,7 @@
   "{region}, {country}": "{country}・{region}",
   "via {source}": "{source}経由",
   "Local in the News layer: the day’s news from the outlets of the country in view": "ニュースレイヤーのローカル：表示中の国のメディアによる今日のニュース",
+  "Eyewitness photos: Creative Commons and public-domain Flickr photos taken near a news event, beside Wikimedia Commons": "目撃者の写真：ニュースの現場付近で撮影された、クリエイティブ・コモンズまたはパブリックドメインの Flickr 写真（ウィキメディア・コモンズと併用）",
   "{provider} refused its key": "{provider}がキーを拒否しました",
   "Check {envVars} in Provider Settings": "プロバイダー設定で{envVars}を確認してください",
   "{provider} key required": "{provider}のキーが必要です",

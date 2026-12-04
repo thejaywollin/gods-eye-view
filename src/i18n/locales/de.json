@@ -3299,6 +3299,7 @@
   "{region}, {country}": "{region}, {country}",
   "via {source}": "über {source}",
   "Local in the News layer: the day’s news from the outlets of the country in view": "„Lokal“ in der Ebene „Nachrichten“: die Nachrichten des Tages aus den Medien des Landes im Bild",
+  "Eyewitness photos: Creative Commons and public-domain Flickr photos taken near a news event, beside Wikimedia Commons": "Augenzeugenfotos: Flickr-Fotos unter Creative Commons oder gemeinfrei, aufgenommen nahe einem Nachrichtenereignis, neben Wikimedia Commons",
   "{provider} refused its key": "{provider} hat den Schlüssel abgelehnt",
   "Check {envVars} in Provider Settings": "{envVars} in den Anbieter-Einstellungen prüfen",
   "{provider} key required": "Schlüssel für {provider} erforderlich",

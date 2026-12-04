@@ -638,6 +638,22 @@ export const DATA_CREDITS = [
       '<a href="https://worldnewsapi.com/" target="_blank" rel="noopener">World News API</a>',
   },
   {
+    // Every item also names its own author and licence beside the picture.
+    key: 'eyewitness-wikimedia-commons',
+    html:
+      'Eyewitness photos and video: ' +
+      '<a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a> ' +
+      'contributors, each file under its own free licence, named with its author',
+  },
+  {
+    // The Flickr API terms ask for this exact non-endorsement notice.
+    key: 'eyewitness-flickr',
+    html:
+      'Eyewitness photos: <a href="https://www.flickr.com/" target="_blank" rel="noopener">Flickr</a> members, ' +
+      'Creative Commons and public-domain photos only, each named with its owner and licence. ' +
+      'This product uses the Flickr API but is not endorsed or certified by SmugMug, Inc.',
+  },
+  {
     key: 'shipwrecks',
     html:
       'Shipwrecks (Europe): <a href="https://emodnet.ec.europa.eu/en/human-activities" target="_blank" rel="noopener">EMODnet Human Activities</a> ' +

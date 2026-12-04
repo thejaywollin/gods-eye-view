@@ -3205,6 +3205,7 @@
   "The provider account is out of credit. Check its billing, or choose another AI Provider in Settings.": "Leverantörskontot har slut på krediter. Kontrollera faktureringen eller välj en annan AI-leverantör i Inställningar.",
   "Precise conflict points in the News layer, beside GDELT’s articles": "Exakta konfliktpunkter i lagret ”Nyheter”, utöver GDELT:s artiklar",
   "Local in the News layer: the day’s news from the outlets of the country in view": "”Lokalt” i lagret ”Nyheter”: dagens nyheter från medierna i det land som visas",
+  "Eyewitness photos: Creative Commons and public-domain Flickr photos taken near a news event, beside Wikimedia Commons": "Ögonvittnesbilder: Flickr-foton under Creative Commons eller i allmän egendom, tagna nära en nyhetshändelse, bredvid Wikimedia Commons",
   "{provider} limit reached for today": "Dagens gräns för {provider} är nådd",
   "News resumes tomorrow, or with a paid plan": "Nyheterna återkommer i morgon, eller med ett betalabonnemang",
   "{provider} refused its key": "{provider} avvisade nyckeln",

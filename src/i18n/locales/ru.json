@@ -3471,6 +3471,7 @@
   "{region}, {country}": "{region}, {country}",
   "via {source}": "через {source}",
   "Local in the News layer: the day’s news from the outlets of the country in view": "Раздел «Местные» в слое «Новости»: новости дня от СМИ страны в кадре",
+  "Eyewitness photos: Creative Commons and public-domain Flickr photos taken near a news event, beside Wikimedia Commons": "Фото очевидцев: снимки Flickr под лицензиями Creative Commons или в общественном достоянии, сделанные рядом с событием, вместе с Викискладом",
   "{provider} refused its key": "{provider} отклонил ключ",
   "Check {envVars} in Provider Settings": "Проверьте {envVars} в «Настройках провайдеров»",
   "{provider} key required": "Нужен ключ {provider}",
