@@ -10,7 +10,9 @@ import {
   readAisTrack,
   aisStreamRows,
   newestAisPositionAt,
+  setAisFixObserver,
 } from './ais-store.js';
+import { vesselAnomalyRoute, vesselAnomalyTracker } from './anomalies.js';
 // ---------------------------------------------------------------------------
 // AISStream live vessel cache state
 // ---------------------------------------------------------------------------
@@ -59,6 +61,8 @@ let _aisAdapter = null;
 let _aisWatchdogPolicy = null;
 /** @type {number|null} */
 let _aisStreamTickTimer = null;
+/** @type {(() => void)|null} The anomaly tracker's throttled sweep. */
+let _anomalySweep = null;
 /** Set by dispose so the next ensure() re-derives budgets from a reloaded .env. */
 let _aisNeedsRearm = false;
 /** @type {Function|null|undefined} `ws` constructor; null = unavailable, undefined = not yet probed. */
@@ -72,7 +76,17 @@ let _aisWebSocketImpl;
  * JSON snapshot to the Cesium layer.
  */
 export function aisLiveProxy() {
+  // The anomaly tracker reads the ship reports this feed already takes.
+  setAisFixObserver(vesselAnomalyTracker.observe);
+  const anomalies = vesselAnomalyRoute({
+    tracker: vesselAnomalyTracker,
+    ensureFeed: ensureAisStreamConnection,
+    feedStatus: aisStreamStatusSnapshot,
+    hasKey: () => Boolean(process.env.AISSTREAM_API_KEY),
+  });
+  _anomalySweep = anomalies.sweepIfDue;
   function install(middlewares) {
+    middlewares.use('/api/vessel-anomalies', anomalies.handler);
     middlewares.use('/api/vessels', async (req, res) => {
       try {
         res.setHeader('X-Feed-Source', 'AISStream');
@@ -339,6 +353,12 @@ function startAisStreamWatchdogTick() {
       ensureAisStreamConnection();
     } catch (error) {
       console.warn('[AISStream] watchdog tick failed', error?.message || '');
+    }
+    // Open gaps and stacks need no request to be found.
+    try {
+      _anomalySweep?.();
+    } catch (error) {
+      console.warn('[vessel-anomalies] sweep failed', error?.message || '');
     }
   }, AISSTREAM_TICK_MS);
   _aisStreamTickTimer.unref?.();

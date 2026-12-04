@@ -59,7 +59,8 @@
     "{kind} {name}",
     "{speed} {direction}",
     "3D",
-    "Kp {kp}"
+    "Kp {kp}",
+    "MMSI {id}"
   ],
   "de": [
     "1090 MHz",
@@ -309,7 +310,8 @@
     "Radiosonde {serial}",
     "Cottage",
     "Bungalow",
-    "{hours} h {minutes} min"
+    "{hours} h {minutes} min",
+    "MMSI {id}"
   ],
   "es": [
     "1 min/s",
@@ -514,7 +516,8 @@
     "{seconds} s",
     "Kp {kp}",
     "Colonial",
-    "{hours} h {minutes} min"
+    "{hours} h {minutes} min",
+    "MMSI {id}"
   ],
   "fr": [
     "1 min/s",
@@ -787,7 +790,8 @@
     "Colonial",
     "Bungalow",
     "{hours} h {minutes} min",
-    "Altitude {feet} ft"
+    "Altitude {feet} ft",
+    "MMSI {id}"
   ],
   "it": [
     "1 min/s",
@@ -1032,7 +1036,8 @@
     "Neogene",
     "Paleogene",
     "Bungalow",
-    "{hours} h {minutes} min"
+    "{hours} h {minutes} min",
+    "MMSI {id}"
   ],
   "ja": [
     "1090 MHz",
@@ -1119,7 +1124,8 @@
     "{n} mm",
     "3D",
     "KT",
-    "Kp {kp}"
+    "Kp {kp}",
+    "MMSI {id}"
   ],
   "pt": [
     "1 min/s",
@@ -1326,7 +1332,8 @@
     "Altitude {km} km",
     "Colonial",
     "{hours} h {minutes} min",
-    "Altitude {feet} ft"
+    "Altitude {feet} ft",
+    "MMSI {id}"
   ],
   "ru": [
     "1900–1945",
@@ -1374,7 +1381,8 @@
     "{n}%",
     "{kind} {name}",
     "3D",
-    "Kp {kp}"
+    "Kp {kp}",
+    "MMSI {id}"
   ],
   "sv": [
     "BGP",
@@ -1576,7 +1584,8 @@
     "{seconds} s",
     "Kp {kp}",
     "Bungalow",
-    "{hours} h {minutes} min"
+    "{hours} h {minutes} min",
+    "MMSI {id}"
   ],
   "uk": [
     "1900–1945",
@@ -1618,7 +1627,8 @@
     "{n}%",
     "{kind} {name}",
     "3D",
-    "Kp {kp}"
+    "Kp {kp}",
+    "MMSI {id}"
   ],
   "zh-CN": [
     "1090 MHz",
@@ -1706,7 +1716,8 @@
     "{n}%",
     "{n} hPa",
     "3D",
-    "Kp {kp}"
+    "Kp {kp}",
+    "MMSI {id}"
   ],
   "zh-Hant": [
     "1090 MHz",
@@ -1794,7 +1805,8 @@
     "{n}%",
     "{n} hPa",
     "3D",
-    "Kp {kp}"
+    "Kp {kp}",
+    "MMSI {id}"
   ],
   "he": [
     "BGP",
@@ -1914,6 +1926,7 @@
     "{kind} {name}",
     "3D",
     "KT",
-    "Kp {kp}"
+    "Kp {kp}",
+    "MMSI {id}"
   ]
 }

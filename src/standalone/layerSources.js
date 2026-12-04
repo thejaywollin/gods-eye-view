@@ -32,6 +32,7 @@ import {
 } from '../layers/geology/source.js';
 import { createInternetOutageSource } from '../layers/internetOutages/source.js';
 import { createFaaTfrSource } from '../layers/faaTfr/source.js';
+import { createVesselAnomalySource } from '../layers/vesselAnomalies/source.js';
 import { createMapillarySource } from '../layers/streetLevel/providers/mapillary/source.js';
 import { createReferenceSources } from '../sources/reference.js';
 export { createReferenceSources as createStandaloneReferenceSources } from '../sources/reference.js';
@@ -88,6 +89,8 @@ export function createStandaloneLayerSources(
     'internet-outages': createInternetOutageSource(),
     // Same-origin /api/faa-tfr: the FAA list and XNOTAM documents send no CORS headers.
     'faa-tfr': createFaaTfrSource(),
+    // Same-origin /api/vessel-anomalies: the local tracker over the AIS feed.
+    'vessel-anomalies': createVesselAnomalySource(),
     wind: createWindSource(),
     weather: createWeatherSource(),
     cyclones: createCycloneSource(),

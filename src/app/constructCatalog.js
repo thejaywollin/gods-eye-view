@@ -43,6 +43,7 @@ import {
   createApplicationStratigraphy,
 } from './layers/geology.js';
 import { createApplicationInternetOutages } from './layers/internetOutages.js';
+import { createApplicationVesselAnomalies } from './layers/vesselAnomalies.js';
 import { createApplicationDroneAirspace } from './layers/droneAirspace.js';
 import { createApplicationFaaTfr } from './layers/faaTfr.js';
 import { createApplicationNews } from './layers/news.js';
@@ -172,6 +173,9 @@ export function createApplicationCatalog({
         createApplicationStratigraphy({ source: sources.stratigraphy }),
         createApplicationInternetOutages({
           source: sources['internet-outages'],
+        }),
+        createApplicationVesselAnomalies({
+          source: sources['vessel-anomalies'],
         }),
         createApplicationDroneAirspace({
           source: sources['drone-airspace'],

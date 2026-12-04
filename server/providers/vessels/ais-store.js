@@ -20,6 +20,26 @@ const _aisStreamStatic = new Map();
 const _aisStreamTracks = new Map();
 /** @type {Map<string,{lat:number,lon:number,epochSec:number}>} mmsi -> first fix awaiting second (lazy buffer allocation) */
 const _aisStreamTrackPending = new Map();
+// Position reports a ship sends of itself: the fixes the anomaly tracker reads.
+const AIS_SHIP_POSITION_MESSAGES = new Set([
+  'PositionReport',
+  'StandardClassBPositionReport',
+  'ExtendedClassBPositionReport',
+]);
+/** @type {((fix: object) => void)|null} */
+let _aisFixObserver = null;
+
+/**
+ * Hand every ship position report the store takes to `observer` as
+ * `{mmsi, lat, lon, t, sog, navStatus, type, name, kind}` (`t` epoch
+ * seconds), or stop with null. One observer: the vessel anomaly tracker
+ * (./anomalies.js). It is called after the store has the row, and an
+ * observer that throws does not lose the report.
+ * @param {((fix: object) => void)|null} observer
+ */
+export function setAisFixObserver(observer) {
+  _aisFixObserver = typeof observer === 'function' ? observer : null;
+}
 
 /**
  * Store one parsed AIS envelope.
@@ -155,6 +175,27 @@ export function ingestAisStreamEnvelope(envelope) {
     lon,
     aisEpochSeconds(metadata.time_utc ?? metadata.TimeUtc),
   );
+
+  if (_aisFixObserver && AIS_SHIP_POSITION_MESSAGES.has(messageType)) {
+    const row = _aisStreamVessels.get(mmsi);
+    try {
+      _aisFixObserver({
+        mmsi,
+        lat,
+        lon,
+        t: row.last_position_epoch,
+        sog: row.speed,
+        navStatus: Number.isInteger(message.NavigationalStatus)
+          ? message.NavigationalStatus
+          : null,
+        type: row.type,
+        name: row.name,
+        kind: isAidToNavigation(row) ? 'aid' : null,
+      });
+    } catch (error) {
+      console.warn('[AISStream] fix observer failed', error?.message || '');
+    }
+  }
 
   pruneAisStreamCache();
   return true;
