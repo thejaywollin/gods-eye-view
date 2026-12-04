@@ -184,3 +184,27 @@ test('ground reports add no track, and anomalies sort most urgent first', () => 
     ['squawk-7500', 'squawk-7700', 'squawk-7600'],
   );
 });
+
+test('a code that flickers off and back keeps its start and is announced once', () => {
+  const tracker = createAnomalyTracker();
+  const at = (minutes, squawk) =>
+    tracker.ingest(
+      [
+        {
+          layerId: 'flights',
+          records: [record({ squawk, lastContactAtMs: T0 + minutes * 60_000 })],
+        },
+      ],
+      T0 + minutes * 60_000,
+    );
+  assert.equal(at(0, '7500').started.length, 1);
+  assert.equal(at(1, '3021').anomalies.length, 0);
+  const back = at(2, '7500');
+  assert.equal(back.started.length, 0, 'not announced again');
+  assert.equal(back.anomalies[0].sinceMs, T0, 'keeps when it began');
+  // Gone longer than the memory, it is a new emergency.
+  at(3, '3021');
+  const later = at(20, '7500');
+  assert.equal(later.started.length, 1);
+  assert.equal(later.anomalies[0].sinceMs, T0 + 20 * 60_000);
+});

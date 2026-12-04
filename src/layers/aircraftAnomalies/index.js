@@ -12,6 +12,8 @@ export const AIRCRAFT_ANOMALIES_LAYER_ID = 'aircraft-anomalies';
 export const AIRCRAFT_ANOMALIES_OVERLAY_SOURCE_ID = 'aircraft-anomalies';
 /** The layers whose loaded aircraft are read, in preference order. */
 export const AIRCRAFT_ANOMALY_SOURCES = Object.freeze(['flights', 'military']);
+/** Records read from each aircraft layer: well above a worldwide feed. */
+const MAX_RECORDS = 50_000;
 const PICK_PREFIX = 'aircraft-anomaly:';
 const PATH_SUFFIX = '#path';
 const CARD_HOST_OPTIONS = Object.freeze({
@@ -496,7 +498,7 @@ export function createAircraftAnomaliesLayer({
       const batches = AIRCRAFT_ANOMALY_SOURCES.map((layerId) => {
         let records = [];
         try {
-          records = sources[layerId]?.getAnalystRecords?.(5000) ?? [];
+          records = sources[layerId]?.getAnalystRecords?.(MAX_RECORDS) ?? [];
         } catch (error) {
           console.warn(`[Data:AircraftAnomalies] ${layerId} records`, error);
         }

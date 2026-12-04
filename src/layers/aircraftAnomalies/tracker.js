@@ -19,6 +19,12 @@ export const TRACKER_DEFAULTS = Object.freeze({
   forgetAfterMs: 5 * MINUTE_MS,
   /** Most reports kept per aircraft. */
   maxPoints: 240,
+  /**
+   * A code that comes back this soon after it cleared is the same
+   * emergency: it keeps its start and is not announced again. Codes flicker
+   * between polls as crews dial or a feed drops the squawk.
+   */
+  emergencyMemoryMs: 10 * MINUTE_MS,
 });
 
 /** Anomaly kinds, most urgent first. */
@@ -132,10 +138,25 @@ export function createAnomalyTracker({
 
     const squawk = emergencySquawk(record);
     if (!squawk) {
-      if (!again) entry.emergency = null;
-    } else if (entry.emergency?.code !== squawk.code)
-      entry.emergency = { ...squawk, sinceMs: nowMs, announced: false };
-    else entry.emergency = { ...entry.emergency, ...squawk };
+      if (!again) clearEmergency(entry, nowMs);
+    } else if (entry.emergency?.code === squawk.code)
+      entry.emergency = { ...entry.emergency, ...squawk };
+    else {
+      const recent = entry.lastEmergency;
+      entry.emergency =
+        recent?.code === squawk.code &&
+        nowMs - recent.clearedAtMs <= o.emergencyMemoryMs
+          ? { ...recent, ...squawk }
+          : { ...squawk, sinceMs: nowMs, announced: false };
+      entry.lastEmergency = null;
+    }
+  }
+
+  /** Stop showing an emergency, remembering it in case the code returns. */
+  function clearEmergency(entry, nowMs) {
+    if (!entry.emergency) return;
+    entry.lastEmergency = { ...entry.emergency, clearedAtMs: nowMs };
+    entry.emergency = null;
   }
 
   function judgeLoiter(entry) {
@@ -221,7 +242,7 @@ export function createAnomalyTracker({
         }
         // Unseen this refresh (out of view, or between feeds): it keeps
         // its track, but a broadcast is only what was heard just now.
-        if (entry.seenAtMs !== nowMs) entry.emergency = null;
+        if (entry.seenAtMs !== nowMs) clearEmergency(entry, nowMs);
         judgeLoiter(entry);
         for (const anomaly of anomaliesOf(entry)) {
           anomalies.push(anomaly);
