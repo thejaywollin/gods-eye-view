@@ -4540,5 +4540,42 @@
   "1–3 days": "1–3 jours",
   "Older or unknown": "Plus ancien ou inconnu",
   "Colour shows the age of each area.": "La couleur indique l’âge de chaque zone.",
-  "Age counts from WFIGS mapping time, else the record's last edit. Perimeters simplified to ~100 m.": "Âge compté depuis la cartographie WFIGS, sinon depuis la dernière modification de la fiche. Périmètres simplifiés à ~100 m."
+  "Age counts from WFIGS mapping time, else the record's last edit. Perimeters simplified to ~100 m.": "Âge compté depuis la cartographie WFIGS, sinon depuis la dernière modification de la fiche. Périmètres simplifiés à ~100 m.",
+  "Starts {start} · ends {end}": "Débute {start} · se termine {end}",
+  "Starts {start} · until further notice": "Débute {start} · jusqu'à nouvel ordre",
+  "In effect until {end}": "En vigueur jusqu'au {end}",
+  "In effect until further notice": "En vigueur jusqu'à nouvel ordre",
+  "+{count} more areas": {
+    "one": "+{count} autre zone",
+    "many": "+{count} autres zones",
+    "other": "+{count} autres zones"
+  },
+  "Open the FAA page for NOTAM {id}": "Ouvrir la page de la FAA du NOTAM {id}",
+  "FAA TFR source unavailable": "Source TFR de la FAA indisponible",
+  "{count} TFRs without a mapped shape are not drawn": {
+    "one": "{count} TFR sans forme cartographiée n'est pas dessinée",
+    "many": "{count} TFR sans forme cartographiée ne sont pas dessinées",
+    "other": "{count} TFR sans forme cartographiée ne sont pas dessinées"
+  },
+  "FAA Temporary Flight Restrictions in force or announced, each area drawn from its floor to its ceiling; fainter ones have not started yet. Heights above ground stand on the terrain under each area. Informational only — check NOTAMs and official briefings before any flight.": "Restrictions temporaires de vol (TFR) de la FAA en vigueur ou annoncées, chaque zone dessinée de son plancher à son plafond ; les plus pâles n'ont pas encore commencé. Les hauteurs au-dessus du sol reposent sur le relief sous chaque zone. À titre indicatif uniquement — consultez les NOTAM et les briefings officiels avant tout vol.",
+  "VIP movement": "Déplacement de personnalités",
+  "Security": "Sécurité",
+  "Hazards": "Dangers",
+  "Disaster relief": "Secours en cas de catastrophe",
+  "Space operations": "Opérations spatiales",
+  "Sporting events & gatherings": "Événements sportifs et rassemblements",
+  "Special security instructions (14 CFR 99.7)": "Instructions spéciales de sécurité (14 CFR 99.7)",
+  "Hazard on the surface (14 CFR 91.137(a)(1))": "Danger au sol (14 CFR 91.137(a)(1))",
+  "Disaster relief aircraft (14 CFR 91.137(a)(2))": "Aéronefs de secours en cas de catastrophe (14 CFR 91.137(a)(2))",
+  "Sightseeing over a disaster (14 CFR 91.137(a)(3))": "Curieux au-dessus d'une catastrophe (14 CFR 91.137(a)(3))",
+  "Hawaii disaster area (14 CFR 91.138)": "Zone sinistrée à Hawaï (14 CFR 91.138)",
+  "Emergency air traffic rules (14 CFR 91.139)": "Règles de circulation aérienne d'urgence (14 CFR 91.139)",
+  "VIP movement (14 CFR 91.141)": "Déplacement de personnalités (14 CFR 91.141)",
+  "Space flight operations (14 CFR 91.143)": "Opérations de vol spatial (14 CFR 91.143)",
+  "High barometric pressure (14 CFR 91.144)": "Pression barométrique élevée (14 CFR 91.144)",
+  "Air show or sporting event (14 CFR 91.145)": "Meeting aérien ou événement sportif (14 CFR 91.145)",
+  "flight restriction": "restriction de vol",
+  "FAA TFRs": "TFR de la FAA",
+  "NOTAM {id}": "NOTAM {id}",
+  "Unlimited": "Illimité"
 }

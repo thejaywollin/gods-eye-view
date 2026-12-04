@@ -97,6 +97,11 @@ const KINDS = Object.freeze({
     icon: 'pentagon',
     headline: ['lowerAltitude', 'upperAltitude'],
   },
+  'faa-tfr': {
+    kind: msg('flight restriction'),
+    icon: 'block',
+    headline: ['lowerAltitude', 'upperAltitude'],
+  },
   'wildlife-sightings': { kind: msg('sighting'), icon: 'pets' },
 });
 

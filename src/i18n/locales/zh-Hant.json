@@ -4328,5 +4328,38 @@
   "1–3 days": "1–3 天",
   "Older or unknown": "更早或未知",
   "Colour shows the age of each area.": "顏色表示各區域在所示時刻的年齡。",
-  "Age counts from WFIGS mapping time, else the record's last edit. Perimeters simplified to ~100 m.": "時長從 WFIGS 測繪時間算起，否則從記錄的最後編輯時間算起。邊界已簡化至約 100 米。"
+  "Age counts from WFIGS mapping time, else the record's last edit. Perimeters simplified to ~100 m.": "時長從 WFIGS 測繪時間算起，否則從記錄的最後編輯時間算起。邊界已簡化至約 100 米。",
+  "Starts {start} · ends {end}": "開始 {start} · 結束 {end}",
+  "Starts {start} · until further notice": "開始 {start} · 直至另行通知",
+  "In effect until {end}": "有效至 {end}",
+  "In effect until further notice": "有效直至另行通知",
+  "+{count} more areas": {
+    "other": "另有 {count} 個區域"
+  },
+  "Open the FAA page for NOTAM {id}": "打開 NOTAM {id} 的 FAA 頁面",
+  "FAA TFR source unavailable": "FAA TFR 數據源不可用",
+  "{count} TFRs without a mapped shape are not drawn": {
+    "other": "{count} 個沒有繪製形狀的 TFR 未顯示"
+  },
+  "FAA Temporary Flight Restrictions in force or announced, each area drawn from its floor to its ceiling; fainter ones have not started yet. Heights above ground stand on the terrain under each area. Informational only — check NOTAMs and official briefings before any flight.": "正在生效或已公布的 FAA 臨時飛行限制 (TFR)，每個區域從下限繪製到上限；顏色較淺的尚未開始。離地高度以各區域下方的地形為基準。僅供參考——任何飛行前請查閱 NOTAM 和官方簡報。",
+  "VIP movement": "要員出行",
+  "Security": "安保",
+  "Hazards": "危險",
+  "Disaster relief": "救災",
+  "Space operations": "航天活動",
+  "Sporting events & gatherings": "體育賽事與集會",
+  "Special security instructions (14 CFR 99.7)": "特別安保指令 (14 CFR 99.7)",
+  "Hazard on the surface (14 CFR 91.137(a)(1))": "地面危險 (14 CFR 91.137(a)(1))",
+  "Disaster relief aircraft (14 CFR 91.137(a)(2))": "救災航空器 (14 CFR 91.137(a)(2))",
+  "Sightseeing over a disaster (14 CFR 91.137(a)(3))": "災區上空觀光 (14 CFR 91.137(a)(3))",
+  "Hawaii disaster area (14 CFR 91.138)": "夏威夷災區 (14 CFR 91.138)",
+  "Emergency air traffic rules (14 CFR 91.139)": "緊急空中交通規則 (14 CFR 91.139)",
+  "VIP movement (14 CFR 91.141)": "要員出行 (14 CFR 91.141)",
+  "Space flight operations (14 CFR 91.143)": "航天飛行活動 (14 CFR 91.143)",
+  "High barometric pressure (14 CFR 91.144)": "高氣壓 (14 CFR 91.144)",
+  "Air show or sporting event (14 CFR 91.145)": "航展或體育賽事 (14 CFR 91.145)",
+  "flight restriction": "飛行限制",
+  "FAA TFRs": "FAA TFR",
+  "NOTAM {id}": "NOTAM {id}",
+  "Unlimited": "無限制"
 }
