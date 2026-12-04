@@ -289,6 +289,61 @@ Clicking the card opens the Wikipedia article (else the Wikidata item), the
 wreck's own web page when EMODnet lists one, else EMODnet's portal. Voice does
 not toggle this layer yet (prompt budget, as for the airspace layer).
 
+## Vessel Anomalies — inferred from the AIS feed
+
+The Events group includes **Vessel Anomalies** (`vessel-anomalies`, share-link
+token `03`), off by default, beside GNSS Integrity: like it, the layer draws
+inferences derived from a movement feed rather than the feed itself. It adds no
+upstream: `server/providers/vessels/anomalies.js` reads the ship position
+reports (AIS messages 1–3, 18 and 19) the AISStream store already takes
+(`setAisFixObserver` in `ais-store.js`), keeps a thinned track a ship (a fix a
+minute, never dropping a jump; 48 fixes, forgotten after 48 hours unheard), a
+one-degree grid of how many reports were heard each hour (72 hours), and runs
+the pure rules in `src/layers/vesselAnomalies/detect.js`. Everything is in
+memory and starts empty with the dev server. `/api/vessel-anomalies` sweeps (open
+gaps, stacks, rings, expiry) at most every 30 seconds and on the AIS watchdog
+tick, and answers 503 without `AISSTREAM_API_KEY`, as `/api/vessels` does.
+
+Rules, each with a confidence level (low, medium, high):
+
+- **Position jump**: consecutive fixes 5 km or more apart implying more than
+  the ship type's generous top speed (35 kn for cargo, tankers, fishing and
+  tugs; 45 passenger; 55 pleasure and unknown; 60 military/SAR; 70 high-speed
+  craft), allowing 1 km of position error at each end. High at three times the
+  limit over 20 km. A fix the track returns from is marked a stray position.
+  0°N 0°E fixes are dropped first.
+- **Position on land**: a step from the sea to a fix with no sea within 15 km
+  (high with none within 30 km) on a 0.05° raster of the bundled Natural Earth
+  admin-0 countries. Only the step from the sea counts, so river barges and
+  lake ships (the outline counts lakes and rivers as land) are never flagged.
+- **Stacked / circle**: over every ship's latest fix in the last 15 minutes,
+  five or more ships within 100 m (high when five share identical coordinates
+  or most report moving deep on land, medium when most report moving, low
+  when they are stopped, as berthed or rafted boats are, even in an inland
+  harbour the outline counts as land), or eight or more on a circle (radius ≥
+  300 m, radii within 10%, spread round ≥ 270°).
+- **Dark gap**: six hours or more of silence from a ship that sent four or
+  more fixes a median ten minutes or less apart in the two hours before, and
+  was under way (not at anchor, moored, aground or under a knot: a port stay
+  is no gap). Confidence weighs two pieces of evidence: other ships heard in
+  the surrounding cells during the silence, and the last fix within 40 nmi of
+  land (shore receiver range). Both: high; one: medium; neither: low, a likely
+  coverage hole. A gap still open is listed only at medium or above; once the
+  ship is heard again it is listed with its reappearance point and a dashed
+  line, whatever its confidence.
+- **Invalid MMSI**: a ship MMSI whose MID the ITU never allocated, a
+  placeholder (all one digit, 123456789) or not nine digits (high: the
+  identity is wrong; why is not known). **Shared MMSI**: one MMSI alternating
+  three or more times between two places 50 km or more apart.
+
+The row offers a confidence filter (All, Medium+ by default, High), a legend
+of counts by kind and the number of ships watched. Clicking a marker opens a
+`stateless` card with the kind and vessel, confidence, times and positions, the
+evidence, and "An inference from public AIS reports, not proof."; clicking the
+card (or its accessible action) sends `gev:select-vessel`, and the shell
+switches Vessels on if need be and selects the vessel through the search box's
+lookup (`findMatch`). Voice does not toggle this layer yet.
+
 ## Wildlife Sightings — iNaturalist and Acartia
 
 **Wildlife Sightings** (`wildlife-sightings`, share-link token `9`) is off by

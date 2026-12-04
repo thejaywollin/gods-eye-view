@@ -64,6 +64,8 @@ import { useLiveStore } from './stores/live.js';
 import { useStationStore } from './stores/station.js';
 import { useSpaceMissionsStore } from './stores/spaceMissions.js';
 import { SpaceMissionsControls } from './spaceMissionsControls.js';
+import { VESSEL_SELECT_EVENT } from '../layers/vesselAnomalies/records.js';
+import { selectVesselByMmsi } from './vesselSelect.js';
 import { useMissionReplayStore } from './stores/missionReplay.js';
 import { useStreetLevelPhotoStore } from './stores/streetLevelPhoto.js';
 import { useCelestialRingStore } from './stores/celestialRing.js';
@@ -202,6 +204,10 @@ export class StyleManager extends ShellFacade {
         shown
           ? showOsmCredit(this.viewer, 'omnibar')
           : hideOsmCredit(this.viewer, 'omnibar'),
+    });
+    // A Vessel Anomalies card's action selects its vessel in Vessels.
+    this._lifetime.listen(globalThis, VESSEL_SELECT_EVENT, (event) => {
+      void this._selectVesselByMmsi(event?.detail);
     });
     // Scrolling at a screen edge steps through that side's rail panels.
     this._removeRailEdgeScroll = installRailEdgeScroll();
@@ -825,6 +831,37 @@ export class StyleManager extends ShellFacade {
    * clean-view toggle.
    * @returns {void}
    */
+  /**
+   * Select a vessel by MMSI in the Vessels layer (a Vessel Anomalies card's
+   * action): Vessels switched on if it is off, then the vessel selected and
+   * framed once its load has it (src/ui/vesselSelect.js).
+   * @param {{mmsi: string, name?: string, lat?: number, lon?: number}} detail
+   * @returns {Promise<boolean>} Whether the vessel was selected.
+   */
+  async _selectVesselByMmsi(detail) {
+    const result = await selectVesselByMmsi({
+      mmsi: detail?.mmsi,
+      lat: detail?.lat,
+      lon: detail?.lon,
+      centre: (lat, lon) =>
+        this.runImmediateNavigation('target', () =>
+          this.services.flyToLandmark?.(this.viewer, lat, lon, {
+            range: 6000,
+            pitch: -45,
+            heading: 0,
+            buildingHeight: 0,
+            duration: 2.0,
+          }),
+        ),
+      dataManager: this._dataManager,
+      setLayer: (id, enabled) =>
+        this._dataManager?.setEnabled(id, enabled, { origin: 'user' }),
+    });
+    if (!result.ok && result.reason !== 'cancelled')
+      this._showToast(t('That vessel is not in the Vessels layer now'));
+    return result.ok;
+  }
+
   _initUI() {
     this._displayBindings._initUI();
   }

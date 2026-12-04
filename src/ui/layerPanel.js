@@ -82,6 +82,7 @@ const PANEL_GROUPS = [
       'local-firms',
       'fire-perimeters',
       'gnss-integrity',
+      'vessel-anomalies',
       's2-ghostmaps',
       'shipwrecks',
       'news',
