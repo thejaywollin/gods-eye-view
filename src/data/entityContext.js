@@ -99,7 +99,7 @@ const KINDS = Object.freeze({
   },
   'faa-tfr': {
     kind: msg('flight restriction'),
-    icon: 'block',
+    icon: 'warning',
     headline: ['lowerAltitude', 'upperAltitude'],
   },
   'wildlife-sightings': { kind: msg('sighting'), icon: 'pets' },

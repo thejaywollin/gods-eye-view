@@ -1,5 +1,6 @@
 import { fromDegrees } from '../../geo/ellipsoid.js';
 import { drawOf, findQuery } from '../../render/rendererOf.js';
+import { heightsOf } from '../../queries/heights.js';
 import { cssColor } from '../../render/color.js';
 import { inputFor as defaultInputFor } from '../../input/dispatcher.js';
 import { msg, t, tn } from '../../i18n/index.js';
@@ -282,7 +283,8 @@ export function createFaaTfrLayer({
     } catch {
       query = null;
     }
-    if (typeof query?.sampleHeight !== 'function') return;
+    // No renderer query port (a test double, a stub): nothing to ask.
+    if (!query) return;
     const keys = [];
     const points = [];
     for (const row of _rows)
@@ -302,13 +304,18 @@ export function createFaaTfrLayer({
     for (const key of keys) _ground.set(key, null);
     const epoch = _groundEpoch;
     Promise.resolve()
-      .then(() => query.sampleHeight(points, { against: 'terrain' }))
+      .then(() =>
+        heightsOf(_viewer).batch(points, {
+          against: 'terrain',
+          ellipsoidMisses: true,
+        }),
+      )
       .then((samples) => {
         if (epoch !== _groundEpoch || !_volumes) return;
         let changed = false;
-        samples?.forEach((sample, i) => {
-          if (Number.isFinite(sample?.height)) {
-            _ground.set(keys[i], sample.height);
+        samples?.forEach((height, i) => {
+          if (Number.isFinite(height)) {
+            _ground.set(keys[i], height);
             changed = true;
           }
         });
