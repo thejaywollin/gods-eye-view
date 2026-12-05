@@ -4434,5 +4434,33 @@
   "1–3 days": "1–3 dagar",
   "Older or unknown": "Äldre eller okänt",
   "Colour shows the age of each area.": "Färgen visar åldern på varje område.",
-  "Age counts from WFIGS mapping time, else the record's last edit. Perimeters simplified to ~100 m.": "Åldern räknas från WFIGS kartläggning, annars från postens senaste ändring. Brandgränser förenklade till ~100 m."
+  "Age counts from WFIGS mapping time, else the record's last edit. Perimeters simplified to ~100 m.": "Åldern räknas från WFIGS kartläggning, annars från postens senaste ändring. Brandgränser förenklade till ~100 m.",
+  "Eyewitness search unavailable": "Ögonvittnessökning otillgänglig",
+  "{count} items": {
+    "one": "{count} objekt",
+    "other": "{count} objekt"
+  },
+  "{count} posts near here": {
+    "one": "{count} inlägg i närheten",
+    "other": "{count} inlägg i närheten"
+  },
+  "Public posts and openly licensed photos around a news event. Open a News report and choose Eyewitness Media.": "Offentliga inlägg och fritt licensierade foton kring en nyhetshändelse. Öppna en nyhet i News och välj Ögonvittnesmedia.",
+  "Geotagged items stand at their own place; the rest gather over the event. Social posts show as text with a link: their pictures stay hidden until faces and number plates can be blurred. Archive photos show with their author and licence. Places and times come from the posts and can be wrong.": "Geotaggade objekt står på sin egen plats; resten samlas ovanför händelsen. Inlägg från sociala medier visas som text med en länk: deras bilder förblir dolda tills ansikten och registreringsskyltar kan suddas ut. Arkivfoton visas med upphovsperson och licens. Platser och tider kommer från inläggen och kan vara fel.",
+  "Photo GPS": "Fotots GPS",
+  "Geotagged": "Geotaggad",
+  "Placed by search": "Placerad via sökning",
+  "Not placed": "Inte placerad",
+  "Marked sensitive — open the post to view": "Markerad som känslig — öppna inlägget för att se",
+  "Media not shown until faces and plates can be blurred": "Media visas inte förrän ansikten och skyltar kan suddas ut",
+  "No licence given — open the original": "Ingen licens angiven — öppna originalet",
+  "Some {sources} results need a key — add it in Provider Settings": "Vissa resultat från {sources} kräver en nyckel — lägg till den i Leverantörsinställningar",
+  "{sources} search is not on this server": "Sökning i {sources} finns inte på den här servern",
+  "{sources} search unavailable": "Sökning i {sources} otillgänglig",
+  "Open a News report and choose Eyewitness Media": "Öppna en nyhet i News och välj Ögonvittnesmedia",
+  "Searching public posts and photo archives…": "Söker i offentliga inlägg och fotoarkiv…",
+  "No public media found for this event yet": "Inga offentliga media hittade för händelsen ännu",
+  "Nothing in this time window": "Inget i det här tidsfönstret",
+  "{placed} on the map · {cluster} near the event": "{placed} på kartan · {cluster} vid händelsen",
+  "Eyewitness Media": "Ögonvittnesmedia",
+  "Close the event": "Stäng händelsen"
 }

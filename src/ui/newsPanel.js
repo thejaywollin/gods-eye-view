@@ -2,6 +2,7 @@ import { h, render as renderVue } from 'vue';
 import NewsFeed from './news/NewsFeed.vue';
 
 const LAYER_ID = 'news';
+const EYEWITNESS_LAYER_ID = 'eyewitness';
 const LOAD_MORE_MARGIN_PX = 160;
 // Remounting must not reopen a panel the reader already collapsed.
 const appearedPanels = new WeakSet();
@@ -16,13 +17,26 @@ const set = (node, key, value) => {
  * scroller it asks for the next older page, once per page; other filters or a
  * failed read let it ask again.
  */
-export function createNewsPanel({ container, setLayerParams = () => {} } = {}) {
+export function createNewsPanel({
+  container,
+  setLayerParams = () => {},
+  setEnabled = null,
+} = {}) {
   const document = container?.ownerDocument;
   if (!document?.createElement) return null;
   const panel = container.closest?.('#news-panel');
   const count = panel?.querySelector('#news-panel-count');
   const onParams = (params) =>
     setLayerParams(LAYER_ID, params, { origin: 'user' });
+  // A card's "Eyewitness media": the Eyewitness layer takes the event, then
+  // turns on (or, already on, opens it at once). Without a way to turn
+  // layers on, the cards offer no button.
+  const onEyewitness = setEnabled
+    ? (event) => {
+        setLayerParams(EYEWITNESS_LAYER_ID, { event }, { origin: 'user' });
+        void setEnabled(EYEWITNESS_LAYER_ID, true, { origin: 'user' });
+      }
+    : null;
   let view = null;
   let destroyed = false;
   let requestedAt = -1;
@@ -30,7 +44,7 @@ export function createNewsPanel({ container, setLayerParams = () => {} } = {}) {
 
   function render() {
     if (destroyed) return;
-    renderVue(h(NewsFeed, { view, onParams }), container);
+    renderVue(h(NewsFeed, { view, onParams, onEyewitness }), container);
     const hidden = !view;
     if (panel) set(panel, 'hidden', hidden);
     // The count is the shown section's: Local's list, else the feed.

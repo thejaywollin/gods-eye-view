@@ -545,6 +545,25 @@ function placeLine(report) {
  * service it came through), the sides line, then attestation and media chips. Labels and colours are
  * resolved here so the panel imports no layer code.
  */
+/**
+ * The event a News card hands the Eyewitness layer ("Eyewitness media"): the
+ * headline, where the report places it (its first pin, else its own place)
+ * and when, as `setParams({ event })` takes it.
+ */
+export function eyewitnessEvent(report) {
+  const place = report.pins?.[0] || report.geo || null;
+  return {
+    id: report.event?.id || report.id,
+    title: report.titleEn || report.title,
+    place: place?.place || '',
+    lat: place ? place.lat : null,
+    lon: place ? place.lon : null,
+    precision: place?.precision || null,
+    at: report.event?.lastAt || report.publishedAt,
+    firstAt: report.event?.firstAt || report.publishedAt,
+  };
+}
+
 export function feedCardView(report, now = Date.now()) {
   const severity = reportSeverity(report);
   const style = categoryStyle(report.category);
@@ -574,6 +593,7 @@ export function feedCardView(report, now = Date.now()) {
     sides: sidesLine(report, now),
     sourceLink: sourceLinkLabel(report.url),
     picture: eventPicture(report),
+    eyewitness: eyewitnessEvent(report),
     chips: [
       // An official channel speaking for itself (a ministry, the armed
       // forces, a press service), not an outlet that quotes one.

@@ -4540,5 +4540,35 @@
   "1–3 days": "1–3 jours",
   "Older or unknown": "Plus ancien ou inconnu",
   "Colour shows the age of each area.": "La couleur indique l’âge de chaque zone.",
-  "Age counts from WFIGS mapping time, else the record's last edit. Perimeters simplified to ~100 m.": "Âge compté depuis la cartographie WFIGS, sinon depuis la dernière modification de la fiche. Périmètres simplifiés à ~100 m."
+  "Age counts from WFIGS mapping time, else the record's last edit. Perimeters simplified to ~100 m.": "Âge compté depuis la cartographie WFIGS, sinon depuis la dernière modification de la fiche. Périmètres simplifiés à ~100 m.",
+  "Eyewitness search unavailable": "Recherche de témoignages indisponible",
+  "{count} items": {
+    "one": "{count} élément",
+    "many": "{count} d'éléments",
+    "other": "{count} éléments"
+  },
+  "{count} posts near here": {
+    "one": "{count} publication à proximité",
+    "many": "{count} de publications à proximité",
+    "other": "{count} publications à proximité"
+  },
+  "Public posts and openly licensed photos around a news event. Open a News report and choose Eyewitness Media.": "Publications publiques et photos sous licence libre autour d'un événement d'actualité. Ouvrez un article dans News et choisissez Médias de témoins.",
+  "Geotagged items stand at their own place; the rest gather over the event. Social posts show as text with a link: their pictures stay hidden until faces and number plates can be blurred. Archive photos show with their author and licence. Places and times come from the posts and can be wrong.": "Les éléments géolocalisés se placent à leur propre emplacement ; les autres se regroupent au-dessus de l'événement. Les publications des réseaux sociaux s'affichent en texte avec un lien : leurs images restent masquées tant que les visages et les plaques ne peuvent pas être floutés. Les photos d'archives s'affichent avec leur auteur et leur licence. Les lieux et les heures viennent des publications et peuvent être faux.",
+  "Photo GPS": "GPS de la photo",
+  "Geotagged": "Géolocalisé",
+  "Placed by search": "Placé par la recherche",
+  "Not placed": "Non placé",
+  "Marked sensitive — open the post to view": "Marqué comme sensible — ouvrez la publication pour le voir",
+  "Media not shown until faces and plates can be blurred": "Médias masqués tant que les visages et les plaques ne peuvent pas être floutés",
+  "No licence given — open the original": "Aucune licence indiquée — ouvrez l'original",
+  "Some {sources} results need a key — add it in Provider Settings": "Certains résultats de {sources} nécessitent une clé — ajoutez-la dans les Réglages des fournisseurs",
+  "{sources} search is not on this server": "La recherche {sources} n'existe pas sur ce serveur",
+  "{sources} search unavailable": "Recherche {sources} indisponible",
+  "Open a News report and choose Eyewitness Media": "Ouvrez un article dans News et choisissez Médias de témoins",
+  "Searching public posts and photo archives…": "Recherche dans les publications publiques et les archives photo…",
+  "No public media found for this event yet": "Aucun média public trouvé pour cet événement pour l'instant",
+  "Nothing in this time window": "Rien dans cette période",
+  "{placed} on the map · {cluster} near the event": "{placed} sur la carte · {cluster} près de l'événement",
+  "Eyewitness Media": "Médias de témoins",
+  "Close the event": "Fermer l'événement"
 }

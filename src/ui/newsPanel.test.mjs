@@ -84,7 +84,7 @@ function view(extra = {}) {
   };
 }
 
-function fixture() {
+function fixture({ setEnabled } = {}) {
   document.body.innerHTML = `
     <div id="news-panel" class="collapsed" hidden>
       <span id="news-panel-count">0</span>
@@ -103,6 +103,7 @@ function fixture() {
   const news = createNewsPanel({
     container: document.getElementById('news-panel-body'),
     setLayerParams: (id, params, options) => calls.push([id, params, options]),
+    setEnabled,
   });
   return { news, panel, calls, opened: () => opened };
 }
@@ -188,6 +189,40 @@ test('a card click flies there; open, it links the source and closes', () => {
   open.querySelector('.news-card__main').click();
   assert.deepEqual(calls.at(-1)[1], { clear: true });
   news.destroy();
+});
+
+test('an open card hands its event to the Eyewitness layer and turns it on', () => {
+  const enabled = [];
+  const { news, panel, calls } = fixture({
+    setEnabled: (id, on, options) => enabled.push([id, on, options]),
+  });
+  news.update(view({ selected: feedCardView(big, NOW) }));
+  const button = panel.querySelector('.news-card.is-open .news-card__eyewitness');
+  assert.equal(button.textContent, 'Eyewitness Media');
+  button.click();
+  assert.deepEqual(calls.at(-1), [
+    'eyewitness',
+    {
+      event: {
+        id: 'big',
+        title: 'Strike on Kharkiv',
+        place: 'Kharkiv',
+        lat: 50,
+        lon: 36,
+        precision: null,
+        at: '2026-10-28T09:50:00.000Z',
+        firstAt: '2026-10-28T09:00:00.000Z',
+      },
+    },
+    { origin: 'user' },
+  ]);
+  assert.deepEqual(enabled, [['eyewitness', true, { origin: 'user' }]]);
+  news.destroy();
+  // A host that cannot turn layers on gets no button.
+  const plain = fixture();
+  plain.news.update(view({ selected: feedCardView(big, NOW) }));
+  assert.equal(plain.panel.querySelector('.news-card__eyewitness'), null);
+  plain.news.destroy();
 });
 
 test('filters, the Local section and empty or failed reads', () => {

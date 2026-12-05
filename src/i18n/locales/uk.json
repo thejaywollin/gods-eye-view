@@ -4646,5 +4646,37 @@
   "1–3 days": "1–3 дні",
   "Older or unknown": "Старше або невідомо",
   "Colour shows the age of each area.": "Колір показує вік кожної ділянки.",
-  "Age counts from WFIGS mapping time, else the record's last edit. Perimeters simplified to ~100 m.": "Вік — від картування WFIGS, інакше від останнього редагування запису. Контури спрощено до ~100 м."
+  "Age counts from WFIGS mapping time, else the record's last edit. Perimeters simplified to ~100 m.": "Вік — від картування WFIGS, інакше від останнього редагування запису. Контури спрощено до ~100 м.",
+  "Eyewitness search unavailable": "Пошук свідчень недоступний",
+  "{count} items": {
+    "one": "{count} матеріал",
+    "few": "{count} матеріали",
+    "many": "{count} матеріалів",
+    "other": "{count} матеріалу"
+  },
+  "{count} posts near here": {
+    "one": "{count} допис поруч",
+    "few": "{count} дописи поруч",
+    "many": "{count} дописів поруч",
+    "other": "{count} допису поруч"
+  },
+  "Public posts and openly licensed photos around a news event. Open a News report and choose Eyewitness Media.": "Публічні дописи та фото з вільною ліцензією навколо новинної події. Відкрийте повідомлення в News і виберіть «Матеріали очевидців».",
+  "Geotagged items stand at their own place; the rest gather over the event. Social posts show as text with a link: their pictures stay hidden until faces and number plates can be blurred. Archive photos show with their author and licence. Places and times come from the posts and can be wrong.": "Матеріали з геоміткою стоять на своєму місці; решта збирається над подією. Дописи із соцмереж показано як текст із посиланням: їхні зображення приховано, доки не можна розмити обличчя та номери. Архівні фото показано з автором і ліцензією. Місця й час узято з дописів, і вони можуть бути хибними.",
+  "Photo GPS": "GPS знімка",
+  "Geotagged": "З геоміткою",
+  "Placed by search": "Розміщено за пошуком",
+  "Not placed": "Не розміщено",
+  "Marked sensitive — open the post to view": "Позначено як делікатне — відкрийте допис, щоб переглянути",
+  "Media not shown until faces and plates can be blurred": "Медіа приховано, доки не можна розмити обличчя та номери",
+  "No licence given — open the original": "Ліцензію не вказано — відкрийте оригінал",
+  "Some {sources} results need a key — add it in Provider Settings": "Частина результатів {sources} потребує ключа — додайте його в налаштуваннях провайдерів",
+  "{sources} search is not on this server": "Пошуку {sources} немає на цьому сервері",
+  "{sources} search unavailable": "Пошук {sources} недоступний",
+  "Open a News report and choose Eyewitness Media": "Відкрийте повідомлення в News і виберіть «Матеріали очевидців»",
+  "Searching public posts and photo archives…": "Пошук у публічних дописах і фотоархівах…",
+  "No public media found for this event yet": "Публічних матеріалів про цю подію поки немає",
+  "Nothing in this time window": "За цей період нічого немає",
+  "{placed} on the map · {cluster} near the event": "{placed} на карті · {cluster} біля події",
+  "Eyewitness Media": "Матеріали очевидців",
+  "Close the event": "Закрити подію"
 }

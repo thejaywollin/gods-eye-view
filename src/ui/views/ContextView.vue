@@ -12,6 +12,7 @@ import { useEntityCardStore } from '../stores/entityCard.js';
 import { useSceneStore } from '../stores/scenes.js';
 import AwarenessPanel from './panels/AwarenessPanel.vue';
 import BhoteKoshiPanel from './panels/BhoteKoshiPanel.vue';
+import EyewitnessPanel from './panels/EyewitnessPanel.vue';
 import EntityCard from './panels/EntityCard.vue';
 import ViewContext from './panels/ViewContext.vue';
 import SpaceMissionsPanel from './panels/SpaceMissionsPanel.vue';
@@ -249,6 +250,7 @@ watch(
     </RailPanel>
     <SpaceMissionsPanel />
     <BhoteKoshiPanel />
+    <EyewitnessPanel />
   </aside>
 
   <div id="scene-runtime" :class="{ active: !!sceneRuntime }">{{ sceneRuntime }}</div>

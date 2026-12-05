@@ -4540,5 +4540,35 @@
   "1–3 days": "1–3 ימים",
   "Older or unknown": "ישן יותר או לא ידוע",
   "Colour shows the age of each area.": "הצבע מציין את הגיל של כל שטח.",
-  "Age counts from WFIGS mapping time, else the record's last edit. Perimeters simplified to ~100 m.": "הגיל נספר ממועד המיפוי של WFIGS, או מהעריכה האחרונה של הרשומה. קווי המתאר מפושטים לכ־100 מ׳."
+  "Age counts from WFIGS mapping time, else the record's last edit. Perimeters simplified to ~100 m.": "הגיל נספר ממועד המיפוי של WFIGS, או מהעריכה האחרונה של הרשומה. קווי המתאר מפושטים לכ־100 מ׳.",
+  "Eyewitness search unavailable": "חיפוש עדויות אינו זמין",
+  "{count} items": {
+    "one": "פריט אחד ({count})",
+    "two": "{count} פריטים",
+    "other": "{count} פריטים"
+  },
+  "{count} posts near here": {
+    "one": "פוסט אחד בקרבת מקום ({count})",
+    "two": "{count} פוסטים בקרבת מקום",
+    "other": "{count} פוסטים בקרבת מקום"
+  },
+  "Public posts and openly licensed photos around a news event. Open a News report and choose Eyewitness Media.": "פוסטים ציבוריים ותמונות ברישיון חופשי סביב אירוע חדשותי. פתחו ידיעה ב-News ובחרו מדיה של עדי ראייה.",
+  "Geotagged items stand at their own place; the rest gather over the event. Social posts show as text with a link: their pictures stay hidden until faces and number plates can be blurred. Archive photos show with their author and licence. Places and times come from the posts and can be wrong.": "פריטים עם תיוג גאוגרפי מוצגים במקומם; השאר מתקבצים מעל האירוע. פוסטים מרשתות חברתיות מוצגים כטקסט עם קישור: התמונות שלהם מוסתרות עד שאפשר יהיה לטשטש פנים ולוחיות רישוי. תמונות ארכיון מוצגות עם היוצר והרישיון. המקומות והזמנים לקוחים מהפוסטים ועשויים להיות שגויים.",
+  "Photo GPS": "GPS של התמונה",
+  "Geotagged": "מתויג גאוגרפית",
+  "Placed by search": "מוקם לפי חיפוש",
+  "Not placed": "לא מוקם",
+  "Marked sensitive — open the post to view": "סומן כרגיש — פתחו את הפוסט כדי לצפות",
+  "Media not shown until faces and plates can be blurred": "המדיה מוסתרת עד שאפשר יהיה לטשטש פנים ולוחיות",
+  "No licence given — open the original": "לא צוין רישיון — פתחו את המקור",
+  "Some {sources} results need a key — add it in Provider Settings": "חלק מהתוצאות של {sources} דורשות מפתח — הוסיפו אותו בהגדרות הספקים",
+  "{sources} search is not on this server": "החיפוש ב-{sources} אינו קיים בשרת הזה",
+  "{sources} search unavailable": "החיפוש ב-{sources} אינו זמין",
+  "Open a News report and choose Eyewitness Media": "פתחו ידיעה ב-News ובחרו מדיה של עדי ראייה",
+  "Searching public posts and photo archives…": "מחפש בפוסטים ציבוריים ובארכיוני תמונות…",
+  "No public media found for this event yet": "עדיין לא נמצאה מדיה ציבורית לאירוע הזה",
+  "Nothing in this time window": "אין דבר בחלון הזמן הזה",
+  "{placed} on the map · {cluster} near the event": "{placed} על המפה · {cluster} ליד האירוע",
+  "Eyewitness Media": "מדיה של עדי ראייה",
+  "Close the event": "סגירת האירוע"
 }

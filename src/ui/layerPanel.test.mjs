@@ -52,8 +52,9 @@ test('Wildlife follows Events and precedes Weather', () => {
   );
   const wildlife = order.findIndex(({ id }) => id === 'wildlife-sightings');
   assert.equal(order[wildlife].label, 'Wildlife');
-  // News is the last of Events.
-  assert.equal(order[wildlife - 1].id, 'news');
+  // News, then the Eyewitness media it opens, end Events.
+  assert.equal(order[wildlife - 2].id, 'news');
+  assert.equal(order[wildlife - 1].id, 'eyewitness');
   assert.equal(order[wildlife + 1].id, 'air-quality');
   assert.equal(order.filter(({ id }) => id === 'wildlife-sightings').length, 1);
 });

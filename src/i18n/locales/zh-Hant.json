@@ -4328,5 +4328,31 @@
   "1–3 days": "1–3 天",
   "Older or unknown": "更早或未知",
   "Colour shows the age of each area.": "顏色表示各區域在所示時刻的年齡。",
-  "Age counts from WFIGS mapping time, else the record's last edit. Perimeters simplified to ~100 m.": "時長從 WFIGS 測繪時間算起，否則從記錄的最後編輯時間算起。邊界已簡化至約 100 米。"
+  "Age counts from WFIGS mapping time, else the record's last edit. Perimeters simplified to ~100 m.": "時長從 WFIGS 測繪時間算起，否則從記錄的最後編輯時間算起。邊界已簡化至約 100 米。",
+  "Eyewitness search unavailable": "目擊者搜索不可用",
+  "{count} items": {
+    "other": "{count} 項"
+  },
+  "{count} posts near here": {
+    "other": "附近 {count} 條帖子"
+  },
+  "Public posts and openly licensed photos around a news event. Open a News report and choose Eyewitness Media.": "新聞事件周邊的公開帖子和自由許可照片。在 News 中打開一條報道並選擇“目擊者媒體”。",
+  "Geotagged items stand at their own place; the rest gather over the event. Social posts show as text with a link: their pictures stay hidden until faces and number plates can be blurred. Archive photos show with their author and licence. Places and times come from the posts and can be wrong.": "帶地理標記的項目顯示在各自的位置；其餘的聚集在事件上方。社交平臺帖子以帶鏈接的文字顯示：在可以模糊人臉和車牌之前，其圖片保持隱藏。檔案照片顯示作者和許可。地點和時間來自帖子，可能有誤。",
+  "Photo GPS": "照片 GPS",
+  "Geotagged": "帶地理標記",
+  "Placed by search": "按搜索定位",
+  "Not placed": "未定位",
+  "Marked sensitive — open the post to view": "已標記為敏感 — 打開帖子查看",
+  "Media not shown until faces and plates can be blurred": "在可以模糊人臉和車牌之前不顯示媒體",
+  "No licence given — open the original": "未註明許可 — 打開原始來源",
+  "Some {sources} results need a key — add it in Provider Settings": "部分 {sources} 結果需要密鑰 — 請在提供方設置中添加",
+  "{sources} search is not on this server": "此服務器上沒有 {sources} 搜索",
+  "{sources} search unavailable": "{sources} 搜索不可用",
+  "Open a News report and choose Eyewitness Media": "在 News 中打開一條報道並選擇“目擊者媒體”",
+  "Searching public posts and photo archives…": "正在搜索公開帖子和照片檔案…",
+  "No public media found for this event yet": "尚未找到此事件的公開媒體",
+  "Nothing in this time window": "此時間段內沒有內容",
+  "{placed} on the map · {cluster} near the event": "地圖上 {placed} · 事件附近 {cluster}",
+  "Eyewitness Media": "目擊者媒體",
+  "Close the event": "關閉事件"
 }

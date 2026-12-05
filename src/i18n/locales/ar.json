@@ -4858,5 +4858,41 @@
   "1–3 days": "1–3 أيام",
   "Older or unknown": "أقدم أو غير معروف",
   "Colour shows the age of each area.": "يبيّن اللون عمر كل منطقة.",
-  "Age counts from WFIGS mapping time, else the record's last edit. Perimeters simplified to ~100 m.": "يُحسب العمر من وقت رسم WFIGS للحدود، وإلا فمن آخر تعديل للسجل. الحدود مبسّطة إلى نحو 100 م."
+  "Age counts from WFIGS mapping time, else the record's last edit. Perimeters simplified to ~100 m.": "يُحسب العمر من وقت رسم WFIGS للحدود، وإلا فمن آخر تعديل للسجل. الحدود مبسّطة إلى نحو 100 م.",
+  "Eyewitness search unavailable": "البحث عن شهادات العيان غير متاح",
+  "{count} items": {
+    "zero": "{count} عنصر",
+    "one": "عنصر واحد ({count})",
+    "two": "عنصران ({count})",
+    "few": "{count} عناصر",
+    "many": "{count} عنصرًا",
+    "other": "{count} عنصر"
+  },
+  "{count} posts near here": {
+    "zero": "{count} منشور قريب",
+    "one": "منشور واحد قريب ({count})",
+    "two": "منشوران قريبان ({count})",
+    "few": "{count} منشورات قريبة",
+    "many": "{count} منشورًا قريبًا",
+    "other": "{count} منشور قريب"
+  },
+  "Public posts and openly licensed photos around a news event. Open a News report and choose Eyewitness Media.": "منشورات عامة وصور بترخيص مفتوح حول حدث إخباري. افتح خبرًا في News واختر وسائط شهود العيان.",
+  "Geotagged items stand at their own place; the rest gather over the event. Social posts show as text with a link: their pictures stay hidden until faces and number plates can be blurred. Archive photos show with their author and licence. Places and times come from the posts and can be wrong.": "العناصر ذات الوسم الجغرافي تظهر في مكانها؛ ويتجمع الباقي فوق الحدث. تظهر منشورات الشبكات الاجتماعية نصًا مع رابط: تبقى صورها مخفية إلى أن يصبح طمس الوجوه ولوحات السيارات ممكنًا. تظهر صور الأرشيف مع مؤلفها وترخيصها. الأماكن والأوقات مأخوذة من المنشورات وقد تكون خاطئة.",
+  "Photo GPS": "GPS الصورة",
+  "Geotagged": "موسوم جغرافيًا",
+  "Placed by search": "موضوع بالبحث",
+  "Not placed": "غير محدد الموقع",
+  "Marked sensitive — open the post to view": "مُعلَّم كحساس — افتح المنشور لعرضه",
+  "Media not shown until faces and plates can be blurred": "الوسائط مخفية إلى أن يصبح طمس الوجوه واللوحات ممكنًا",
+  "No licence given — open the original": "لم يُذكر ترخيص — افتح الأصل",
+  "Some {sources} results need a key — add it in Provider Settings": "بعض نتائج {sources} تحتاج إلى مفتاح — أضفه في إعدادات المزوّدين",
+  "{sources} search is not on this server": "البحث في {sources} غير موجود على هذا الخادم",
+  "{sources} search unavailable": "البحث في {sources} غير متاح",
+  "Open a News report and choose Eyewitness Media": "افتح خبرًا في News واختر وسائط شهود العيان",
+  "Searching public posts and photo archives…": "جارٍ البحث في المنشورات العامة وأرشيفات الصور…",
+  "No public media found for this event yet": "لم يُعثر بعد على وسائط عامة لهذا الحدث",
+  "Nothing in this time window": "لا شيء في هذه الفترة",
+  "{placed} on the map · {cluster} near the event": "{placed} على الخريطة · {cluster} قرب الحدث",
+  "Eyewitness Media": "وسائط شهود العيان",
+  "Close the event": "إغلاق الحدث"
 }
