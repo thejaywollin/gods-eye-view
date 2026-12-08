@@ -3471,6 +3471,7 @@
   "{region}, {country}": "{region}, {country}",
   "via {source}": "через {source}",
   "Local in the News layer: the day’s news from the outlets of the country in view": "Розділ «Місцеві» в шарі «Новини»: новини дня від медіа країни в кадрі",
+  "Reddit posts with photos or video about a news event, beside Bluesky’s": "Дописи Reddit з фото чи відео про новинну подію поруч із дописами Bluesky",
   "{provider} refused its key": "{provider} відхилив ключ",
   "Check {envVars} in Provider Settings": "Перевірте {envVars} у «Налаштуваннях постачальників»",
   "{provider} key required": "Потрібен ключ {provider}",

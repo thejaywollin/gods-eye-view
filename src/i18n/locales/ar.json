@@ -3643,6 +3643,7 @@
   "{region}, {country}": "{region}، {country}",
   "via {source}": "عبر {source}",
   "Local in the News layer: the day’s news from the outlets of the country in view": "قسم «محلي» في طبقة الأخبار: أخبار اليوم من وسائل إعلام البلد المعروض",
+  "Reddit posts with photos or video about a news event, beside Bluesky’s": "منشورات Reddit التي تحتوي على صور أو فيديو عن حدث إخباري، إلى جانب منشورات Bluesky",
   "{provider} refused its key": "رفض {provider} مفتاحه",
   "Check {envVars} in Provider Settings": "تحقق من {envVars} في «إعدادات المزوّدين»",
   "{provider} key required": "مفتاح {provider} مطلوب",

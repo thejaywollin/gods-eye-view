@@ -3213,6 +3213,7 @@
   "{region}, {country}": "{country} {region}",
   "via {source}": "来自 {source}",
   "Local in the News layer: the day’s news from the outlets of the country in view": "新闻图层的“本地”分区：当前视野所在国家的媒体当天的新闻",
+  "Reddit posts with photos or video about a news event, beside Bluesky’s": "关于新闻事件的带照片或视频的 Reddit 帖子，与 Bluesky 帖子并列",
   "{provider} refused its key": "{provider} 拒绝了密钥",
   "Check {envVars} in Provider Settings": "请在服务商设置中检查 {envVars}",
   "{provider} key required": "需要 {provider} 密钥",

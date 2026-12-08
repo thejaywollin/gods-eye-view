@@ -110,6 +110,16 @@ export const KEY_SETUP_KEYS = Object.freeze([
     tier: 'free',
   }),
   Object.freeze({
+    id: 'reddit',
+    title: 'REDDIT', // i18n-ignore: provider product name
+    unlocks: msg(
+      'Reddit posts with photos or video about a news event, beside Bluesky’s',
+    ),
+    getUrl: 'https://www.reddit.com/prefs/apps',
+    envVars: Object.freeze(['REDDIT_CLIENT_ID', 'REDDIT_CLIENT_SECRET']),
+    tier: 'free',
+  }),
+  Object.freeze({
     id: 'tomtom',
     title: 'TOMTOM', // i18n-ignore: provider product name
     unlocks: msg('Real live traffic (keyless runs a simulation)'),

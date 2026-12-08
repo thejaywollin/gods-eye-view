@@ -3213,6 +3213,7 @@
   "{region}, {country}": "{country}・{region}",
   "via {source}": "{source}経由",
   "Local in the News layer: the day’s news from the outlets of the country in view": "ニュースレイヤーのローカル：表示中の国のメディアによる今日のニュース",
+  "Reddit posts with photos or video about a news event, beside Bluesky’s": "ニュースの出来事に関する写真や動画付きの Reddit 投稿（Bluesky の投稿と並べて表示）",
   "{provider} refused its key": "{provider}がキーを拒否しました",
   "Check {envVars} in Provider Settings": "プロバイダー設定で{envVars}を確認してください",
   "{provider} key required": "{provider}のキーが必要です",

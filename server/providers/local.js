@@ -35,6 +35,7 @@ import { droneAirspaceProxy } from './droneAirspace.js';
 import { faaTfrProxy } from './faaTfr.js';
 import { newsProxy } from './news.js';
 import { internetOutagesProxy } from './internetOutages.js';
+import { eyewitnessSocialProxy } from './eyewitness/social.js';
 import { inaturalistProxy } from './inaturalist/observations.js';
 import { acartiaProxy } from './acartia.js';
 import { cycloneProxy } from './cyclones.js';
@@ -99,6 +100,7 @@ function localProviderPlugins({
     faaTfrProxy(),
     newsProxy(),
     internetOutagesProxy(),
+    eyewitnessSocialProxy(),
     inaturalistProxy(),
     acartiaProxy(),
     fireballsProxy(),

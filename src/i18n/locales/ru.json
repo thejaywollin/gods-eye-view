@@ -3471,6 +3471,7 @@
   "{region}, {country}": "{region}, {country}",
   "via {source}": "через {source}",
   "Local in the News layer: the day’s news from the outlets of the country in view": "Раздел «Местные» в слое «Новости»: новости дня от СМИ страны в кадре",
+  "Reddit posts with photos or video about a news event, beside Bluesky’s": "Посты Reddit с фото или видео о новостном событии рядом с постами Bluesky",
   "{provider} refused its key": "{provider} отклонил ключ",
   "Check {envVars} in Provider Settings": "Проверьте {envVars} в «Настройках провайдеров»",
   "{provider} key required": "Нужен ключ {provider}",
