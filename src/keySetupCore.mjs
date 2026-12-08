@@ -120,6 +120,16 @@ export const KEY_SETUP_KEYS = Object.freeze([
     tier: 'free',
   }),
   Object.freeze({
+    id: 'flickr',
+    title: 'FLICKR', // i18n-ignore: provider product name
+    unlocks: msg(
+      'Eyewitness photos: Creative Commons and public-domain Flickr photos taken near a news event, beside Wikimedia Commons',
+    ),
+    getUrl: 'https://www.flickr.com/services/apps/create/apply/',
+    envVars: Object.freeze(['FLICKR_API_KEY']),
+    tier: 'free',
+  }),
+  Object.freeze({
     id: 'tomtom',
     title: 'TOMTOM', // i18n-ignore: provider product name
     unlocks: msg('Real live traffic (keyless runs a simulation)'),

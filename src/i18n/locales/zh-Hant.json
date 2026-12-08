@@ -3214,6 +3214,7 @@
   "via {source}": "來自 {source}",
   "Local in the News layer: the day’s news from the outlets of the country in view": "新聞圖層的“本地”分區：當前視野所在國家的媒體當天的新聞",
   "Reddit posts with photos or video about a news event, beside Bluesky’s": "關於新聞事件的帶照片或視頻的 Reddit 帖子，與 Bluesky 帖子並列",
+  "Eyewitness photos: Creative Commons and public-domain Flickr photos taken near a news event, beside Wikimedia Commons": "目擊者照片：在新聞事件附近拍攝、採用知識共享許可或屬於公有領域的 Flickr 照片，與維基共享資源一同顯示",
   "{provider} refused its key": "{provider} 拒絕了密鑰",
   "Check {envVars} in Provider Settings": "請在服務商設置中檢查 {envVars}",
   "{provider} key required": "需要 {provider} 密鑰",

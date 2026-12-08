@@ -3472,6 +3472,7 @@
   "via {source}": "через {source}",
   "Local in the News layer: the day’s news from the outlets of the country in view": "Розділ «Місцеві» в шарі «Новини»: новини дня від медіа країни в кадрі",
   "Reddit posts with photos or video about a news event, beside Bluesky’s": "Дописи Reddit з фото чи відео про новинну подію поруч із дописами Bluesky",
+  "Eyewitness photos: Creative Commons and public-domain Flickr photos taken near a news event, beside Wikimedia Commons": "Фото очевидців: знімки Flickr за ліцензіями Creative Commons або в суспільному надбанні, зроблені поблизу події, поряд із Вікісховищем",
   "{provider} refused its key": "{provider} відхилив ключ",
   "Check {envVars} in Provider Settings": "Перевірте {envVars} у «Налаштуваннях постачальників»",
   "{provider} key required": "Потрібен ключ {provider}",

@@ -3386,6 +3386,7 @@
   "via {source}": "via {source}",
   "Local in the News layer: the day’s news from the outlets of the country in view": "\"Local\" na camada de notícias: as notícias do dia dos veículos de imprensa do país na vista",
   "Reddit posts with photos or video about a news event, beside Bluesky’s": "Publicações do Reddit com fotos ou vídeo sobre um acontecimento noticiado, ao lado das do Bluesky",
+  "Eyewitness photos: Creative Commons and public-domain Flickr photos taken near a news event, beside Wikimedia Commons": "Fotos de testemunhas: fotos do Flickr com licença Creative Commons ou em domínio público, tiradas perto de um acontecimento, ao lado do Wikimedia Commons",
   "{provider} refused its key": "{provider} recusou a chave",
   "Check {envVars} in Provider Settings": "Verifique {envVars} em \"Configurações de provedores\"",
   "{provider} key required": "Chave do {provider} necessária",
