@@ -4746,5 +4746,31 @@
   "Watching {n} vessels": {
     "other": "{n}隻を監視中"
   },
-  "MMSI {id}": "MMSI {id}"
+  "MMSI {id}": "MMSI {id}",
+  "Eyewitness search unavailable": "目撃情報の検索は利用できません",
+  "{count} items": {
+    "other": "{count}件"
+  },
+  "{count} posts near here": {
+    "other": "付近の投稿 {count}件"
+  },
+  "Public posts and openly licensed photos around a news event. Open a News report and choose Eyewitness Media.": "ニュースの出来事の周辺で見つかった公開投稿と自由ライセンスの写真。News で記事を開き、「目撃メディア」を選んでください。",
+  "Geotagged items stand at their own place; the rest gather over the event. Social posts show as text with a link: their pictures stay hidden until faces and number plates can be blurred. Archive photos show with their author and licence. Places and times come from the posts and can be wrong.": "ジオタグ付きの項目はその場所に表示され、それ以外は出来事の上にまとめて表示されます。SNS の投稿はリンク付きのテキストとして表示され、顔やナンバープレートをぼかせるようになるまで画像は表示されません。アーカイブの写真は作者とライセンス付きで表示されます。場所と時刻は投稿によるもので、誤っている場合があります。",
+  "Photo GPS": "写真の GPS",
+  "Geotagged": "ジオタグ付き",
+  "Placed by search": "検索で配置",
+  "Not placed": "位置不明",
+  "Marked sensitive — open the post to view": "センシティブと指定 — 投稿を開いて表示",
+  "Media not shown until faces and plates can be blurred": "顔やナンバープレートをぼかせるようになるまでメディアは表示されません",
+  "No licence given — open the original": "ライセンスの記載なし — 元の投稿を開く",
+  "Some {sources} results need a key — add it in Provider Settings": "{sources} の一部の結果にはキーが必要です — プロバイダー設定で追加してください",
+  "{sources} search is not on this server": "このサーバーには {sources} の検索がありません",
+  "{sources} search unavailable": "{sources} の検索は利用できません",
+  "Open a News report and choose Eyewitness Media": "News で記事を開き、「目撃メディア」を選んでください",
+  "Searching public posts and photo archives…": "公開投稿と写真アーカイブを検索中…",
+  "No public media found for this event yet": "この出来事の公開メディアはまだ見つかっていません",
+  "Nothing in this time window": "この時間帯には何もありません",
+  "{placed} on the map · {cluster} near the event": "地図上 {placed} · 出来事付近 {cluster}",
+  "Eyewitness Media": "目撃メディア",
+  "Close the event": "出来事を閉じる"
 }

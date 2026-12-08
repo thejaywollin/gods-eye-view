@@ -662,6 +662,7 @@ export const LAYER_STATE_REGISTRY = Object.freeze([
     disposition: 'enabled-only',
   }),
   Object.freeze({ id: 'earthquakes', token: 'e', disposition: 'enabled-only' }),
+  Object.freeze({ id: 'eyewitness', token: '0c', disposition: 'enabled-only' }),
   Object.freeze({ id: 'faa-tfr', token: '09', disposition: 'enabled-only' }),
   Object.freeze({
     id: 'fire-perimeters',

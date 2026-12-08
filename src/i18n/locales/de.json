@@ -4869,5 +4869,33 @@
     "one": "{n} Schiff beobachtet",
     "other": "{n} Schiffe beobachtet"
   },
-  "MMSI {id}": "MMSI {id}"
+  "MMSI {id}": "MMSI {id}",
+  "Eyewitness search unavailable": "Augenzeugensuche nicht verfügbar",
+  "{count} items": {
+    "one": "{count} Eintrag",
+    "other": "{count} Einträge"
+  },
+  "{count} posts near here": {
+    "one": "{count} Beitrag in der Nähe",
+    "other": "{count} Beiträge in der Nähe"
+  },
+  "Public posts and openly licensed photos around a news event. Open a News report and choose Eyewitness Media.": "Öffentliche Beiträge und frei lizenzierte Fotos rund um ein Nachrichtenereignis. Öffne eine Meldung in News und wähle Augenzeugenmedien.",
+  "Geotagged items stand at their own place; the rest gather over the event. Social posts show as text with a link: their pictures stay hidden until faces and number plates can be blurred. Archive photos show with their author and licence. Places and times come from the posts and can be wrong.": "Geotaggte Einträge stehen an ihrem eigenen Ort; die übrigen sammeln sich über dem Ereignis. Beiträge aus sozialen Netzwerken erscheinen als Text mit Link: Ihre Bilder bleiben verborgen, bis Gesichter und Kennzeichen unkenntlich gemacht werden können. Archivfotos erscheinen mit Urheber und Lizenz. Orte und Zeiten stammen aus den Beiträgen und können falsch sein.",
+  "Photo GPS": "Foto-GPS",
+  "Geotagged": "Geotaggt",
+  "Placed by search": "Per Suche verortet",
+  "Not placed": "Nicht verortet",
+  "Marked sensitive — open the post to view": "Als heikel markiert — zum Ansehen den Beitrag öffnen",
+  "Media not shown until faces and plates can be blurred": "Medien ausgeblendet, bis Gesichter und Kennzeichen unkenntlich gemacht werden können",
+  "No licence given — open the original": "Keine Lizenz angegeben — Original öffnen",
+  "Some {sources} results need a key — add it in Provider Settings": "Einige Ergebnisse von {sources} brauchen einen Schlüssel — in den Anbietereinstellungen hinzufügen",
+  "{sources} search is not on this server": "Die Suche in {sources} gibt es auf diesem Server nicht",
+  "{sources} search unavailable": "Suche in {sources} nicht verfügbar",
+  "Open a News report and choose Eyewitness Media": "Öffne eine Meldung in News und wähle Augenzeugenmedien",
+  "Searching public posts and photo archives…": "Öffentliche Beiträge und Fotoarchive werden durchsucht…",
+  "No public media found for this event yet": "Noch keine öffentlichen Medien zu diesem Ereignis gefunden",
+  "Nothing in this time window": "Nichts in diesem Zeitraum",
+  "{placed} on the map · {cluster} near the event": "{placed} auf der Karte · {cluster} beim Ereignis",
+  "Eyewitness Media": "Augenzeugenmedien",
+  "Close the event": "Ereignis schließen"
 }

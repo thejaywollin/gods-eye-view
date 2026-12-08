@@ -21,6 +21,8 @@ import NewsCard from './NewsCard.vue';
 const props = defineProps({
   view: { type: Object, default: null },
   onParams: { type: Function, default: () => {} },
+  // A card's "Eyewitness media" button: the event it hands over.
+  onEyewitness: { type: Function, default: null },
 });
 
 const filters = computed(() => props.view?.filters ?? {});
@@ -183,6 +185,7 @@ const clear = () => props.onParams({ clear: true });
       open
       :on-choose="choose"
       :on-clear="clear"
+      :on-eyewitness="onEyewitness"
     />
 
     <section
@@ -231,6 +234,7 @@ const clear = () => props.onParams({ clear: true });
             :open="item.id === selectedId"
             :on-choose="choose"
             :on-clear="clear"
+            :on-eyewitness="onEyewitness"
           />
         </li>
       </ol>
@@ -260,6 +264,7 @@ const clear = () => props.onParams({ clear: true });
             :open="item.id === selectedId"
             :on-choose="choose"
             :on-clear="clear"
+            :on-eyewitness="onEyewitness"
           />
         </li>
       </ol>

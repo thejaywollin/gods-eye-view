@@ -99,7 +99,7 @@ function withPublishedBase(
 
 // The ledger before Wildlife Sightings took the last digit and News,
 // Shipwrecks, Rail, Aurora, Fireballs, Weather Balloons, Fossils and
-// Stratigraphy the first pairs, for the allocation rules written against it.
+// Stratigraphy (and the other wave layers) the first pairs, for the allocation rules written against it.
 const beforeLastDigitRows = reservationRows.filter(
   ([id]) =>
     ![
@@ -116,6 +116,7 @@ const beforeLastDigitRows = reservationRows.filter(
       'faa-tfr',
       'aircraft-anomalies',
       'vessel-anomalies',
+      'eyewitness',
     ].includes(id),
 );
 
@@ -194,6 +195,11 @@ function writeCodecFixture(cwd, rows, entries) {
       /  Object\.freeze\(\{\s*id: 'vessel-anomalies',[\s\S]*?\}\),\n/,
       '',
     );
+  if (!rows.some(([id]) => id === 'eyewitness'))
+    source = source.replace(
+      /  Object\.freeze\(\{\s*id: 'eyewitness',[\s\S]*?\}\),\n/,
+      '',
+    );
   const registryEnd = ']);\n\nexport const REGISTERED_LAYER_IDS';
   assert.equal(source.split(registryEnd).length, 2);
   const additions = entries
@@ -217,7 +223,7 @@ test('reservation ledger is complete, pinned, and rejects duplicate or malformed
     { ...parseLayerStateTokenReservations(reservationRows) },
     { ...LAYER_STATE_TOKEN_RESERVATIONS },
   );
-  assert.equal(Object.keys(LAYER_STATE_TOKEN_RESERVATIONS).length, 48);
+  assert.equal(Object.keys(LAYER_STATE_TOKEN_RESERVATIONS).length, 49);
   assert.deepEqual(
     { ...LAYER_STATE_TOKEN_RESERVATIONS },
     {
@@ -242,6 +248,7 @@ test('reservation ledger is complete, pinned, and rejects duplicate or malformed
       'faa-tfr': '09',
       'aircraft-anomalies': '0a',
       'vessel-anomalies': '0b',
+      eyewitness: '0c',
     },
   );
   assert.throws(
@@ -267,9 +274,9 @@ test('reservation ledger is complete, pinned, and rejects duplicate or malformed
     /Duplicate layer-state token reservation/,
   );
   assert.equal(
-    parseLayerStateTokenReservations([...reservationRows, ['future', '0c']])
+    parseLayerStateTokenReservations([...reservationRows, ['future', '0d']])
       .future,
-    '0c',
+    '0d',
   );
   assert.throws(
     () =>
@@ -500,19 +507,19 @@ test('an isolated valid two-character fixture round-trips an l field beyond the 
 test('checker reads a complete future base ledger and rejects retired-token reuse', () => {
   withPublishedBase(
     {
-      rows: [...reservationRows, ['retired-layer', '0c']],
+      rows: [...reservationRows, ['retired-layer', '0d']],
       source:
-        'export const LAYER_STATE_TOKEN_RESERVATIONS = Object.freeze({ ["retired-layer"]: "0c" });\n',
+        'export const LAYER_STATE_TOKEN_RESERVATIONS = Object.freeze({ ["retired-layer"]: "0d" });\n',
     },
     (cwd) => {
       const published = readPublishedLayerStateReservations('HEAD', cwd);
-      assert.equal(Object.keys(published).length, 49);
-      assert.equal(published['retired-layer'], '0c');
+      assert.equal(Object.keys(published).length, 50);
+      assert.equal(published['retired-layer'], '0d');
       assert.throws(
         () =>
           validateLayerStateAllocations(published, {
             ...LAYER_STATE_TOKEN_RESERVATIONS,
-            newcomer: '0c',
+            newcomer: '0d',
           }),
         /changed or removed/,
       );

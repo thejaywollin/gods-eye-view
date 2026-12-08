@@ -332,7 +332,9 @@
       "src/ui/stores/live.js",
       "src/ui/views/panels/LivePanel.vue",
       "src/ui/views/panels/CockpitLivePage.vue",
-      "src/ui/liveScreen.js"
+      "src/ui/liveScreen.js",
+      "src/ui/stores/eyewitnessPanel.js",
+      "src/ui/views/panels/EyewitnessPanel.vue"
     ],
     "external": ["vue", "pinia", "vue-i18n"]
   },
@@ -1780,7 +1782,8 @@
       "src/ui/styles/provider-settings.css",
       "src/ui/styles/weather.css",
       "src/ui/styles/news.css",
-      "src/ui/styles/recent-imagery.css"
+      "src/ui/styles/recent-imagery.css",
+      "src/ui/styles/eyewitness.css"
     ],
     "external": []
   },
@@ -5676,6 +5679,15 @@
       "src/layers/vesselAnomalies/source.js",
       "src/layers/vesselAnomalies/index.js",
       "src/app/layers/vesselAnomalies.js"
+,
+      "src/app/layers/eyewitness.js",
+      "src/layers/eyewitness/index.js",
+      "src/layers/eyewitness/model.js",
+      "src/layers/eyewitness/records.js",
+      "src/layers/eyewitness/query.js",
+      "src/layers/eyewitness/source.js",
+      "src/layers/eyewitness/fixtures.js",
+      "src/ui/stores/eyewitnessPanel.js"
     ],
     "external": [
       "hls.js",
@@ -6574,6 +6586,15 @@
       "src/layers/vesselAnomalies/source.js",
       "src/layers/vesselAnomalies/index.js",
       "src/app/layers/vesselAnomalies.js"
+,
+      "src/app/layers/eyewitness.js",
+      "src/layers/eyewitness/index.js",
+      "src/layers/eyewitness/model.js",
+      "src/layers/eyewitness/records.js",
+      "src/layers/eyewitness/query.js",
+      "src/layers/eyewitness/source.js",
+      "src/layers/eyewitness/fixtures.js",
+      "src/ui/stores/eyewitnessPanel.js"
     ],
     "external": [
       "hls.js",

@@ -41,8 +41,8 @@ const SURFACES = {
   'views/SceneChromeView.vue': [2, 0, 0],
   'views/DisplayControlsView.vue': [1, 0, 0],
   'views/IntelHudView.vue': [1, 0, 1],
-  // The card's face and the selected card's clear chip.
-  'news/NewsCard.vue': [2, 0, 0],
+  // The card's face, the open card's Eyewitness Media chip and its clear chip.
+  'news/NewsCard.vue': [3, 0, 0],
   'rail/RailCard.vue': [1, 0, 0],
   'layerPanel/LayerRows.vue': [1, 0, 0],
   'credits/CreditsView.vue': [1, 1, 0],

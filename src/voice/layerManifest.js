@@ -490,6 +490,7 @@ export const VOICE_OFF_LAYERS = Object.freeze({
     'country and regional connectivity outages; no room in the prompt budget',
   'faa-tfr': 'informational airspace layer; no room in the prompt budget',
   news: 'browsed in the News panel; voice tools are a later step',
+  eyewitness: 'opened from a News card; voice tools are a later step',
   'wildlife-sightings':
     'community observation layer; no room in the prompt budget',
   rail: 'train layer; no room in the prompt budget, and "trains" still names transit',

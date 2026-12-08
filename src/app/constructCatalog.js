@@ -47,6 +47,7 @@ import { createApplicationVesselAnomalies } from './layers/vesselAnomalies.js';
 import { createApplicationDroneAirspace } from './layers/droneAirspace.js';
 import { createApplicationFaaTfr } from './layers/faaTfr.js';
 import { createApplicationNews } from './layers/news.js';
+import { createApplicationEyewitness } from './layers/eyewitness.js';
 import { createApplicationWildlifeSightings } from './layers/wildlifeSightings.js';
 import { createApplicationCables } from './layers/submarineCables.js';
 import { createOsmOverlayLayers } from '../data/osmOverlays.js';
@@ -188,6 +189,8 @@ export function createApplicationCatalog({
           ...newsOptions,
           source: sources.news,
         }),
+        // Media around one news event, opened from a News card.
+        createApplicationEyewitness({ source: sources.eyewitness }),
         createApplicationWildlifeSightings({
           source: sources['wildlife-sightings'],
           groundFloor: surface.groundFloor,

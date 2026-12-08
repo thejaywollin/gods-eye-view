@@ -1,0 +1,182 @@
+/* Eyewitness media panel (src/ui/views/panels/EyewitnessPanel.vue) */
+#eyewitness-panel {
+  position: fixed;
+  top: var(--right-stack-safe-top, 26vh);
+  right: var(--right-rail-x);
+  z-index: 141;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-sizing: border-box;
+  width: min(340px, calc(100vw - 40px));
+  max-height: calc(100vh - var(--right-stack-safe-top, 26vh) - 88px);
+  overflow-y: auto;
+  padding: 12px;
+  color: var(--text-primary);
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 6px;
+  box-shadow: 0 18px 52px rgba(0, 0, 0, 0.48);
+  backdrop-filter: blur(24px) saturate(1.4);
+  font-family: var(--font-mono);
+  pointer-events: auto;
+  scrollbar-width: thin;
+}
+
+#eyewitness-panel [hidden] {
+  display: none !important;
+}
+
+.eyewitness-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.eyewitness-kicker {
+  color: #ffb547;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.eyewitness-title {
+  margin-top: 2px;
+  font-family: var(--font-sans, inherit);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.eyewitness-meta,
+.eyewitness-summary,
+.eyewitness-status {
+  margin: 0;
+  color: var(--text-secondary, rgba(232, 234, 237, 0.7));
+  font-size: 10px;
+}
+
+.eyewitness-windows {
+  display: flex;
+  gap: 4px;
+}
+
+.eyewitness-window {
+  flex: 1;
+  padding: 4px 0;
+  font-size: 10px;
+}
+
+.eyewitness-notices {
+  margin: 0;
+  padding: 6px 8px;
+  list-style: none;
+  color: #ffb547;
+  font-size: 10px;
+  background: rgba(255, 181, 71, 0.08);
+  border-radius: 4px;
+}
+
+.eyewitness-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.eyewitness-card {
+  padding: 8px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-inline-start: 3px solid var(--eyewitness-color, #9ad7ff);
+  border-radius: 4px;
+}
+
+.eyewitness-card.is-selected {
+  background: rgba(54, 220, 255, 0.1);
+  border-color: rgba(54, 220, 255, 0.5);
+  border-inline-start-color: var(--eyewitness-color, #9ad7ff);
+}
+
+.eyewitness-card-head,
+.eyewitness-card-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 10px;
+}
+
+.eyewitness-card-head {
+  justify-content: space-between;
+}
+
+.eyewitness-source {
+  color: var(--eyewitness-color, #9ad7ff);
+  font-weight: 600;
+}
+
+.eyewitness-card-head time,
+.eyewitness-author,
+.eyewitness-precision {
+  color: var(--text-secondary, rgba(232, 234, 237, 0.7));
+}
+
+.eyewitness-precision.placed {
+  color: #4be3a0;
+}
+
+.eyewitness-link {
+  margin-inline-start: auto;
+  color: #36dcff;
+  text-decoration: none;
+}
+
+.eyewitness-link:hover,
+.eyewitness-link:focus-visible {
+  text-decoration: underline;
+}
+
+.eyewitness-preview {
+  margin: 6px 0;
+}
+
+.eyewitness-preview img {
+  display: block;
+  width: 100%;
+  max-height: 180px;
+  object-fit: cover;
+  border-radius: 3px;
+}
+
+.eyewitness-preview figcaption {
+  margin-top: 2px;
+  color: var(--text-secondary, rgba(232, 234, 237, 0.7));
+  font-size: 9px;
+}
+
+.eyewitness-text {
+  margin: 6px 0;
+  font-family: var(--font-sans, inherit);
+  font-size: 12px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.eyewitness-note {
+  margin: 4px 0;
+  color: #ffb547;
+  font-size: 10px;
+}
+
+body.mobile-shell #eyewitness-panel {
+  top: auto;
+  right: 8px;
+  bottom: 88px;
+  left: 8px;
+  width: auto;
+  max-height: 50vh;
+}

@@ -4992,5 +4992,35 @@
     "many": "Vigilando {n} buques",
     "other": "Vigilando {n} buques"
   },
-  "MMSI {id}": "MMSI {id}"
+  "MMSI {id}": "MMSI {id}",
+  "Eyewitness search unavailable": "Búsqueda de testigos no disponible",
+  "{count} items": {
+    "one": "{count} elemento",
+    "many": "{count} de elementos",
+    "other": "{count} elementos"
+  },
+  "{count} posts near here": {
+    "one": "{count} publicación cerca",
+    "many": "{count} de publicaciones cerca",
+    "other": "{count} publicaciones cerca"
+  },
+  "Public posts and openly licensed photos around a news event. Open a News report and choose Eyewitness Media.": "Publicaciones públicas y fotos con licencia libre en torno a un suceso de noticias. Abre una noticia en News y elige Medios de testigos.",
+  "Geotagged items stand at their own place; the rest gather over the event. Social posts show as text with a link: their pictures stay hidden until faces and number plates can be blurred. Archive photos show with their author and licence. Places and times come from the posts and can be wrong.": "Los elementos geoetiquetados se sitúan en su propio lugar; el resto se agrupa sobre el suceso. Las publicaciones de redes sociales se muestran como texto con un enlace: sus imágenes permanecen ocultas hasta que se puedan difuminar caras y matrículas. Las fotos de archivo se muestran con su autor y licencia. Los lugares y las horas provienen de las publicaciones y pueden ser erróneos.",
+  "Photo GPS": "GPS de la foto",
+  "Geotagged": "Geoetiquetado",
+  "Placed by search": "Situado por búsqueda",
+  "Not placed": "Sin situar",
+  "Marked sensitive — open the post to view": "Marcado como sensible: abre la publicación para verlo",
+  "Media not shown until faces and plates can be blurred": "Medios ocultos hasta que se puedan difuminar caras y matrículas",
+  "No licence given — open the original": "Sin licencia indicada: abre el original",
+  "Some {sources} results need a key — add it in Provider Settings": "Algunos resultados de {sources} necesitan una clave: añádela en Ajustes de proveedores",
+  "{sources} search is not on this server": "La búsqueda de {sources} no está en este servidor",
+  "{sources} search unavailable": "Búsqueda de {sources} no disponible",
+  "Open a News report and choose Eyewitness Media": "Abre una noticia en News y elige Medios de testigos",
+  "Searching public posts and photo archives…": "Buscando en publicaciones públicas y archivos de fotos…",
+  "No public media found for this event yet": "Aún no se han encontrado medios públicos de este suceso",
+  "Nothing in this time window": "Nada en este intervalo",
+  "{placed} on the map · {cluster} near the event": "{placed} en el mapa · {cluster} cerca del suceso",
+  "Eyewitness Media": "Medios de testigos",
+  "Close the event": "Cerrar el suceso"
 }

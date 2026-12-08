@@ -4746,5 +4746,31 @@
   "Watching {n} vessels": {
     "other": "正在监视 {n} 艘船"
   },
-  "MMSI {id}": "MMSI {id}"
+  "MMSI {id}": "MMSI {id}",
+  "Eyewitness search unavailable": "目击者搜索不可用",
+  "{count} items": {
+    "other": "{count} 项"
+  },
+  "{count} posts near here": {
+    "other": "附近 {count} 条帖子"
+  },
+  "Public posts and openly licensed photos around a news event. Open a News report and choose Eyewitness Media.": "新闻事件周边的公开帖子和自由许可照片。在 News 中打开一条报道并选择“目击者媒体”。",
+  "Geotagged items stand at their own place; the rest gather over the event. Social posts show as text with a link: their pictures stay hidden until faces and number plates can be blurred. Archive photos show with their author and licence. Places and times come from the posts and can be wrong.": "带地理标记的项目显示在各自的位置；其余的聚集在事件上方。社交平台帖子以带链接的文字显示：在可以模糊人脸和车牌之前，其图片保持隐藏。档案照片显示作者和许可。地点和时间来自帖子，可能有误。",
+  "Photo GPS": "照片 GPS",
+  "Geotagged": "带地理标记",
+  "Placed by search": "按搜索定位",
+  "Not placed": "未定位",
+  "Marked sensitive — open the post to view": "已标记为敏感 — 打开帖子查看",
+  "Media not shown until faces and plates can be blurred": "在可以模糊人脸和车牌之前不显示媒体",
+  "No licence given — open the original": "未注明许可 — 打开原始来源",
+  "Some {sources} results need a key — add it in Provider Settings": "部分 {sources} 结果需要密钥 — 请在提供方设置中添加",
+  "{sources} search is not on this server": "此服务器上没有 {sources} 搜索",
+  "{sources} search unavailable": "{sources} 搜索不可用",
+  "Open a News report and choose Eyewitness Media": "在 News 中打开一条报道并选择“目击者媒体”",
+  "Searching public posts and photo archives…": "正在搜索公开帖子和照片档案…",
+  "No public media found for this event yet": "尚未找到此事件的公开媒体",
+  "Nothing in this time window": "此时间段内没有内容",
+  "{placed} on the map · {cluster} near the event": "地图上 {placed} · 事件附近 {cluster}",
+  "Eyewitness Media": "目击者媒体",
+  "Close the event": "关闭事件"
 }

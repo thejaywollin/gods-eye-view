@@ -90,6 +90,7 @@ const PANEL_GROUPS = [
       'fireballs',
       'internet-outages',
       'news',
+      'eyewitness',
     ],
   },
   {
@@ -347,6 +348,7 @@ export class LayerPanel {
     this._newsPanel = createNewsPanel({
       container: container?.ownerDocument?.getElementById?.('news-panel-body'),
       setLayerParams: this.setLayerParams,
+      setEnabled: this.setEnabled,
     });
     this._mountRecentImagery();
     this._renderToggles();

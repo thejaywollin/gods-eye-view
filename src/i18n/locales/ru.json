@@ -5115,5 +5115,37 @@
     "many": "Отслеживается {n} судов",
     "other": "Отслеживается {n} судна"
   },
-  "MMSI {id}": "MMSI {id}"
+  "MMSI {id}": "MMSI {id}",
+  "Eyewitness search unavailable": "Поиск свидетельств недоступен",
+  "{count} items": {
+    "one": "{count} материал",
+    "few": "{count} материала",
+    "many": "{count} материалов",
+    "other": "{count} материала"
+  },
+  "{count} posts near here": {
+    "one": "{count} публикация рядом",
+    "few": "{count} публикации рядом",
+    "many": "{count} публикаций рядом",
+    "other": "{count} публикации рядом"
+  },
+  "Public posts and openly licensed photos around a news event. Open a News report and choose Eyewitness Media.": "Публичные посты и фото со свободной лицензией вокруг новостного события. Откройте сообщение в News и выберите «Материалы очевидцев».",
+  "Geotagged items stand at their own place; the rest gather over the event. Social posts show as text with a link: their pictures stay hidden until faces and number plates can be blurred. Archive photos show with their author and licence. Places and times come from the posts and can be wrong.": "Материалы с геометкой стоят на своём месте; остальные собираются над событием. Посты из соцсетей показываются как текст со ссылкой: их изображения скрыты, пока нельзя размыть лица и номера. Архивные фото показываются с автором и лицензией. Места и время берутся из постов и могут быть неверны.",
+  "Photo GPS": "GPS снимка",
+  "Geotagged": "С геометкой",
+  "Placed by search": "Размещено по поиску",
+  "Not placed": "Не размещено",
+  "Marked sensitive — open the post to view": "Помечено как деликатное — откройте пост, чтобы посмотреть",
+  "Media not shown until faces and plates can be blurred": "Медиа скрыты, пока нельзя размыть лица и номера",
+  "No licence given — open the original": "Лицензия не указана — откройте оригинал",
+  "Some {sources} results need a key — add it in Provider Settings": "Часть результатов {sources} требует ключа — добавьте его в настройках провайдеров",
+  "{sources} search is not on this server": "Поиска {sources} нет на этом сервере",
+  "{sources} search unavailable": "Поиск {sources} недоступен",
+  "Open a News report and choose Eyewitness Media": "Откройте сообщение в News и выберите «Материалы очевидцев»",
+  "Searching public posts and photo archives…": "Поиск в публичных постах и фотоархивах…",
+  "No public media found for this event yet": "Публичных материалов об этом событии пока нет",
+  "Nothing in this time window": "За этот период ничего нет",
+  "{placed} on the map · {cluster} near the event": "{placed} на карте · {cluster} у события",
+  "Eyewitness Media": "Материалы очевидцев",
+  "Close the event": "Закрыть событие"
 }

@@ -18,6 +18,8 @@ const props = defineProps({
   open: { type: Boolean, default: false },
   onChoose: { type: Function, default: () => {} },
   onClear: { type: Function, default: () => {} },
+  // Opens the Eyewitness panel for this event; absent, no button shows.
+  onEyewitness: { type: Function, default: null },
 });
 
 // A picture the publisher no longer serves leaves the card without one.
@@ -153,6 +155,13 @@ const redrawWithView = true;
           target="_blank"
           rel="noopener noreferrer"
           >{{ item.sourceLink }}</a
+        >
+        <UiButton
+          v-if="onEyewitness && item.eyewitness"
+          class="data-toggle-chip news-card__eyewitness"
+          type="button"
+          @click="onEyewitness(item.eyewitness)"
+          >{{ t('Eyewitness Media') }}</UiButton
         >
         <UiButton
           class="data-toggle-chip news-card__clear"

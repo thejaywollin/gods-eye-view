@@ -24,6 +24,7 @@ import { createWindSource } from '../layers/wind/source.js';
 import { createFirmsSource } from '../layers/firms/source.js';
 import { createGhostMapsSource } from '../layers/ghostMaps/source.js';
 import { createNewsSource } from '../layers/news/source.js';
+import { createEyewitnessSource } from '../layers/eyewitness/source.js';
 import { createShipwrecksSource } from '../layers/shipwrecks/source.js';
 import { createFireballSource } from '../layers/fireballs/source.js';
 import {
@@ -78,6 +79,8 @@ export function createStandaloneLayerSources(
     // without it, answers "not configured", which the layer shows as
     // unavailable without retrying.
     news: createNewsSource(),
+    // Same-origin /api/eyewitness/{social,geo}: the server holds the keys.
+    eyewitness: createEyewitnessSource(),
     shipwrecks: createShipwrecksSource(),
     // Same-origin /api/fireballs: JPL serves no CORS headers.
     fireballs: createFireballSource(),

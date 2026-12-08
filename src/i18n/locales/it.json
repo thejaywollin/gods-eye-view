@@ -4992,5 +4992,35 @@
     "many": "{n} navi osservate",
     "other": "{n} navi osservate"
   },
-  "MMSI {id}": "MMSI {id}"
+  "MMSI {id}": "MMSI {id}",
+  "Eyewitness search unavailable": "Ricerca di testimonianze non disponibile",
+  "{count} items": {
+    "one": "{count} elemento",
+    "many": "{count} di elementi",
+    "other": "{count} elementi"
+  },
+  "{count} posts near here": {
+    "one": "{count} post nelle vicinanze",
+    "many": "{count} di post nelle vicinanze",
+    "other": "{count} post nelle vicinanze"
+  },
+  "Public posts and openly licensed photos around a news event. Open a News report and choose Eyewitness Media.": "Post pubblici e foto con licenza libera intorno a un evento di cronaca. Apri una notizia in News e scegli Media dei testimoni.",
+  "Geotagged items stand at their own place; the rest gather over the event. Social posts show as text with a link: their pictures stay hidden until faces and number plates can be blurred. Archive photos show with their author and licence. Places and times come from the posts and can be wrong.": "Gli elementi geotaggati stanno nel loro luogo; gli altri si raccolgono sopra l'evento. I post dei social appaiono come testo con un link: le loro immagini restano nascoste finché volti e targhe non potranno essere sfocati. Le foto d'archivio appaiono con autore e licenza. Luoghi e orari vengono dai post e possono essere sbagliati.",
+  "Photo GPS": "GPS della foto",
+  "Geotagged": "Geotaggato",
+  "Placed by search": "Collocato dalla ricerca",
+  "Not placed": "Non collocato",
+  "Marked sensitive — open the post to view": "Segnalato come sensibile — apri il post per vederlo",
+  "Media not shown until faces and plates can be blurred": "Media nascosti finché volti e targhe non potranno essere sfocati",
+  "No licence given — open the original": "Nessuna licenza indicata — apri l'originale",
+  "Some {sources} results need a key — add it in Provider Settings": "Alcuni risultati di {sources} richiedono una chiave — aggiungila nelle Impostazioni dei provider",
+  "{sources} search is not on this server": "La ricerca su {sources} non è presente su questo server",
+  "{sources} search unavailable": "Ricerca su {sources} non disponibile",
+  "Open a News report and choose Eyewitness Media": "Apri una notizia in News e scegli Media dei testimoni",
+  "Searching public posts and photo archives…": "Ricerca tra post pubblici e archivi fotografici…",
+  "No public media found for this event yet": "Nessun media pubblico trovato per questo evento finora",
+  "Nothing in this time window": "Niente in questo intervallo",
+  "{placed} on the map · {cluster} near the event": "{placed} sulla mappa · {cluster} vicino all'evento",
+  "Eyewitness Media": "Media dei testimoni",
+  "Close the event": "Chiudi l'evento"
 }

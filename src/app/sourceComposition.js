@@ -60,6 +60,7 @@ export const CATALOG_SOURCE_CONTRACTS = Object.freeze({
   'drone-airspace': contract(['drone-airspace'], ['getSnapshot']),
   'faa-tfr': contract(['faa-tfr'], ['getSnapshot']),
   news: contract(['news'], ['getHotspots', 'getFeed', 'getOutline']),
+  eyewitness: contract(['eyewitness'], ['getMedia']),
   'wildlife-sightings': contract(['wildlife-sightings'], ['getSnapshot']),
   cables: contract(['telegeography-submarine-cables'], ['fetch']),
   transit: contract(['transit'], ['requestSnapshot', 'getHistory']),
