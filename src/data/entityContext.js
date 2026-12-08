@@ -2,6 +2,7 @@ import { getContextStore } from './contextStore.js';
 import { msg } from '../i18n/marker.js';
 import { AIRCRAFT_CLASS_LABELS } from './aircraftClass.js';
 import { aircraftEmergency } from './aircraftEmergency.js';
+import { NAV_STATUS_NAMES } from './aisFields.js';
 
 /**
  * One way to read any thing on the map, whichever layer holds it.
@@ -460,6 +461,10 @@ const CODE_WORDS = Object.freeze({
     unknown: msg('Unknown'),
   },
   aircraftClass: AIRCRAFT_CLASS_LABELS,
+  // A vessel's AIS navigational status, as its record words it.
+  navStatus: Object.fromEntries(
+    Object.values(NAV_STATUS_NAMES).map((name) => [name, name]),
+  ),
 });
 /**
  * A feed code in English words (`classification` `HU` → `Hurricane`), for the

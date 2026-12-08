@@ -1,5 +1,11 @@
 import { isRecognizedAisEnvelope } from '../../../src/data/aisStreamAdapter.js';
 import {
+  aisClassOf,
+  callSignText,
+  draughtMetres,
+  navStatusCode,
+} from '../../../src/data/aisFields.js';
+import {
   aidToNavigationTypeName,
   isAidToNavigation,
 } from '../../../src/data/vesselTypes.js';
@@ -12,6 +18,15 @@ export const AISSTREAM_STALE_MS = 30 * 60 * 1000;
 const AIS_TRACK_SAMPLES = 64;
 const AIS_TRACK_MIN_GAP_SEC = 30;
 const AIS_TRACK_MIN_MOVE_M = 25;
+// A coarser per-MMSI history for the vessel card's activity line and speed
+// sparkline: one sample every five minutes whether or not the ship moved, so
+// a ship at anchor still has a history. 48 samples (four hours) of Float32
+// lat/lon, Uint32 time and Uint16 speed ≈ 670B a ship, allocated on its
+// second sample like the track.
+const AIS_HISTORY_SAMPLES = 48;
+const AIS_HISTORY_MIN_GAP_SEC = 300;
+/** Uint16 tenths of a knot; this code is "no speed reported". */
+const AIS_SOG_NONE = 0xffff;
 /** @type {Map<string,object>} */
 const _aisStreamVessels = new Map();
 /** @type {Map<string,object>} */
@@ -20,6 +35,10 @@ const _aisStreamStatic = new Map();
 const _aisStreamTracks = new Map();
 /** @type {Map<string,{lat:number,lon:number,epochSec:number}>} mmsi -> first fix awaiting second (lazy buffer allocation) */
 const _aisStreamTrackPending = new Map();
+/** @type {Map<string,{lats:Float32Array,lons:Float32Array,times:Uint32Array,sogs:Uint16Array,head:number,len:number}>} mmsi -> activity history */
+const _aisStreamHistory = new Map();
+/** @type {Map<string,{lat:number,lon:number,epochSec:number,sog:number|null}>} mmsi -> first history sample awaiting a second */
+const _aisStreamHistoryPending = new Map();
 // Position reports a ship sends of itself: the fixes the anomaly tracker reads.
 const AIS_SHIP_POSITION_MESSAGES = new Set([
   'PositionReport',
@@ -87,6 +106,8 @@ export function ingestAisStreamEnvelope(envelope) {
                 : message.ReportB?.Dimension,
           }
         : message;
+    if (messageType === 'StaticDataReport' && message.ReportB?.Valid !== false)
+      fields.CallSign = message.ReportB?.CallSign;
     const dimensions = aisDimensions(fields.Dimension);
     // Static reports may be partial (including Class B's separate A/B parts).
     // Keep known values in the cache as well as in the current live row.
@@ -115,6 +136,15 @@ export function ingestAisStreamEnvelope(envelope) {
         '',
       length: dimensions.length ?? live?.length ?? previous.length ?? null,
       beam: dimensions.beam ?? live?.beam ?? previous.beam ?? null,
+      // Card-only fields (see aisVesselDetail): kept apart from the rows.
+      callSign:
+        callSignText(fields.CallSign ?? message.ReportB?.CallSign) ||
+        previous.callSign ||
+        '',
+      draughtM:
+        draughtMetres(fields.MaximumStaticDraught) ?? previous.draughtM ?? null,
+      eta: validEta(fields.Eta) || previous.eta || null,
+      aisClass: aisClassOf(messageType) || previous.aisClass || null,
     };
     _aisStreamStatic.set(mmsi, staticData);
     mergeAisStaticIntoLiveVessel(mmsi, staticData);
@@ -137,6 +167,17 @@ export function ingestAisStreamEnvelope(envelope) {
 
   const staticData = _aisStreamStatic.get(mmsi) || {};
   const aidReport = messageType === 'AidsToNavigationReport';
+  const previousRow = _aisStreamVessels.get(mmsi);
+  const shipReport = AIS_SHIP_POSITION_MESSAGES.has(messageType);
+  // Class B reports carry no navigational status: theirs stays unknown.
+  const navStatus = shipReport
+    ? navStatusCode(message.NavigationalStatus)
+    : (previousRow?.navStatus ?? null);
+  const aisClass =
+    aisClassOf(messageType) ||
+    previousRow?.aisClass ||
+    staticData.aisClass ||
+    null;
   _aisStreamVessels.set(mmsi, {
     lat,
     lon,
@@ -166,6 +207,19 @@ export function ingestAisStreamEnvelope(envelope) {
     // A virtual aid is broadcast where nothing physical stands. Only such a
     // row carries the field, so ship rows stay their size.
     ...(aidReport && message.VirtualAtoN === true && { virtual: true }),
+    // Ships only: an aid's row stays its size.
+    ...(!aidReport && { navStatus, aisClass }),
+    // What only the card asks for (aisVesselDetail); never in the rows.
+    _detail: shipReport
+      ? {
+          rateOfTurn: integerOrNull(message.RateOfTurn),
+          positionAccuracy:
+            typeof message.PositionAccuracy === 'boolean'
+              ? message.PositionAccuracy
+              : null,
+          heardAt: Date.now(),
+        }
+      : previousRow?._detail || null,
     _updatedAt: Date.now(),
   });
 
@@ -175,6 +229,14 @@ export function ingestAisStreamEnvelope(envelope) {
     lon,
     aisEpochSeconds(metadata.time_utc ?? metadata.TimeUtc),
   );
+  if (shipReport)
+    appendAisHistorySample(
+      mmsi,
+      lat,
+      lon,
+      aisEpochSeconds(metadata.time_utc ?? metadata.TimeUtc),
+      _aisStreamVessels.get(mmsi).speed,
+    );
 
   if (_aisFixObserver && AIS_SHIP_POSITION_MESSAGES.has(messageType)) {
     const row = _aisStreamVessels.get(mmsi);
@@ -286,6 +348,109 @@ export function readAisTrack(mmsi) {
   return samples;
 }
 
+/**
+ * Appends a five-minute sample to a ship's activity history. Unlike the
+ * track, a ship that has not moved still gets its sample: the card's
+ * "anchored for 3 h" and its speed sparkline read from here.
+ */
+function appendAisHistorySample(mmsi, lat, lon, epochSec, sog) {
+  let history = _aisStreamHistory.get(mmsi);
+  if (!history) {
+    const pending = _aisStreamHistoryPending.get(mmsi);
+    if (!pending) {
+      _aisStreamHistoryPending.set(mmsi, { lat, lon, epochSec, sog });
+      return;
+    }
+    if (epochSec - pending.epochSec < AIS_HISTORY_MIN_GAP_SEC) return;
+    history = {
+      lats: new Float32Array(AIS_HISTORY_SAMPLES),
+      lons: new Float32Array(AIS_HISTORY_SAMPLES),
+      times: new Uint32Array(AIS_HISTORY_SAMPLES),
+      sogs: new Uint16Array(AIS_HISTORY_SAMPLES),
+      head: 0,
+      len: 0,
+    };
+    _aisStreamHistory.set(mmsi, history);
+    _aisStreamHistoryPending.delete(mmsi);
+    writeAisHistorySample(history, pending);
+    writeAisHistorySample(history, { lat, lon, epochSec, sog });
+    return;
+  }
+  const lastIdx =
+    (history.head - 1 + AIS_HISTORY_SAMPLES) % AIS_HISTORY_SAMPLES;
+  if (epochSec - history.times[lastIdx] < AIS_HISTORY_MIN_GAP_SEC) return;
+  writeAisHistorySample(history, { lat, lon, epochSec, sog });
+}
+
+function writeAisHistorySample(history, { lat, lon, epochSec, sog }) {
+  history.lats[history.head] = lat;
+  history.lons[history.head] = lon;
+  history.times[history.head] = epochSec;
+  history.sogs[history.head] = Number.isFinite(sog)
+    ? Math.min(AIS_SOG_NONE - 1, Math.round(sog * 10))
+    : AIS_SOG_NONE;
+  history.head = (history.head + 1) % AIS_HISTORY_SAMPLES;
+  history.len = Math.min(history.len + 1, AIS_HISTORY_SAMPLES);
+}
+
+/**
+ * A ship's activity history in time order: `{lat, lon, t, sog}` with `t`
+ * epoch seconds and `sog` knots or null. A ship heard once has its one
+ * sample.
+ * @returns {Array<{lat:number,lon:number,t:number,sog:number|null}>}
+ */
+export function readAisHistory(mmsi) {
+  const history = _aisStreamHistory.get(mmsi);
+  if (!history || !history.len) {
+    const pending = _aisStreamHistoryPending.get(mmsi);
+    return pending
+      ? [
+          {
+            lat: pending.lat,
+            lon: pending.lon,
+            t: pending.epochSec,
+            sog: Number.isFinite(pending.sog) ? pending.sog : null,
+          },
+        ]
+      : [];
+  }
+  const samples = [];
+  const start =
+    (history.head - history.len + AIS_HISTORY_SAMPLES) % AIS_HISTORY_SAMPLES;
+  for (let i = 0; i < history.len; i++) {
+    const idx = (start + i) % AIS_HISTORY_SAMPLES;
+    const sog = history.sogs[idx];
+    samples.push({
+      lat: history.lats[idx],
+      lon: history.lons[idx],
+      t: history.times[idx],
+      sog: sog === AIS_SOG_NONE ? null : sog / 10,
+    });
+  }
+  return samples;
+}
+
+/**
+ * Everything the store knows of one vessel for its card: the row's fields
+ * plus the ones the rows leave out (call sign, draught, ETA as AIS sent it,
+ * rate of turn, position accuracy). Null when the vessel is not in the store.
+ * @param {string} mmsi
+ */
+export function aisVesselDetail(mmsi) {
+  const row = _aisStreamVessels.get(String(mmsi));
+  if (!row) return null;
+  const staticData = _aisStreamStatic.get(String(mmsi)) || {};
+  const { _updatedAt, _detail, ...shown } = row;
+  return {
+    ...shown,
+    callSign: staticData.callSign || '',
+    draughtM: staticData.draughtM ?? null,
+    eta: staticData.eta || null,
+    rateOfTurn: _detail?.rateOfTurn ?? null,
+    positionAccuracy: _detail?.positionAccuracy ?? null,
+  };
+}
+
 /** Equirectangular distance approximation — plenty for 25m thinning. */
 function approxMetersBetween(lat1, lon1, lat2, lon2) {
   const dLat = (lat2 - lat1) * 111320;
@@ -303,6 +468,8 @@ function mergeAisStaticIntoLiveVessel(mmsi, staticData) {
   if (staticData.imo) existing.imo = staticData.imo;
   if (staticData.length) existing.length = staticData.length;
   if (staticData.beam) existing.beam = staticData.beam;
+  if (staticData.aisClass && !existing.aisClass && 'navStatus' in existing)
+    existing.aisClass = staticData.aisClass;
 }
 
 /**
@@ -368,7 +535,7 @@ export function aisStreamRows(maxRows) {
   return vessels
     .concat(aids)
     .slice(0, maxRows)
-    .map(({ _updatedAt, ...row }) => row);
+    .map(({ _updatedAt, _detail, ...row }) => row);
 }
 
 function pruneAisStreamCache() {
@@ -378,6 +545,8 @@ function pruneAisStreamCache() {
       _aisStreamVessels.delete(mmsi);
       _aisStreamTracks.delete(mmsi);
       _aisStreamTrackPending.delete(mmsi);
+      _aisStreamHistory.delete(mmsi);
+      _aisStreamHistoryPending.delete(mmsi);
     }
   }
   // Pending single-fix entries for vessels never seen again must not leak
@@ -385,6 +554,10 @@ function pruneAisStreamCache() {
   for (const [mmsi, pending] of _aisStreamTrackPending) {
     if (pending.epochSec < pendingCutoffSec)
       _aisStreamTrackPending.delete(mmsi);
+  }
+  for (const [mmsi, pending] of _aisStreamHistoryPending) {
+    if (pending.epochSec < pendingCutoffSec)
+      _aisStreamHistoryPending.delete(mmsi);
   }
   if (_aisStreamVessels.size <= AISSTREAM_CACHE_MAX) return;
   const ordered = [..._aisStreamVessels.entries()].sort(
@@ -397,6 +570,8 @@ function pruneAisStreamCache() {
     _aisStreamVessels.delete(mmsi);
     _aisStreamTracks.delete(mmsi);
     _aisStreamTrackPending.delete(mmsi);
+    _aisStreamHistory.delete(mmsi);
+    _aisStreamHistoryPending.delete(mmsi);
   }
 }
 
@@ -413,6 +588,25 @@ function stringValue(value) {
 function staticCode(value) {
   const number = numberValue(value);
   return Number.isInteger(number) && number > 0 ? String(number) : '';
+}
+
+function integerOrNull(value) {
+  const number = numberValue(value);
+  return Number.isInteger(number) ? number : null;
+}
+
+/** An ETA object as AIS sent it, or null when it names no month and day. */
+function validEta(eta) {
+  if (!eta || typeof eta !== 'object') return null;
+  const month = numberValue(eta.Month);
+  const day = numberValue(eta.Day);
+  if (!(month >= 1 && month <= 12 && day >= 1 && day <= 31)) return null;
+  return {
+    Month: month,
+    Day: day,
+    Hour: numberValue(eta.Hour) ?? 24,
+    Minute: numberValue(eta.Minute) ?? 60,
+  };
 }
 
 function numberValue(value) {

@@ -1,4 +1,5 @@
 import { coordinates, epoch, finite, LiveSourceError } from './contract.js';
+import { navStatusCode } from '../../data/aisFields.js';
 
 /** An MMSI is up to ten digits (AIS carries it in 30 bits); anything else a
  * row names it is not one. */
@@ -55,6 +56,10 @@ export function normalizeVesselObservation(row, reference = null, id = null) {
       epoch(row.last_position_epoch, 1000) ??
       epoch(Date.parse(row.last_position_UTC)),
     altitudeDatum: 'sea-surface',
+    // AIS navigational status (0-14) and transponder class, when given.
+    navStatus: navStatusCode(row.navStatus),
+    aisClass:
+      row.aisClass === 'A' || row.aisClass === 'B' ? row.aisClass : null,
     // A virtual aid to navigation: a mark broadcast with nothing there.
     virtual: row.virtual === true,
   };

@@ -2,6 +2,7 @@ import { distance } from '../../geo/vector.js';
 import { t, msg } from '../../i18n/index.js';
 import { vesselCockpitInfo } from './cockpitSubject.js';
 import { vesselTypeCss } from '../../data/vesselLabels.js';
+import { navStatusName } from '../../data/aisFields.js';
 import { greatCircleMeters } from '../../geoDistance.js';
 
 // ingestion.js is a portable export (package.json) and writes English labels
@@ -198,15 +199,15 @@ export function createQueries({
   /**
    * Map one internal vessel record to a plain JSON-safe analyst record
    * (analyst query engine seam). Pure — no renderer types. Missing/unknown
-   * fields are null, never NaN/undefined. navStatus is always null: the
-   * /api/vessels proxy does not surface AIS NavigationalStatus, so it
-   * cannot be derived client-side.
+   * fields are null, never NaN/undefined. navStatus is the AIS
+   * navigational status in English words ('At anchor'), null when the
+   * vessel's reports carry none (Class B transponders send none).
    * @param {Object|null|undefined} record - `state.records.byId`/`state.records.all` entry.
    * @returns {{id: string|null, vesselId: string|null, mmsi: string|null,
    *   name: string|null,
    *   lat: number|null, lon: number|null, speedKts: number|null,
    *   courseDeg: number|null, shipType: string|null, destination: string|null,
-   *   navStatus: null}}
+   *   navStatus: string|null}}
    */
 
   function mapAnalystRecord(record) {
@@ -231,7 +232,7 @@ export function createQueries({
       courseDeg: num(record?.course),
       shipType: text(record?.type),
       destination: text(record?.destination),
-      navStatus: null,
+      navStatus: navStatusName(record?.navStatus) || null,
     };
   }
 

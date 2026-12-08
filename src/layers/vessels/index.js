@@ -95,6 +95,8 @@ export function createVesselLayer({ source, services, options = {} } = {}) {
     buildVesselCard: parts.cards.buildVesselCard,
     buildSelectedVesselCard: parts.cards.buildSelectedVesselCard,
     cardScreenSeparated: parts.cards.cardScreenSeparated,
+    /** Draw or (null) remove the selected vessel's line to its destination port. */
+    showDestinationLine: (line) => parts.tracking.showDestinationLine(line),
     /** The vessel's Open Vessel Photos photo, once its lookup answered. */
     getVesselPhoto: (id) =>
       parts.photos.vesselPhoto(vesselState.state.records.byId.get(id)),

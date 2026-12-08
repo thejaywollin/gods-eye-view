@@ -334,7 +334,10 @@
       "src/ui/views/panels/CockpitLivePage.vue",
       "src/ui/liveScreen.js",
       "src/ui/stores/eyewitnessPanel.js",
-      "src/ui/views/panels/EyewitnessPanel.vue"
+      "src/ui/views/panels/EyewitnessPanel.vue",
+      "src/data/aisFields.js",
+      "src/data/vesselContext.js",
+      "src/ui/views/panels/VesselDetails.vue"
     ],
     "external": ["vue", "pinia", "vue-i18n"]
   },
@@ -439,7 +442,12 @@
       "src/layers/vesselAnomalies/landMask.js",
       "src/layers/vesselAnomalies/mid.js",
       "src/layers/vesselAnomalies/detect.js",
-      "server/providers/vessels/anomalies.js"
+      "server/providers/vessels/anomalies.js",
+      "src/data/aisFields.js",
+      "src/data/vesselContext.js",
+      "src/data/portIndex.js",
+      "src/data/vesselActivity.js",
+      "server/providers/vessels/vessel-card.js"
     ],
     "external": ["ws"]
   },
@@ -1738,7 +1746,8 @@
       "src/data/youtubeLivePlayer.js",
       "src/ui/liveControls.js",
       "src/ui/vesselSelect.js",
-      "src/layers/vesselAnomalies/records.js"
+      "src/layers/vesselAnomalies/records.js",
+      "src/data/aisFields.js"
     ],
     "external": [
       "cesium",
@@ -1959,7 +1968,8 @@
       "src/sources/live/standalone.js",
       "src/sources/live/vessels.js",
       "src/data/planespottersPhoto.js",
-      "src/data/openVesselPhoto.js"
+      "src/data/openVesselPhoto.js",
+      "src/data/aisFields.js"
     ],
     "external": []
   },
@@ -2417,7 +2427,8 @@
       "src/data/detectionOcclusion.js",
       "src/layers/vessels/photos.js",
       "src/data/openVesselPhoto.js",
-      "src/renderPace.js"
+      "src/renderPace.js",
+      "src/data/aisFields.js"
     ],
     "external": ["cesium", "kdbush"]
   },
@@ -5678,8 +5689,7 @@
       "src/ui/vesselSelect.js",
       "src/layers/vesselAnomalies/source.js",
       "src/layers/vesselAnomalies/index.js",
-      "src/app/layers/vesselAnomalies.js"
-,
+      "src/app/layers/vesselAnomalies.js",
       "src/app/layers/eyewitness.js",
       "src/layers/eyewitness/index.js",
       "src/layers/eyewitness/model.js",
@@ -5687,7 +5697,8 @@
       "src/layers/eyewitness/query.js",
       "src/layers/eyewitness/source.js",
       "src/layers/eyewitness/fixtures.js",
-      "src/ui/stores/eyewitnessPanel.js"
+      "src/ui/stores/eyewitnessPanel.js",
+      "src/data/aisFields.js"
     ],
     "external": [
       "hls.js",
@@ -6585,8 +6596,7 @@
       "src/layers/vesselAnomalies/records.js",
       "src/layers/vesselAnomalies/source.js",
       "src/layers/vesselAnomalies/index.js",
-      "src/app/layers/vesselAnomalies.js"
-,
+      "src/app/layers/vesselAnomalies.js",
       "src/app/layers/eyewitness.js",
       "src/layers/eyewitness/index.js",
       "src/layers/eyewitness/model.js",
@@ -6594,7 +6604,8 @@
       "src/layers/eyewitness/query.js",
       "src/layers/eyewitness/source.js",
       "src/layers/eyewitness/fixtures.js",
-      "src/ui/stores/eyewitnessPanel.js"
+      "src/ui/stores/eyewitnessPanel.js",
+      "src/data/aisFields.js"
     ],
     "external": [
       "hls.js",
@@ -7057,7 +7068,9 @@
     "modules": [
       "src/layers/vessels/records.js",
       "src/layers/vessels/recordPolicy.js",
-      "src/time/timelineFixes.js"
+      "src/time/timelineFixes.js",
+      "src/i18n/marker.js",
+      "src/data/aisFields.js"
     ],
     "external": []
   },
@@ -8398,7 +8411,8 @@
       "src/data/ucsSatellites.js",
       "src/data/imagingSensors.js",
       "src/data/planespottersPhoto.js",
-      "src/data/openVesselPhoto.js"
+      "src/data/openVesselPhoto.js",
+      "src/data/aisFields.js"
     ],
     "external": ["@mapbox/vector-tile", "pbf"]
   },
