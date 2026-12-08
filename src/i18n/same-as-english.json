@@ -57,7 +57,11 @@
     "{kind} {name}",
     "{speed} {direction}",
     "3D",
-    "MMSI {id}"
+    "MMSI {id}",
+    "MarineTraffic",
+    "VesselFinder",
+    "Equasis",
+    "IMO"
   ],
   "de": [
     "1090 MHz",
@@ -301,7 +305,23 @@
     "Stream",
     "{seconds} s",
     "Mode",
-    "MMSI {id}"
+    "MMSI {id}",
+    "MarineTraffic",
+    "VesselFinder",
+    "Equasis",
+    "Alaska",
+    "Madeira",
+    "{n} h",
+    "{text} → {port} · {km} km",
+    "ETA",
+    "{when} UTC · in {left}",
+    "{n}°/min {side}",
+    "{port} · {km} km",
+    "{n} s",
+    "{n} °C",
+    "IMO",
+    "{length} × {beam} m",
+    "Name"
   ],
   "es": [
     "1 min/s",
@@ -498,7 +518,24 @@
     "KT",
     "Manual",
     "{seconds} s",
-    "MMSI {id}"
+    "MMSI {id}",
+    "MarineTraffic",
+    "VesselFinder",
+    "Equasis",
+    "Alaska",
+    "Azores",
+    "Madeira",
+    "{n} h",
+    "{n} d",
+    "{text} → {port} · {km} km",
+    "ETA",
+    "{n}°/min {side}",
+    "{port} · {km} km",
+    "{n} s",
+    "F{n}",
+    "{n} °C",
+    "IMO",
+    "{length} × {beam} m"
   ],
   "fr": [
     "1 min/s",
@@ -757,7 +794,24 @@
     "3D",
     "KT",
     "{seconds} s",
-    "MMSI {id}"
+    "MMSI {id}",
+    "MarineTraffic",
+    "VesselFinder",
+    "Equasis",
+    "Alaska",
+    "{n} h",
+    "{text} → {port} · {km} km",
+    "ETA",
+    "{n}°/min {side}",
+    "{port} · {km} km",
+    "Port",
+    "{n} s",
+    "F{n}",
+    "{n} °C",
+    "IMO",
+    "{length} × {beam} m",
+    "AIS via AISStream.io",
+    "Voyage"
   ],
   "it": [
     "1 min/s",
@@ -992,7 +1046,21 @@
     "3D",
     "KT",
     "{seconds} s",
-    "MMSI {id}"
+    "MMSI {id}",
+    "MarineTraffic",
+    "VesselFinder",
+    "Equasis",
+    "Alaska",
+    "{n} h",
+    "{text} → {port} · {km} km",
+    "ETA",
+    "{n}°/min {side}",
+    "{port} · {km} km",
+    "{n} s",
+    "F{n}",
+    "{n} °C",
+    "IMO",
+    "{length} × {beam} m"
   ],
   "ja": [
     "1090 MHz",
@@ -1077,7 +1145,15 @@
     "{n} mm",
     "3D",
     "KT",
-    "MMSI {id}"
+    "MMSI {id}",
+    "MarineTraffic",
+    "VesselFinder",
+    "Equasis",
+    "{text} → {port} · {km} km",
+    "{port} · {km} km",
+    "{n} °C",
+    "IMO",
+    "{length} × {beam} m"
   ],
   "pt": [
     "1 min/s",
@@ -1274,7 +1350,23 @@
     "KT",
     "Manual",
     "{seconds} s",
-    "MMSI {id}"
+    "MMSI {id}",
+    "MarineTraffic",
+    "VesselFinder",
+    "Equasis",
+    "Madeira",
+    "{n} h",
+    "{n} d",
+    "{text} → {port} · {km} km",
+    "ETA",
+    "{n}°/min {side}",
+    "{port} · {km} km",
+    "{n} s",
+    "F{n}",
+    "{n} °C",
+    "IMO",
+    "{length} × {beam} m",
+    "AIS via AISStream.io"
   ],
   "ru": [
     "1900–1945",
@@ -1320,7 +1412,13 @@
     "{n}%",
     "{kind} {name}",
     "3D",
-    "MMSI {id}"
+    "MMSI {id}",
+    "MarineTraffic",
+    "VesselFinder",
+    "Equasis",
+    "ETA",
+    "{n} °C",
+    "IMO"
   ],
   "sv": [
     "STATION",
@@ -1514,7 +1612,24 @@
     "3D",
     "KT",
     "{seconds} s",
-    "MMSI {id}"
+    "MMSI {id}",
+    "MarineTraffic",
+    "VesselFinder",
+    "Equasis",
+    "Alaska",
+    "Madeira",
+    "{n} h",
+    "{n} d",
+    "{text} → {port} · {km} km",
+    "ETA",
+    "{n}°/min {side}",
+    "{port} · {km} km",
+    "{n} s",
+    "F{n}",
+    "{n} °C",
+    "IMO",
+    "{length} × {beam} m",
+    "AIS via AISStream.io"
   ],
   "uk": [
     "1900–1945",
@@ -1554,7 +1669,13 @@
     "{n}%",
     "{kind} {name}",
     "3D",
-    "MMSI {id}"
+    "MMSI {id}",
+    "MarineTraffic",
+    "VesselFinder",
+    "Equasis",
+    "ETA",
+    "{n} °C",
+    "IMO"
   ],
   "zh-CN": [
     "1090 MHz",
@@ -1640,7 +1761,12 @@
     "{n}%",
     "{n} hPa",
     "3D",
-    "MMSI {id}"
+    "MMSI {id}",
+    "MarineTraffic",
+    "VesselFinder",
+    "Equasis",
+    "{n} °C",
+    "IMO"
   ],
   "zh-Hant": [
     "1090 MHz",
@@ -1726,7 +1852,12 @@
     "{n}%",
     "{n} hPa",
     "3D",
-    "MMSI {id}"
+    "MMSI {id}",
+    "MarineTraffic",
+    "VesselFinder",
+    "Equasis",
+    "{n} °C",
+    "IMO"
   ],
   "he": [
     "{speed} kn",
@@ -1844,6 +1975,11 @@
     "{kind} {name}",
     "3D",
     "KT",
-    "MMSI {id}"
+    "MMSI {id}",
+    "MarineTraffic",
+    "VesselFinder",
+    "Equasis",
+    "{n} °C",
+    "IMO"
   ]
 }

@@ -13,6 +13,7 @@ import {
   setAisFixObserver,
 } from './ais-store.js';
 import { vesselAnomalyRoute, vesselAnomalyTracker } from './anomalies.js';
+import { handleVesselCardRoute } from './vessel-card.js';
 // ---------------------------------------------------------------------------
 // AISStream live vessel cache state
 // ---------------------------------------------------------------------------
@@ -123,6 +124,18 @@ export function aisLiveProxy() {
           );
           return;
         }
+
+        // The vessel card's enrichment (vessel-card.js): detail, context
+        // and identity, each its own sub-route of this prefix mount.
+        if (
+          await handleVesselCardRoute(
+            incoming.pathname,
+            incoming.searchParams,
+            req,
+            res,
+          )
+        )
+          return;
 
         const maxRows = clampInt(
           incoming.searchParams.get('maxRows'),

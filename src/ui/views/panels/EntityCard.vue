@@ -15,6 +15,7 @@ import UiCloseButton from '../../kit/UiCloseButton.vue';
 import UiIcon from '../../kit/UiIcon.vue';
 import { useCctvStore } from '../../stores/cctv.js';
 import SpotConditions from './SpotConditions.vue';
+import VesselDetails from './VesselDetails.vue';
 import { shownLayerName } from '../../layerNames.js';
 import { countryName, nearestCity } from '../../../data/wikidataCities.js';
 
@@ -143,10 +144,18 @@ const subtitle = computed(() => {
 // The details grid leaves out what the header already says.
 // The Context search narrows them to the ones whose name or value holds its
 // text, and looks through every fact, the headline ones included.
+// A live AIS vessel's destination shows in its Voyage section (VesselDetails),
+// matched to a port.
+const vesselMmsi = computed(() => (card.value?.layerId === 'ais-live-vessels' ? String(card.value.identity?.id || '') : ''));
 const gridFacts = computed(() =>
   contextNeedle.value
     ? (card.value?.facts || []).filter((fact) => matchesContextSearch(factLabel(fact), factValue(fact), fact.value))
-    : restFacts.value.filter((fact) => !(card.value?.operator && fact.field === 'operator') && !(card.value?.aircraftClass && fact.field === 'aircraftClass')),
+    : restFacts.value.filter(
+        (fact) =>
+          !(card.value?.operator && fact.field === 'operator') &&
+          !(card.value?.aircraftClass && fact.field === 'aircraftClass') &&
+          !(vesselMmsi.value && fact.field === 'destination'),
+      ),
 );
 
 // How far along its route the flight is, when both airports are known: the
@@ -467,6 +476,16 @@ watch(
           </div>
         </dl>
       </section>
+
+      <VesselDetails
+        v-if="/^\d{5,10}$/.test(vesselMmsi) && !contextNeedle"
+        :key="`vessel-details:${vesselMmsi}`"
+        :mmsi="vesselMmsi"
+        :lat="card.lat"
+        :lon="card.lon"
+        :name="shownTitle"
+        @destination="store.vesselDestinationLine"
+      />
 
       <div v-if="card.links.length" class="entity-card__links">
         <a v-for="link in card.links" :key="link.kind" :href="link.href" target="_blank" rel="noopener noreferrer">{{ t(link.label) }} ↗</a>

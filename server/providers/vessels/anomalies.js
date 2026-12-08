@@ -298,7 +298,7 @@ export function createVesselAnomalyTracker({
 let _landMask;
 
 /** The bundled land mask, built on first use; null when it cannot load. */
-function sharedLandMask() {
+export function sharedLandMask() {
   if (_landMask !== undefined) return _landMask;
   try {
     _landMask = loadBundledLandMask();

@@ -2,6 +2,7 @@ import {
   mergeTimelineRuns,
   readTimelineFixes,
 } from '../../time/timelineFixes.js';
+import { navStatusCode } from '../../data/aisFields.js';
 import {
   PARTIAL_RETENTION_MS,
   SELECTED_PIN_REFRESHES,
@@ -35,6 +36,11 @@ export function normalizeVessel(row) {
     speed: finiteNumber(row.speed),
     course: finiteNumber(row.course),
     heading: finiteNumber(row.heading),
+    // AIS navigational status (0-14) and transponder class ('A'/'B'), when
+    // the feed gives them.
+    navStatus: navStatusCode(row.navStatus),
+    aisClass:
+      row.aisClass === 'A' || row.aisClass === 'B' ? row.aisClass : null,
     // A virtual aid to navigation: a mark with nothing physical there.
     virtual: row.virtual === true,
     lastPositionUtc: String(row.last_position_UTC || ''),
@@ -188,6 +194,8 @@ export class VesselRecords {
         record.speed = next.speed;
         record.course = next.course;
         record.heading = next.heading;
+        record.navStatus = next.navStatus;
+        record.aisClass = next.aisClass;
         record.virtual = next.virtual;
         record.lastPositionUtc = next.lastPositionUtc;
         record.lastPositionEpoch = next.lastPositionEpoch;

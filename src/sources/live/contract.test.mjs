@@ -655,3 +655,22 @@ test('a type sent alongside the state vectors becomes the record type code', () 
     null,
   );
 });
+
+test('vessel snapshot keeps the AIS navigational status and transponder class', () => {
+  const at = { lat: 37.9, lon: 23.6, last_position_epoch: now / 1000 };
+  const { records } = vesselSnapshot({
+    rows: [
+      { ...at, mmsi: '248704000', navStatus: 5, aisClass: 'A' },
+      { ...at, mmsi: '244000001', navStatus: 15, aisClass: 'B' },
+      { ...at, mmsi: '244000002', aisClass: 'X' },
+    ],
+  });
+  assert.deepEqual(
+    records.map(({ navStatus, aisClass }) => [navStatus, aisClass]),
+    [
+      [5, 'A'],
+      [null, 'B'],
+      [null, null],
+    ],
+  );
+});

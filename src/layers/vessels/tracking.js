@@ -10,6 +10,9 @@ import {
   followsClock,
 } from './policy.js';
 
+/** The selected vessel's line to its destination port (amber, apart from the trail). */
+const DESTINATION_LINE_COLOR = '#ffb347';
+
 /** A vessel record's own fix time, epoch ms (NaN when it gives none). */
 function recordFixMs(record) {
   const epoch = record?.lastPositionEpoch;
@@ -308,6 +311,7 @@ export function createTracking({
     state.trailHeadOff?.();
     state.trailHeadOff = null;
     if (state.trail) state.trail.clear();
+    showDestinationLine(null);
   }
 
   /**
@@ -320,6 +324,38 @@ export function createTracking({
       state.trail.destroy();
       state.trail = null;
     }
+    showDestinationLine(null);
+  }
+
+  /**
+   * Draw (or, given null, remove) a line from the selected vessel to the
+   * port its AIS destination names, at the trail's height: the card's "show
+   * line to destination". The line follows the great circle; it is not a
+   * route, which would bend round land.
+   * @param {{from: {lat: number, lon: number}, to: {lat: number, lon: number}}|null} line
+   */
+  function showDestinationLine(line) {
+    const ends = [line?.from, line?.to];
+    const valid = ends.every(
+      (end) => Number.isFinite(end?.lat) && Number.isFinite(end?.lon),
+    );
+    if (!valid || !state.viewer) {
+      if (state.destinationLine) {
+        state.destinationLine.destroy();
+        state.destinationLine = null;
+        governorRequestRender?.('ais-vessels-destination-line');
+      }
+      return false;
+    }
+    state.destinationLine ??= createTrail(state.viewer, {
+      color: DESTINATION_LINE_COLOR,
+      width: 2,
+    });
+    state.destinationLine.setPositions(
+      ends.map((end) => vesselTrailPosition(end)),
+    );
+    governorRequestRender?.('ais-vessels-destination-line');
+    return true;
   }
   return {
     currentGeoidN,
@@ -332,5 +368,6 @@ export function createTracking({
     appendSelectedVesselTrailFix,
     clearSelectedVesselTrail,
     destroySelectedVesselTrail,
+    showDestinationLine,
   };
 }

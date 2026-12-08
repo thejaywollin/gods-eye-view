@@ -444,6 +444,19 @@ export const useEntityCardStore = defineStore('gev-entity-card', () => {
       ? shell.value.regionalBrief(lat, lon)
       : Promise.resolve(null);
   const canFollow = () => Boolean(shell.value?.canFollow?.(card.value));
+  /**
+   * Draw (or, given null, remove) the selected vessel's line to its
+   * destination port, through the vessel layer.
+   */
+  function vesselDestinationLine(line) {
+    try {
+      dataManager()
+        ?.layers?.get?.('ais-live-vessels')
+        ?.module?.showDestinationLine?.(line);
+    } catch {
+      /* the layer is off or has no line to draw */
+    }
+  }
   /** The renderer's card previews (`CardPreviews`), or null without them. */
   const previews = () => shell.value?.previews?.() ?? null;
   /** Loaded items whose name or id matches typed text, for the omnibar. */
@@ -473,6 +486,7 @@ export const useEntityCardStore = defineStore('gev-entity-card', () => {
     ask,
     readBrief,
     previews,
+    vesselDestinationLine,
     canFollow,
     isFollowing,
     following,

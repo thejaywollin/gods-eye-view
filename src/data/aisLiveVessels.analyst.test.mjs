@@ -30,8 +30,24 @@ test('ais analyst record: full record maps every contract field', () => {
     courseDeg: 214.0,
     shipType: 'Cargo',
     destination: 'OAKLAND',
-    navStatus: null, // /api/vessels does not surface NavigationalStatus
+    navStatus: null, // this record's reports carry no navigational status
   });
+});
+
+test('ais analyst record: the navigational status reads in words', () => {
+  assert.equal(
+    mapAnalystRecord({ ...FULL_RECORD, navStatus: 1 }).navStatus,
+    'At anchor',
+  );
+  assert.equal(
+    mapAnalystRecord({ ...FULL_RECORD, navStatus: 5 }).navStatus,
+    'Moored',
+  );
+  // 15 is "not defined": no status at all.
+  assert.equal(
+    mapAnalystRecord({ ...FULL_RECORD, navStatus: 15 }).navStatus,
+    null,
+  );
 });
 
 test('ais analyst record: nameless vessel falls back to mmsi id', () => {

@@ -2874,3 +2874,113 @@
   left: auto;
   max-width: calc(100% - 110px);
 }
+
+/* The live AIS vessel's own sections (VesselDetails.vue): label over value,
+   values wrapping rather than cut, and each section's source under it. */
+.vessel-details__rows {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+}
+
+.vessel-details__rows > div {
+  display: grid;
+  grid-template-columns: minmax(5.5rem, 34%) 1fr;
+  gap: 0.6rem;
+  align-items: baseline;
+}
+
+.vessel-details__rows dt {
+  color: rgba(199, 214, 222, 0.5);
+  font-size: 0.56rem;
+  letter-spacing: 0.05rem;
+  text-transform: uppercase;
+}
+
+.vessel-details__rows dd {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  overflow-wrap: anywhere;
+}
+
+.vessel-details__rows dd small,
+.vessel-details__source {
+  color: rgba(199, 214, 222, 0.5);
+  font-family: inherit;
+  font-size: 0.58rem;
+}
+
+.vessel-details__source {
+  margin: 0.35rem 0 0;
+}
+
+.vessel-details__source a {
+  color: inherit;
+}
+
+.vessel-details__line {
+  margin: 0;
+  font-size: 0.72rem;
+}
+
+.vessel-details__spark {
+  margin: 0.35rem 0 0;
+  color: #39ffd5;
+}
+
+.vessel-details__spark svg {
+  display: block;
+  width: 100%;
+  height: 34px;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 4px;
+}
+
+.vessel-details__spark figcaption {
+  margin-top: 0.15rem;
+  color: rgba(199, 214, 222, 0.5);
+  font-size: 0.58rem;
+}
+
+.vessel-details__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-top: 0.4rem;
+  padding: 0.15rem 0.5rem;
+  color: #ffb347;
+  font: inherit;
+  font-size: 0.64rem;
+  background: none;
+  border: 1px solid rgba(255, 179, 71, 0.4);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.vessel-details__toggle[aria-pressed='true'] {
+  background: rgba(255, 179, 71, 0.14);
+}
+
+.vessel-details__image {
+  display: block;
+  margin: 0 0 0.45rem;
+  color: rgba(199, 214, 222, 0.5);
+  text-decoration: none;
+}
+
+.vessel-details__image img {
+  display: block;
+  width: 100%;
+  max-height: 150px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.vessel-details__image small {
+  font-size: 0.56rem;
+}
+
+.vessel-details__links {
+  margin: 0.45rem 0 0;
+}

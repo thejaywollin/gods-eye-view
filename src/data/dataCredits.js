@@ -642,6 +642,15 @@ export const DATA_CREDITS = [
     html: 'Vessel Anomalies: inferred locally from the <a href="https://aisstream.io/" target="_blank" rel="noopener">AISStream.io</a> AIS feed; land outline <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a> (public domain), MID table from the <a href="https://www.itu.int/en/ITU-R/terrestrial/fmd/Pages/mid.aspx" target="_blank" rel="noopener">ITU</a>. Inferences, not proof',
   },
   {
+    key: 'vessel-card',
+    html:
+      'Vessel card: ports from the <a href="https://msi.nga.mil/Publications/WPI" target="_blank" rel="noopener">NGA World Port Index</a> (Pub. 150, public domain); ' +
+      'maritime zones from <a href="https://www.marineregions.org/" target="_blank" rel="noopener">Marine Regions</a> (Flanders Marine Institute, CC BY 4.0); ' +
+      'sea state and wind: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Weather data by Open-Meteo.com</a> (CC BY 4.0); ' +
+      'ship identity from <a href="https://www.wikidata.org/" target="_blank" rel="noopener">Wikidata</a> (CC0), images from Wikimedia Commons (per-file licence); ' +
+      'flag from the <a href="https://www.itu.int/en/ITU-R/terrestrial/fmd/Pages/mid.aspx" target="_blank" rel="noopener">ITU</a> MID table',
+  },
+  {
     key: 'shipwrecks',
     html:
       'Shipwrecks (Europe): <a href="https://emodnet.ec.europa.eu/en/human-activities" target="_blank" rel="noopener">EMODnet Human Activities</a> ' +
